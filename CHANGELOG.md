@@ -6,6 +6,11 @@ Record meaningful changes here. Date released versions when they are approved.
 
 ### Fixed
 
+- Limited the Glossary table of contents to category headings, removed per-term click highlights, and positioned direct term links below the top of the viewport.
+- Removed visible Markdown loading copy and delayed the footer until Markdown and diagram rendering finish to prevent layout jumps.
+- Renamed the shared diagram script to `diagram-renderer.js`.
+- Corrected the staging glossary links to use the glossary's `18-stg` anchor.
+- Kept Markdown documents readable when the diagram renderer fails to load or render.
 - Improved sidebar navigation scrolling across documentation pages.
 - Kept the desktop sidebar available and scrollable while the footer is in view.
 - Added independent scrolling to the left sidebar to prevent it from extending beyond the viewport.
@@ -114,7 +119,7 @@ Record meaningful changes here. Date released versions when they are approved.
 
 ## [1.0.2]
 
-- Centralized documentation navigation and numbered jargon definitions, simplified the structure reference, and recorded documentation rules with top-to-bottom Mermaid guidance.
+- Centralized documentation navigation and numbered jargon definitions, simplified the structure reference, and recorded documentation rules with top-to-bottom diagram guidance.
 - Job Order discovery records organized into process references and supporting discovery records, with documentation navigation and developer and QA onboarding links.
 - Initial HTML, CSS, and JavaScript scaffold with Home, Process Library, and About pages.
 - Shared assets and About-page asset folders.

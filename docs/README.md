@@ -6,7 +6,7 @@
 - Centralize document titles and subtitles in the [table of contents](table_of_content.md). Link to its relevant section instead of maintaining duplicate document lists ([DRY [28]](glossary.md#28-dry)).
 - Centralize jargon definitions in the [glossary](glossary.md), grouped by concern. Give each entry a stable number; link the first prose use of a term in each document to its numbered entry, for example [JO [1]](glossary.md#1-jo). Do not repeat definitions across documents (DRY).
 - Keep rules and redirections here, directory layout in [structure](structure.md), navigation in the table of contents, terminology in the glossary, and operational details in their owning topics ([SoC [29]](glossary.md#29-soc)).
-- Add Mermaid diagrams when documenting flows and handoffs. Prefer `flowchart TD` so readers follow the sequence from top to bottom. Preserve unknown branches and evidence qualifications.
+- Add diagrams when documenting flows and handoffs. Prefer `flowchart TD` so readers follow the sequence from top to bottom. Preserve unknown branches and evidence qualifications.
 - Keep draft and discovery status visible. Reported practice is not an approved operating procedure.
 - Follow the [documentation maintenance SOP](../SOP.md) for review. Assign a process owner and approver before adopting a procedure; check any corresponding HTML summary for consistency.
 

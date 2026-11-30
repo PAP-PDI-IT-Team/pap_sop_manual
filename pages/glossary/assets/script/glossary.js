@@ -116,6 +116,7 @@
   };
 
   glossarySearch.addEventListener("input", filterGlossaryEntries);
+
   categoryButtons.forEach((categoryButton) => {
     categoryButton.addEventListener("click", () => {
       selectCategoryFilter(categoryButton);

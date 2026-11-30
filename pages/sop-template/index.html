@@ -30,7 +30,7 @@
 
     <!-- Markdown renderer must load before the TOC script -->
     <script src="../../shared/scripts/markdown-renderer.js" defer></script>
-    <script src="../../shared/scripts/mermaid-renderer.js" defer></script>
+    <script src="../../shared/scripts/diagram-renderer.js" defer></script>
     <script src="../../shared/scripts/on-this-page.js" defer></script>
     <script src="../../shared/scripts/back-to-top.js" defer></script>
   </head>
@@ -131,24 +131,20 @@
       <!-- Main content -->
       <main id="main" class="min-w-0 py-8">
         <div class="max-w-4xl">
-
-
           <!-- Document information -->
           <div class="mb-8">
-
-
             <h1
               id="document-title"
               class="text-3xl font-bold tracking-tight text-slate-900"
             >
-              Loading SOP template...
+              SOP Template
             </h1>
 
             <p
               id="document-description"
               class="mt-3 text-base leading-7 text-slate-600"
             >
-              Please wait while the SOP template is being loaded.
+              Reusable structure for writing a standard operating procedure.
             </p>
           </div>
 
@@ -167,11 +163,9 @@
           <article
             id="markdown-content"
             data-markdown-content
+            aria-busy="true"
             class="markdown-content min-w-0"
-          >
-            <p class="text-slate-500">Loading document content...</p>
-          </article>
-
+          ></article>
         </div>
       </main>
 
@@ -189,7 +183,7 @@
 
     <!-- Footer -->
 
-    <footer class="bg-slate-950 px-6 py-6 text-slate-100 sm:px-8">
+    <footer hidden class="bg-slate-950 px-6 py-6 text-slate-100 sm:px-8">
       <div class="mx-auto max-w-6xl text-center">
         <p class="text-lg font-semibold">PAP SOP Manual</p>
         <p class="mt-1 text-sm text-slate-400">Build. Align. Deliver.</p>

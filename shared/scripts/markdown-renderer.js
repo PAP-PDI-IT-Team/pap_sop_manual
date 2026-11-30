@@ -5,6 +5,7 @@
   const titleElement = document.getElementById("document-title");
   const descriptionElement = document.getElementById("document-description");
   const breadcrumbElement = document.getElementById("document-breadcrumb");
+  const footerElement = document.querySelector("footer");
 
   if (!contentElement) return;
 
@@ -22,6 +23,10 @@
 
     if (titleElement) titleElement.textContent = "Document unavailable";
     if (descriptionElement) descriptionElement.textContent = message;
+
+    contentElement.setAttribute("aria-busy", "false");
+
+    if (footerElement) footerElement.hidden = false;
   };
 
   if (
@@ -36,8 +41,7 @@
   const rootUrl = new URL("../../", document.currentScript.src);
   const documentUrl = new URL(documentPath, rootUrl);
 
-  
-  const loadLibraries = async () => {
+  const loadLibraries = () => {
     const scripts = [];
 
     if (!window.marked) {
@@ -66,26 +70,8 @@
       );
     }
 
-    await Promise.all(scripts);
-
-    const mermaidModule = await import(
-      "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs"
-    );
-
-    const mermaid = mermaidModule.default;
-
-    mermaid.initialize({
-      startOnLoad: false,
-      securityLevel: "strict",
-      theme: "default",
-      flowchart: {
-        htmlLabels: false,
-      },
-    });
-
-    return mermaid;
+    return Promise.all(scripts);
   };
-
 
   const updateRelativeLinks = (container) => {
     container.querySelectorAll("a[href], img[src]").forEach((element) => {
@@ -120,47 +106,9 @@
     });
   };
 
-
-  const renderMermaidDiagrams = async (container, mermaid) => {
-    const codeBlocks = container.querySelectorAll(
-      "pre > code.language-mermaid",
-    );
-
-    codeBlocks.forEach((code) => {
-      const pre = code.parentElement;
-
-      pre.className = "mermaid";
-      pre.textContent = code.textContent;
-    });
-
-    const diagrams = container.querySelectorAll("pre.mermaid");
-
-    for (const diagram of diagrams) {
-      try {
-        await mermaid.parse(diagram.textContent);
-
-        await mermaid.run({
-          nodes: [diagram],
-        });
-      } catch (error) {
-        console.error("Mermaid diagram rendering failed:", error);
-
-        const warning = document.createElement("p");
-        warning.className =
-          "my-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800";
-        warning.textContent =
-          "This diagram could not be rendered. Please check its Mermaid syntax.";
-
-        diagram.before(warning);
-        diagram.classList.add("mermaid-source");
-      }
-    }
-  };
-
-
   const loadDocument = async () => {
     try {
-      const mermaid = await loadLibraries();
+      await loadLibraries();
 
       const response = await fetch(documentUrl);
 
@@ -180,8 +128,6 @@
       contentElement.innerHTML = DOMPurify.sanitize(renderedHtml);
 
       updateRelativeLinks(contentElement);
-
-      await renderMermaidDiagrams(contentElement, mermaid);
 
       const firstHeading = contentElement.querySelector("h1");
       const title =

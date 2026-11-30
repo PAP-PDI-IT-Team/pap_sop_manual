@@ -12,6 +12,7 @@
     ).filter(
       (heading) =>
         !heading.closest("aside") &&
+        !heading.closest("[data-glossary-entry]") &&
         !(
           heading.tagName === "H3" && heading.closest("[data-topic-navigation]")
         ),
