@@ -45,11 +45,6 @@
           path: "pages/version-control-practice/index.html",
           matchPathOnly: true,
         },
-        {
-          label: "List of Teams:",
-          path: "pages/list-of-teams/index.html",
-          matchPathOnly: true,
-        },
       ],
     },
     {
@@ -247,8 +242,9 @@
       const linkDocument = linkUrl.searchParams.get("doc");
       const isSameDocument = linkDocument === currentDocument;
 
-      const isCurrentLink = linkUrl.hash
-        ? currentUrl.hash === linkUrl.hash && (!linkDocument || isSameDocument)
+      const isCurrentLink =
+        linkUrl.hash ?
+          currentUrl.hash === linkUrl.hash && (!linkDocument || isSameDocument)
         : link.matchPathOnly ||
           (!hasCurrentHash && (!linkDocument || isSameDocument));
 
