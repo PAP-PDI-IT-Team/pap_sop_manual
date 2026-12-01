@@ -2,6 +2,43 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.1.0]
+
+### Fixed
+
+- Limited the Glossary table of contents to category headings, removed per-term click highlights, and positioned direct term links below the top of the viewport.
+- Removed visible Markdown loading copy and delayed the footer until Markdown and diagram rendering finish to prevent layout jumps.
+- Renamed the shared diagram script to `diagram-renderer.js`.
+- Corrected the staging glossary links to use the glossary's `18-stg` anchor.
+- Kept Markdown documents readable when the diagram renderer fails to load or render.
+- Improved sidebar navigation scrolling across documentation pages.
+- Kept the desktop sidebar available and scrollable while the footer is in view.
+- Added independent scrolling to the left sidebar to prevent it from extending beyond the viewport.
+- Hid visible sidebar scrollbars while preserving scrolling functionality.
+- Prevented sidebar scrolling from affecting the main content area.
+- Removed the global scrollbar-hiding class to preserve the main page scrollbar.
+- Re-added a direct Glossary link to the landing page navigation.
+
+### Updated
+
+- Moved the SOP template sample link from the footer into the landing-page feature cards.
+- Added feature cards for all pages in the manual table of contents.
+- Aligned page folders, sidebar links, and landing-page features with the seven top-level table-of-contents entries.
+- Limited Manual navigation to the seven remaining page indexes and added a landing-page card for the reusable SOP template.
+- Renamed the product display name to PAP SOP Manual across the site and documentation.
+- Applied consistent sidebar scrolling behavior to Glossary, Requests and Ownership, Development and Validation, and Information and Documentation.
+- Added a shared Back to top link on all documentation pages, positioned above the mobile navigation control and revealed after scrolling down.
+- Kept the header visible and sharp while blurring page content behind the shared search dialog.
+
+## [1.0.9]
+
+### Fixed
+
+- Fixed table-of-contents highlighting for deep links targeting hidden headings inside [data-topic-navigation] by mapping them to the closest preceding listed heading.
+- Applied hidden-heading fragment mapping to both initial highlighting and scroll tracking.
+- Added a 150ms scroll-idle fallback for browsers that do not support the scrollend event.
+- Cleared pending clicked targets after scrolling settles so the active TOC highlight correctly follows manual scrolling.
+
 ## [1.0.8]
 
 - Refactored static.yml
@@ -22,7 +59,7 @@ Record meaningful changes here. Date released versions when they are approved.
 - Kept a clicked table-of-contents target active while smooth scrolling settles, preventing active-link flicker.
 - Matched the Glossary page to the shared documentation layout and added Glossary links beside Home in inner-page headers.
 - Added a responsive glossary with search and category filters.
-- Centered the IT SOP Manual footer branding above the copyright notice and removed footer navigation links.
+- Centered the PAP SOP Manual footer branding above the copyright notice and removed footer navigation links.
 - Added a shared search dialog with page and heading results and Ctrl/Cmd+K support across the homepage and documentation pages.
 - Rebuilt the mobile navigation as a left slide-in drawer with grouped sections, an active-page highlight, and "Soon" badges for pages not yet available.
 - Added a desktop documentation layout to the Manual Contents and Content Template Sample pages: a left sidebar with grouped page links and an "On this page" list that highlights the section being read.
@@ -30,8 +67,6 @@ Record meaningful changes here. Date released versions when they are approved.
 - Show the mobile menu button and drawer below the large breakpoint, where the sidebar takes over.
 - Added the mobile navigation to the Content Template Sample page.
 - Moved the drawer slide, backdrop fade, and section scroll offset into Tailwind classes.
-
-## [1.0.5]
 
 ## [1.0.6]
 
@@ -43,7 +78,7 @@ Record meaningful changes here. Date released versions when they are approved.
 - Kept a clicked table-of-contents target active while smooth scrolling settles, preventing active-link flicker.
 - Matched the Glossary page to the shared documentation layout and added Glossary links beside Home in inner-page headers.
 - Added a responsive glossary with search and category filters.
-- Centered the IT SOP Manual footer branding above the copyright notice and removed footer navigation links.
+- Centered the PAP SOP Manual footer branding above the copyright notice and removed footer navigation links.
 - Added a shared search dialog with page and heading results and Ctrl/Cmd+K support across the homepage and documentation pages.
 - Rebuilt the mobile navigation as a left slide-in drawer with grouped sections, an active-page highlight, and "Soon" badges for pages not yet available.
 - Added a desktop documentation layout to the Manual Contents and Content Template Sample pages: a left sidebar with grouped page links and an "On this page" list that highlights the section being read.
@@ -65,7 +100,7 @@ Record meaningful changes here. Date released versions when they are approved.
 
 ## [1.0.3]
 
-- Added the IT SOP Manual landing page with a skip link, hero, three resource cards, and Contributors section.
+- Added the PAP SOP Manual landing page with a skip link, hero, three resource cards, and Contributors section.
 - Added shared header and footer navigation, including a mobile menu, with links to the page sections.
 - Added a mobile-first layout with stacked buttons, larger tap targets, and full-width footer links.
 - Updated color tokens to a blue and cyan palette with brand tokens for light and dark themes.
@@ -84,7 +119,7 @@ Record meaningful changes here. Date released versions when they are approved.
 
 ## [1.0.2]
 
-- Centralized documentation navigation and numbered jargon definitions, simplified the structure reference, and recorded documentation rules with top-to-bottom Mermaid guidance.
+- Centralized documentation navigation and numbered jargon definitions, simplified the structure reference, and recorded documentation rules with top-to-bottom diagram guidance.
 - Job Order discovery records organized into process references and supporting discovery records, with documentation navigation and developer and QA onboarding links.
 - Initial HTML, CSS, and JavaScript scaffold with Home, Process Library, and About pages.
 - Shared assets and About-page asset folders.

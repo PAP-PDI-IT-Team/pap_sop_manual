@@ -1,4 +1,4 @@
-# IT SOP Manual
+﻿# PAP SOP Manual
 
 A simple alignment site for IT standard operating procedures, project scope, and collaboration with other departments. This IT initiative also serves as a project for Senior High School interns from Rizal High.
 
@@ -40,12 +40,15 @@ Process owners must approve operational content. Interns should use sanitized ex
 
 ## Documentation
 
-- [Requests and ownership](pages/requests-ownership/index.html)
-- [Development and validation](pages/development-validation/index.html)
-- [Information and documentation](pages/information-documentation/index.html)
-- [Documentation index](docs/README.md)
+- [Documentation](pages/documentation/index.html?doc=docs%2FREADME.md)
+- [Glossary](pages/glossary/index.html)
+- [Structure](pages/structure/index.html)
+- [Implementation Workflow](pages/implementation-workflow/index.html)
+- [Job Order Creation](pages/job-order-creation/index.html)
+- [Version Control Practice](pages/version-control-practice/index.html)
+- [List of Teams](pages/list-of-teams/index.html)
 - [Draft AC Local workflow](docs/ac-local-deployment.md)
-- [Reusable procedure template](docs/sop-template.md)
+- [Reusable procedure template](pages/sop-template/index.html)
 - [Design system](docs/design/design-system.md)
 - [Security policy](SECURITY.md)
 - [License status](LICENSE.md)
