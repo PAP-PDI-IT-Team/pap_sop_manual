@@ -242,9 +242,8 @@
       const linkDocument = linkUrl.searchParams.get("doc");
       const isSameDocument = linkDocument === currentDocument;
 
-      const isCurrentLink =
-        linkUrl.hash ?
-          currentUrl.hash === linkUrl.hash && (!linkDocument || isSameDocument)
+      const isCurrentLink = linkUrl.hash
+        ? currentUrl.hash === linkUrl.hash && (!linkDocument || isSameDocument)
         : link.matchPathOnly ||
           (!hasCurrentHash && (!linkDocument || isSameDocument));
 
