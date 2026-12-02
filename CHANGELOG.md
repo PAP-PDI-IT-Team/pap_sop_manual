@@ -7,7 +7,7 @@ Record meaningful changes here. Date released versions when they are approved.
 ## Fixed
 
 - Added the required asset directories for the Teams, AC Team, and Discflow pages.
-- Aligned the folder structure with the GitHub Actions file structure validation to prevent missing directory errors.
+- Aligned folder structure with the GitHub Actions file structure validation to prevent missing directory errors.
 
 ## [1.1.0]
 
