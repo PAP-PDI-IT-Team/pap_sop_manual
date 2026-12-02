@@ -46,7 +46,7 @@ Process owners must approve operational content. Interns should use sanitized ex
 - [Implementation Workflow](pages/implementation-workflow/index.html)
 - [Job Order Creation](pages/job-order-creation/index.html)
 - [Version Control Practice](pages/version-control-practice/index.html)
-- [List of Teams](pages/list-of-teams/index.html)
+- [Teams](Not yet made)
 - [Draft AC Local workflow](docs/ac-local-deployment.md)
 - [Reusable procedure template](pages/sop-template/index.html)
 - [Design system](docs/design/design-system.md)

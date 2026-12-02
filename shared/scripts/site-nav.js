@@ -45,11 +45,6 @@
           path: "pages/version-control-practice/index.html",
           matchPathOnly: true,
         },
-        {
-          label: "List of Teams:",
-          path: "pages/list-of-teams/index.html",
-          matchPathOnly: true,
-        },
       ],
     },
     {
