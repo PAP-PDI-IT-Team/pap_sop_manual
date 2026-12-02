@@ -9,9 +9,6 @@ pages/
 |-- glossary/index.html
 |-- help-desk/index.html
 |-- structure/index.html
-|-- implementation-workflow/index.html
-|-- job-order-creation/index.html
-|-- version-control-practice/index.html
 `-- teams/
     |-- index.html
     |-- ac-team/index.html

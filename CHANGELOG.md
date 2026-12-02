@@ -9,6 +9,12 @@ Record meaningful changes here. Date released versions when they are approved.
 - Grouped Documentation, Structure, and the draft SOP Template cards under a new Manual Guides landing-page section.
 - Added separate header links to the Quick Access and Manual Guides sections.
 - Applied alternating light gradients across the landing-page content sections.
+- Clarified the landing-page introduction and renamed the Quick Access section heading.
+- Aligned the landing-page header content within the same centered max-width container used by GoPick Manual.
+- Kept the search control inside the centered header container.
+- Matched the landing-page search trigger to GoPick Manual's compact header control while preserving the wider trigger on deeper pages.
+- Removed Glossary from the landing page's desktop header while retaining its mobile-menu link and card.
+- Removed the standalone Implementation Workflow, Job Order Creation, and Version Control Practice HTML pages; kept their Markdown source entries in the table of contents and removed obsolete HTML links from the README and structure references.
 - Grouped Documentation, Structure, and SOP Template under Manual Guides in the sidebar; aligned Manual links with Quick Access and removed global process links until team pages are ready.
 - Added a Back to top control to the landing page and removed hard-coded footer years from manual pages.
 - Added a sample Help Desk request-handling draft with placeholders for unconfirmed support channels, priorities, and escalation details.

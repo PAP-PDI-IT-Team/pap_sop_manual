@@ -16,18 +16,31 @@
     return;
   }
 
+  const siteRootPath = new URL("../../", document.currentScript.src).pathname;
+  const currentPagePath = window.location.pathname.replace(/index\.html$/, "");
+  const isLandingPage = currentPagePath === siteRootPath;
+  const LANDING_SEARCH_TRIGGER_CLASS =
+    "inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:justify-start";
+  const INNER_PAGE_SEARCH_TRIGGER_CLASS =
+    "inline-flex h-11 w-11 items-center justify-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-600 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:w-[min(20rem,45vw)] sm:justify-start sm:px-4";
+
   const triggerContainer = createElement(
     "div",
     "ml-auto flex items-center md:ml-4",
   );
   const trigger = createElement(
     "button",
-    "inline-flex h-11 w-11 items-center justify-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-600 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:w-[min(20rem,45vw)] sm:justify-start sm:px-4",
+    isLandingPage ?
+      LANDING_SEARCH_TRIGGER_CLASS
+    : INNER_PAGE_SEARCH_TRIGGER_CLASS,
   );
   trigger.type = "button";
   trigger.setAttribute("aria-label", "Search manual");
 
-  const searchIcon = createElement("i", "bx bx-search text-lg text-slate-500");
+  const searchIcon = createElement(
+    "i",
+    `bx bx-search ${isLandingPage ? "text-base" : "text-lg"} text-slate-500`,
+  );
   searchIcon.setAttribute("aria-hidden", "true");
   trigger.append(searchIcon);
 
@@ -38,17 +51,23 @@
   );
   trigger.append(searchLabel);
 
-  const shortcut = createElement(
-    "kbd",
-    "ml-auto hidden whitespace-nowrap rounded bg-white px-2 py-1 text-xs font-medium text-slate-600 sm:inline",
-    "Ctrl K",
-  );
-  trigger.append(shortcut);
+  if (!isLandingPage) {
+    const shortcut = createElement(
+      "kbd",
+      "ml-auto hidden whitespace-nowrap rounded bg-white px-2 py-1 text-xs font-medium text-slate-600 sm:inline",
+      "Ctrl K",
+    );
+    trigger.append(shortcut);
+  }
+
   triggerContainer.append(trigger);
 
   const navigation = siteHeader.querySelector('[aria-label="Primary"]');
   if (navigation) {
-    siteHeader.insertBefore(triggerContainer, navigation.nextSibling);
+    navigation.parentElement.insertBefore(
+      triggerContainer,
+      navigation.nextSibling,
+    );
   } else {
     siteHeader.append(triggerContainer);
   }
@@ -115,9 +134,9 @@
   document.body.append(dialog);
 
   const normalizedNavigationItems =
-    window.siteScripts && Array.isArray(window.siteScripts.navigationItems)
-      ? window.siteScripts.navigationItems
-      : [];
+    window.siteScripts && Array.isArray(window.siteScripts.navigationItems) ?
+      window.siteScripts.navigationItems
+    : [];
 
   if (!normalizedNavigationItems.length) {
     throw new Error("Manual search requires shared site navigation data.");
@@ -227,9 +246,9 @@
 
     const visibleItems = matchingItems.slice(0, 12);
     resultStatus.textContent =
-      matchingItems.length > visibleItems.length
-        ? `Showing ${visibleItems.length} of ${matchingItems.length} matching pages.`
-        : `${matchingItems.length} matching page${matchingItems.length === 1 ? "" : "s"}.`;
+      matchingItems.length > visibleItems.length ?
+        `Showing ${visibleItems.length} of ${matchingItems.length} matching pages.`
+      : `${matchingItems.length} matching page${matchingItems.length === 1 ? "" : "s"}.`;
     resultStatus.classList.remove("hidden");
 
     visibleItems.forEach((item) => {

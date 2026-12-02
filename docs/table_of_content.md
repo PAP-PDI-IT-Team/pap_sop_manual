@@ -27,10 +27,10 @@
   - [Preparation and handover](processes/job-order-creation.md#preparation-and-handover)
   - [Details to verify](processes/job-order-creation.md#details-to-verify)
 
-- [Version Control Practice](processes/version-control-practice.md)
-  - [Branch flow](processes/version-control-practice.md#branch-flow)
-  - [Working with changes](processes/version-control-practice.md#working-with-changes)
-  - [Details to verify](processes/version-control-practice.md#details-to-verify)
+- [Version Control Practice](processes/ac-local/version-control-practice.md)
+  - [Branch flow](processes/ac-local/version-control-practice.md#branch-flow)
+  - [Working with changes](processes/ac-local/version-control-practice.md#working-with-changes)
+  - [Details to verify](processes/ac-local/version-control-practice.md#details-to-verify)
 
 - [Teams](team_records/team-list.md)
   - [Assessment Center Team:](team_records/team-list.md#assessment-center-team)
