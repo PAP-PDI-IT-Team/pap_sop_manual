@@ -2,12 +2,6 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
-## [1.1.1]
-
-### Fixed
-- Corrected the required asset folder structure for the Teams, AC Team, and Discflow pages.
-- Updated the project directories to align with the GitHub Actions file structure validation.
-
 ## [1.1.0]
 
 ### Fixed
