@@ -2,6 +2,12 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.1.1] - 2026-12-02
+
+### Updated
+
+- Grouped Documentation, Structure, and the draft SOP Template cards under a new Manual Guides landing-page section.
+
 ## [1.1.0]
 
 ### Fixed
