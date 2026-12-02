@@ -9,6 +9,7 @@ Record meaningful changes here. Date released versions when they are approved.
 - Grouped Documentation, Structure, and the draft SOP Template cards under a new Manual Guides landing-page section.
 - Added separate header links to the Quick Access and Manual Guides sections.
 - Applied alternating light gradients across the landing-page content sections.
+- Grouped Documentation, Structure, and SOP Template under Manual Guides in the sidebar; aligned Manual links with Quick Access and removed global process links until team pages are ready.
 
 ## [1.1.0]
 

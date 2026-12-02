@@ -15,14 +15,27 @@
       title: "Manual",
       links: [
         {
-          label: "Documentation",
-          path: "pages/documentation/index.html",
-          documentPath: "docs/README.md",
+          label: "Glossary",
+          path: "pages/glossary/index.html",
           matchPathOnly: true,
         },
         {
-          label: "Glossary",
-          path: "pages/glossary/index.html",
+          label: "Teams",
+          path: "docs/team_records/team-list.md",
+        },
+        {
+          label: "Help Desk",
+          path: "docs/team_records/team-list.md",
+        },
+      ],
+    },
+    {
+      title: "Manual Guides",
+      links: [
+        {
+          label: "Documentation",
+          path: "pages/documentation/index.html",
+          documentPath: "docs/README.md",
           matchPathOnly: true,
         },
         {
@@ -30,26 +43,6 @@
           path: "pages/structure/index.html",
           matchPathOnly: true,
         },
-        {
-          label: "Implementation Workflow",
-          path: "pages/implementation-workflow/index.html",
-          matchPathOnly: true,
-        },
-        {
-          label: "Job Order Creation",
-          path: "pages/job-order-creation/index.html",
-          matchPathOnly: true,
-        },
-        {
-          label: "Version Control Practice",
-          path: "pages/version-control-practice/index.html",
-          matchPathOnly: true,
-        },
-      ],
-    },
-    {
-      title: "Draft",
-      links: [
         {
           label: "SOP Template",
           path: "pages/sop-template/index.html",
