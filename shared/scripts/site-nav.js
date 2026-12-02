@@ -31,6 +31,11 @@
           matchPathOnly: true,
         },
         {
+          label: "Teams",
+          path: "pages/teams/index.html",
+          matchPathOnly: true,
+        },
+        {
           label: "Implementation Workflow",
           path: "pages/implementation-workflow/index.html",
           matchPathOnly: true,
@@ -43,11 +48,6 @@
         {
           label: "Version Control Practice",
           path: "pages/version-control-practice/index.html",
-          matchPathOnly: true,
-        },
-        {
-          label: "List of Teams:",
-          path: "pages/list-of-teams/index.html",
           matchPathOnly: true,
         },
       ],
