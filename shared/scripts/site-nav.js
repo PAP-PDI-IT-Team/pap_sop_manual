@@ -31,6 +31,11 @@
           matchPathOnly: true,
         },
         {
+          label: "Teams",
+          path: "pages/teams/index.html",
+          matchPathOnly: true,
+        },
+        {
           label: "Implementation Workflow",
           path: "pages/implementation-workflow/index.html",
           matchPathOnly: true,
