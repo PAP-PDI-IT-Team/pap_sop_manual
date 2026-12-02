@@ -9,7 +9,14 @@
   const navigationGroups = [
     {
       title: "Get started",
-      links: [{ label: "Introduction", path: "index.html" }],
+      links: [
+        {
+          label: "Introduction",
+          path: "index.html",
+          description:
+            "One shared guide for IT procedures, project scope, and handoffs between departments.",
+        },
+      ],
     },
     {
       title: "Manual",
@@ -18,14 +25,21 @@
           label: "Glossary",
           path: "pages/glossary/index.html",
           matchPathOnly: true,
+          description:
+            "Search and filter the terms and abbreviations used across the manual.",
         },
         {
           label: "Teams",
           path: "docs/team_records/team-list.md",
+          description:
+            "Browse team pages, their systems, projects, and responsibilities.",
         },
         {
           label: "Help Desk",
-          path: "docs/team_records/team-list.md",
+          path: "pages/help-desk/index.html",
+          matchPathOnly: true,
+          description:
+            "Review a sample process for submitting and following up on IT support requests.",
         },
       ],
     },
@@ -36,17 +50,22 @@
           label: "Documentation",
           path: "pages/documentation/index.html",
           documentPath: "docs/README.md",
-          matchPathOnly: true,
+          description:
+            "Rules, conventions, and redirections for maintaining the manual.",
         },
         {
           label: "Structure",
           path: "pages/structure/index.html",
           matchPathOnly: true,
+          description:
+            "How pages and folders are organized, and where new pages go.",
         },
         {
           label: "SOP Template",
           path: "pages/sop-template/index.html",
           documentPath: "docs/sop-template.md",
+          description:
+            "A reusable format for writing a standard operating procedure.",
         },
       ],
     },
@@ -98,6 +117,7 @@
       ...(group.sections || []).flatMap((section) => section.links),
     ].map((link) => ({
       label: link.label,
+      description: link.description,
       url: resolveLinkUrl(link.path, link.documentPath).href,
     })),
   );

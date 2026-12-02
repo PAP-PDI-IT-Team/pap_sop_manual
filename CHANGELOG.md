@@ -10,6 +10,14 @@ Record meaningful changes here. Date released versions when they are approved.
 - Added separate header links to the Quick Access and Manual Guides sections.
 - Applied alternating light gradients across the landing-page content sections.
 - Grouped Documentation, Structure, and SOP Template under Manual Guides in the sidebar; aligned Manual links with Quick Access and removed global process links until team pages are ready.
+- Added a Back to top control to the landing page and removed hard-coded footer years from manual pages.
+- Added a sample Help Desk request-handling draft with placeholders for unconfirmed support channels, priorities, and escalation details.
+
+### Fixed
+
+- Prevented Teams from also highlighting Documentation in the sidebar.
+- Routed the landing-page Teams card through the same Markdown viewer as the sidebar.
+- Limited manual search to page titles and descriptions, excluding unrelated navigation and section headings.
 
 ## [1.1.0]
 

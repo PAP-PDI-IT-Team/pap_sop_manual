@@ -12,6 +12,8 @@
   - [Development and validation](glossary.md#development-and-validation)
   - [Information and documentation](glossary.md#information-and-documentation)
 
+- [Help Desk](help-desk.md)
+
 - [Structure](structure.md)
 
 - [Implementation Workflow](processes/jo-implementation-workflow.md)

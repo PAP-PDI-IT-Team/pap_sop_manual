@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
@@ -20,6 +20,7 @@
     <script src="shared/scripts/mobile-nav.js" defer></script>
     <script src="shared/scripts/site-footer.js" defer></script>
     <script src="shared/scripts/site-header.js" defer></script>
+    <script src="shared/scripts/back-to-top.js" defer></script>
   </head>
 
   <body id="top" class="min-h-screen bg-slate-50 text-slate-900 antialiased">
@@ -228,7 +229,7 @@
                 >Teams</span
               >
               <a
-                href="docs/team_records/team-list.md"
+                href="pages/documentation/index.html?doc=docs%2Fteam_records%2Fteam-list.md"
                 class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
                 View teams
@@ -246,17 +247,18 @@
               </div>
               <h3 class="text-lg font-semibold text-slate-900">Help Desk</h3>
               <p class="mt-2 leading-relaxed text-slate-600">
-                Find the responsible team or route a support request to IT.
+                Review a sample process for submitting and following up on IT
+                support requests.
               </p>
               <span
                 class="mt-4 mb-2 inline-flex w-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-900"
-                >Support</span
+                >Draft</span
               >
               <a
-                href="docs/team_records/team-list.md"
+                href="pages/help-desk/index.html"
                 class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
-                Find IT support
+                View Help Desk draft
                 <i class="bx bx-right-arrow-alt text-xl" aria-hidden="true"></i>
               </a>
             </article>
@@ -484,8 +486,17 @@
         <p class="mt-1 text-sm text-slate-400">Build. Align. Deliver.</p>
       </div>
       <p class="mx-auto mt-5 max-w-6xl text-center text-sm text-slate-400">
-        &copy; <span id="footer-year">2026</span> PAP SOP Manual
+        &copy; <span id="footer-year"></span> PAP SOP Manual
       </p>
     </footer>
+    <a
+      href="#top"
+      aria-label="Back to top"
+      data-back-to-top
+      hidden
+      class="fixed bottom-24 right-6 z-30 inline-flex size-12 items-center justify-center rounded-full border border-blue-800 bg-blue-700 text-white shadow-lg transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 lg:bottom-6"
+    >
+      <i class="bx bx-up-arrow-alt text-2xl" aria-hidden="true"></i>
+    </a>
   </body>
 </html>

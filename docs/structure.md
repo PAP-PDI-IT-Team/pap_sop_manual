@@ -7,6 +7,7 @@ pages/
 |-- documentation/index.html
 |-- sop-template/index.html
 |-- glossary/index.html
+|-- help-desk/index.html
 |-- structure/index.html
 |-- implementation-workflow/index.html
 |-- job-order-creation/index.html
