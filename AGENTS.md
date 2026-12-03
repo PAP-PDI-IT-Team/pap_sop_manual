@@ -21,7 +21,7 @@ Apply these instructions everywhere
 - This is a static, zero-build documentation site using HTML, Tailwind CSS, and browser JavaScript. Do not introduce a framework, bundler, package requirement, or build step without explicit approval.
 - The root `index.html` owns the home-page shell. Its page-specific assets live under `assets/`.
 - Reusable site-wide styles, scripts, data, and images belong under `shared/`.
-- Documentation meaning lives under `docs/` as Markdown. The site does not parse Markdown at runtime, so synchronize each changed Markdown source deliberately with its rendered page content.
+- Markdown source content lives under `docs/`. The Documentation, Help Desk, and SOP Template pages render selected Markdown files at runtime through `shared/scripts/markdown-renderer.js`. It fetches the source and uses Marked to render and DOMPurify to sanitize the HTML, loading both libraries from jsDelivr when needed. Treat Markdown as the source of truth; update related navigation or metadata as necessary and verify the rendered page.
 - `shared\scripts\on-this-page.js`owns shared inner-page navigation behavior.
 - `design-system.md` is the source of truth for visual tokens and design decisions. Cross-reference it before changing colors, spacing, radii, or typography.
 

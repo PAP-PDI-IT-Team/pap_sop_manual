@@ -14,6 +14,7 @@
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
     />
     <link rel="stylesheet" href="shared/css/site.css" />
+    <link rel="icon" href="shared/images/favicon.svg" type="image/svg+xml" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="shared/scripts/site-nav.js" defer></script>
     <script src="shared/scripts/site-search.js" defer></script>
@@ -52,7 +53,7 @@
             <li>
               <a
                 class="text-slate-700 transition hover:text-blue-700"
-                href="#features"
+                href="#quick-access"
                 >Quick Access</a
               >
             </li>
@@ -120,10 +121,18 @@
 
     <main id="main">
       <section
-        class="overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 text-white"
+        class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 text-white"
       >
         <div
-          class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28"
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:48px_48px]"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -right-24 top-1/2 size-[36rem] -translate-y-1/2 rounded-full bg-cyan-400/20 blur-3xl"
+        ></div>
+        <div
+          class="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-28"
         >
           <div>
             <span
@@ -133,8 +142,14 @@
             </span>
 
             <div class="mb-4 flex items-center justify-between gap-4 md:block">
-              <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
-                PAP SOP <span class="text-cyan-300">Manual</span>
+              <h1
+                class="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
+              >
+                Know who to ask and
+                <span
+                  class="bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent"
+                  >how IT work moves</span
+                >
               </h1>
 
               <span class="shrink-0 md:hidden" aria-hidden="true">
@@ -143,29 +158,37 @@
             </div>
 
             <p class="max-w-md leading-relaxed text-blue-100">
-              Find IT procedures, team responsibilities, and guidance for
-              working across departments.
+              Procedures, team responsibilities, and handoffs between
+              departments in one shared reference.
             </p>
 
             <div class="mt-8 flex flex-wrap gap-3">
               <a
-                href="#features"
-                class="inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow transition hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                href="#quick-access"
+                class="inline-flex min-h-11 items-center justify-center rounded-lg bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.45)] transition hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
               >
                 Explore the Manual
+              </a>
+              <a
+                href="#about"
+                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+              >
+                Learn more
               </a>
             </div>
           </div>
 
           <div class="hidden justify-center md:flex" aria-hidden="true">
-            <i class="bx bx-book-open text-[20rem] leading-none text-cyan-300">
+            <i
+              class="bx bx-book-open text-[20rem] leading-none text-cyan-300 drop-shadow-[0_0_40px_rgba(34,211,238,0.6)]"
+            >
             </i>
           </div>
         </div>
       </section>
 
       <section
-        id="features"
+        id="quick-access"
         class="bg-gradient-to-br from-white via-slate-50 to-blue-50 px-6 py-16 sm:py-20"
       >
         <div class="mx-auto max-w-6xl text-center">
@@ -173,12 +196,8 @@
             Quick Access
           </h2>
           <p class="mx-auto mt-3 max-w-2xl leading-relaxed text-slate-600">
-            Quick access to the manual pages
-          </p>
-          <p
-            class="mx-auto mt-3 max-w-2xl rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950"
-          >
-            Procedures marked Draft have not been approved for operational use.
+            Open the main manual pages; those marked Draft are not yet approved
+            for operational use.
           </p>
 
           <div
@@ -203,7 +222,7 @@
               >
               <a
                 href="pages/glossary/index.html"
-                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 after:absolute after:inset-0 after:z-10 after:content-['']"
               >
                 View glossary
                 <i class="bx bx-right-arrow-alt text-xl" aria-hidden="true"></i>
@@ -225,11 +244,11 @@
               </p>
               <span
                 class="mt-4 mb-2 inline-flex w-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-900"
-                >Teams</span
+                >Draft</span
               >
               <a
                 href="pages/documentation/index.html?doc=docs%2Fteam_records%2Fteam-list.md"
-                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 after:absolute after:inset-0 after:z-10 after:content-['']"
               >
                 View teams
                 <i class="bx bx-right-arrow-alt text-xl" aria-hidden="true"></i>
@@ -255,7 +274,7 @@
               >
               <a
                 href="pages/help-desk/index.html"
-                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 after:absolute after:inset-0 after:z-10 after:content-['']"
               >
                 View Help Desk draft
                 <i class="bx bx-right-arrow-alt text-xl" aria-hidden="true"></i>
@@ -301,7 +320,7 @@
               >
               <a
                 href="pages/documentation/index.html?doc=docs%2FREADME.md"
-                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 after:absolute after:inset-0 after:z-10 after:content-['']"
               >
                 Open documentation guide
                 <i class="bx bx-right-arrow-alt text-xl" aria-hidden="true"></i>
@@ -326,7 +345,7 @@
               >
               <a
                 href="pages/structure/index.html"
-                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 after:absolute after:inset-0 after:z-10 after:content-['']"
               >
                 View page structure guide
                 <i class="bx bx-right-arrow-alt text-xl" aria-hidden="true"></i>
@@ -351,7 +370,7 @@
               >
               <a
                 href="pages/sop-template/index.html"
-                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+                class="mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 after:absolute after:inset-0 after:z-10 after:content-['']"
               >
                 Open SOP template
                 <i class="bx bx-right-arrow-alt text-xl" aria-hidden="true"></i>
@@ -392,19 +411,15 @@
 
           <div class="mt-10 grid gap-6 text-left sm:grid-cols-2 lg:grid-cols-3">
             <article
-              class="interactive-card rounded-xl border border-slate-200 bg-white p-4"
+              class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
             >
               <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <span
-                  class="inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-900"
-                  >01</span
-                >
                 <div
-                  class="my-4 grid aspect-[1.75] place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-blue-950 via-blue-700 to-cyan-400"
+                  class="mt-0 mb-4 grid aspect-[1.75] place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-blue-950 via-blue-700 to-cyan-400"
                   aria-hidden="true"
                 >
                   <span
-                    class="contributor-avatar grid size-20 place-items-center rounded-full border-2 border-white/90 bg-gradient-to-br from-blue-600 to-cyan-400 text-2xl font-bold tracking-wide text-white shadow-lg"
+                    class="grid size-20 place-items-center rounded-full border-2 border-white/90 bg-gradient-to-br from-blue-600 to-cyan-400 text-2xl font-bold tracking-wide text-white shadow-lg"
                     >CA</span
                   >
                 </div>
@@ -420,19 +435,15 @@
             </article>
 
             <article
-              class="interactive-card rounded-xl border border-slate-200 bg-white p-4"
+              class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
             >
               <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <span
-                  class="inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-900"
-                  >02</span
-                >
                 <div
-                  class="my-4 grid aspect-[1.75] place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-blue-950 via-blue-700 to-cyan-400"
+                  class="mt-0 mb-4 grid aspect-[1.75] place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-blue-950 via-blue-700 to-cyan-400"
                   aria-hidden="true"
                 >
                   <span
-                    class="contributor-avatar grid size-20 place-items-center rounded-full border-2 border-white/90 bg-gradient-to-br from-blue-600 to-cyan-400 text-2xl font-bold tracking-wide text-white shadow-lg"
+                    class="grid size-20 place-items-center rounded-full border-2 border-white/90 bg-gradient-to-br from-blue-600 to-cyan-400 text-2xl font-bold tracking-wide text-white shadow-lg"
                     >EB</span
                   >
                 </div>
@@ -448,19 +459,15 @@
             </article>
 
             <article
-              class="interactive-card rounded-xl border border-slate-200 bg-white p-4"
+              class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
             >
               <div class="rounded-lg border border-slate-200 bg-slate-50 p-4">
-                <span
-                  class="inline-flex rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-900"
-                  >03</span
-                >
                 <div
-                  class="my-4 grid aspect-[1.75] place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-blue-950 via-blue-700 to-cyan-400"
+                  class="mt-0 mb-4 grid aspect-[1.75] place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-blue-950 via-blue-700 to-cyan-400"
                   aria-hidden="true"
                 >
                   <span
-                    class="contributor-avatar grid size-20 place-items-center rounded-full border-2 border-white/90 bg-gradient-to-br from-blue-600 to-cyan-400 text-2xl font-bold tracking-wide text-white shadow-lg"
+                    class="grid size-20 place-items-center rounded-full border-2 border-white/90 bg-gradient-to-br from-blue-600 to-cyan-400 text-2xl font-bold tracking-wide text-white shadow-lg"
                     >DA</span
                   >
                 </div>

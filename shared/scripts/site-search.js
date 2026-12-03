@@ -51,14 +51,11 @@
   );
   trigger.append(searchLabel);
 
-  if (!isLandingPage) {
-    const shortcut = createElement(
-      "kbd",
-      "ml-auto hidden whitespace-nowrap rounded bg-white px-2 py-1 text-xs font-medium text-slate-600 sm:inline",
-      "Ctrl K",
-    );
-    trigger.append(shortcut);
-  }
+  const shortcutClass = isLandingPage
+    ? "ml-auto hidden whitespace-nowrap rounded bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600 md:inline"
+    : "ml-auto hidden whitespace-nowrap rounded bg-white px-2 py-1 text-xs font-medium text-slate-600 sm:inline";
+  const shortcut = createElement("kbd", shortcutClass, "Ctrl K");
+  trigger.append(shortcut);
 
   triggerContainer.append(trigger);
 

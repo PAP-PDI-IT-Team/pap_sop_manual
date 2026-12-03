@@ -18,6 +18,16 @@ Record meaningful changes here. Date released versions when they are approved.
 - Grouped Documentation, Structure, and SOP Template under Manual Guides in the sidebar; aligned Manual links with Quick Access and removed global process links until team pages are ready.
 - Added a Back to top control to the landing page and removed hard-coded footer years from manual pages.
 - Added a sample Help Desk request-handling draft with placeholders for unconfirmed support channels, priorities, and escalation details.
+- Reworked the landing-page hero with updated messaging, a decorative grid and cyan glow, revised CTA styling, and a Learn more link to About.
+- Renamed the Quick Access section anchor and updated the links that target it.
+- Replaced the Quick Access subtitle and Draft notice with a single approval-status sentence.
+- Showed the Ctrl K shortcut on the landing-page search trigger at desktop widths while preserving inner-page behavior.
+- Made the six Quick Access and Manual Guides cards fully clickable with card-wide keyboard focus.
+- Changed the Teams badge to Draft, removed contributor card hover styling and ordinal badges.
+- Reduced interactive-card hover movement, feature-icon motion, and shadow strength.
+- Corrected repository guidance to reflect runtime Markdown rendering and shared custom stylesheets.
+- Documented the current landing-page hero, CTA, card-hover, and search-shortcut patterns in the design system.
+- Added the shared SVG favicon to the landing page and all inner-page entry points.
 
 ### Fixed
 
