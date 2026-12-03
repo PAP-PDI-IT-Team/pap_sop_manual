@@ -14,7 +14,7 @@ pages/
 `-- teams/
     |-- index.html
     |-- ac-team/index.html
-    `-- diskflow-team/index.html
+    `-- discflow-team/index.html
 ```
 
 The Teams page links to one page per team. Team pages group JO creation, JO workflow, projects, and the development tree. Version-control details belong to the relevant project when practices differ. Add project pages beneath the owning team only after the project list is confirmed.

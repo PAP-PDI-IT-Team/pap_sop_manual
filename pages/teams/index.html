@@ -110,8 +110,8 @@
       </aside>
 
       <main id="main" class="min-w-0 py-6">
-        <div class="max-w-[37.25rem]">
-          <header class="mb-6">
+        <div class="w-full">
+          <header class="mb-6 max-w-2xl">
             <p class="text-sm font-semibold tracking-wide text-blue-700">
               PAP SOP MANUAL
             </p>
@@ -123,9 +123,12 @@
             </p>
           </header>
 
-          <section aria-label="Teams" class="grid gap-5 sm:grid-cols-2">
+          <section
+            aria-label="Teams"
+            class="grid w-full max-w-4xl gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
             <article
-              class="relative overflow-hidden rounded-xl border border-red-900/20 bg-gradient-to-br from-red-950 via-red-950 to-stone-900 text-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-red-500/50 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              class="relative overflow-hidden rounded-xl border border-red-900/20 bg-gradient-to-br from-red-950 via-red-950 to-stone-900 text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-red-500/50 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <div
                 class="pointer-events-none absolute -right-5 -top-5 size-32 rounded-full border border-red-500/30"
@@ -137,25 +140,32 @@
               ></div>
               <a
                 href="ac-team/index.html"
-                class="group relative flex min-h-[13.125rem] flex-col p-5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+                class="group relative flex h-full min-h-[13.125rem] flex-col p-5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
               >
                 <div class="flex items-start justify-between">
                   <span
-                    class="feature-icon grid size-14 place-items-center rounded-2xl border border-red-400/70 bg-gradient-to-br from-red-500 via-red-700 to-red-950 text-white shadow-lg shadow-red-500/30 transition-transform duration-200 group-hover:scale-110 group-hover:shadow-red-400/50 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    class="feature-icon grid size-14 place-items-center rounded-2xl border border-red-400/70 bg-gradient-to-br from-red-500 via-red-700 to-red-950 text-white shadow-lg shadow-red-500/30 transition-transform duration-200 motion-reduce:transition-none"
                     aria-hidden="true"
                   >
                     <i class="bx bx-building-house text-2xl"></i>
                   </span>
                   <span
                     class="rounded-full border border-red-500/40 bg-red-700/70 px-3 py-1 text-xs font-semibold"
+                    aria-hidden="true"
                   >
                     AC
                   </span>
                 </div>
-                <div class="mt-auto pt-6">
+                <div class="flex grow flex-col pt-6">
                   <h2 class="text-xl font-semibold tracking-tight">AC Team</h2>
+                  <p class="mt-1 text-sm font-medium text-red-200">
+                    Assessment Center
+                  </p>
+                  <p class="mt-1 text-sm text-red-100">
+                    People Dynamics and GoPick systems
+                  </p>
                   <span
-                    class="mt-4 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-red-200"
+                    class="mt-auto inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-red-200"
                   >
                     View team
                     <i
@@ -168,7 +178,7 @@
             </article>
 
             <article
-              class="relative overflow-hidden rounded-xl border border-teal-900/20 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-teal-400/50 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              class="relative overflow-hidden rounded-xl border border-teal-900/20 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-400/50 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
               <div
                 class="pointer-events-none absolute -right-5 -top-5 size-32 rounded-full border border-teal-400/25"
@@ -179,26 +189,32 @@
                 aria-hidden="true"
               ></div>
               <a
-                href="diskflow-team/index.html"
-                class="group relative flex min-h-[13.125rem] flex-col p-5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+                href="discflow-team/index.html"
+                class="group relative flex h-full min-h-[13.125rem] flex-col p-5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
               >
                 <div class="flex items-start justify-between">
                   <span
-                    class="feature-icon grid size-14 place-items-center rounded-2xl border border-teal-300/60 bg-gradient-to-br from-teal-400 via-teal-700 to-teal-950 text-teal-50 shadow-lg shadow-teal-400/25 transition-transform duration-200 group-hover:scale-110 group-hover:shadow-teal-300/45 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    class="feature-icon grid size-14 place-items-center rounded-2xl border border-teal-300/60 bg-gradient-to-br from-teal-400 via-teal-700 to-teal-950 text-teal-50 shadow-lg shadow-teal-400/25 transition-transform duration-200 motion-reduce:transition-none"
                     aria-hidden="true"
                   >
                     <i class="bx bx-git-branch text-2xl"></i>
                   </span>
                   <span
                     class="rounded-full border border-teal-400/30 bg-teal-900/60 px-3 py-1 text-xs font-semibold text-teal-100"
+                    aria-hidden="true"
                   >
                     DF
                   </span>
                 </div>
-                <div class="mt-auto pt-6">
-                  <h2 class="text-xl font-semibold tracking-tight">Discflow</h2>
+                <div class="flex grow flex-col pt-6">
+                  <h2 class="text-xl font-semibold tracking-tight">
+                    DiscFlow Team
+                  </h2>
+                  <p class="mt-1 text-sm text-teal-200">
+                    Responsibilities and systems are not yet documented.
+                  </p>
                   <span
-                    class="mt-4 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-teal-200"
+                    class="mt-auto inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-teal-200"
                   >
                     View team
                     <i
