@@ -25,7 +25,8 @@ depends on CDN resources and requires an internet connection.
   states across content cards and reduced-motion-aware card and mobile-menu
   animations.
 - Keep active documentation navigation and important links in the established
-  blue and cyan palette.
+  blue and cyan palette. Use blue badges for reference material, cyan badges
+  for contributor guidance, and slate badges for status labels such as Draft.
 - Keep manual-page copy and previous/next controls compact, keyboard
   accessible, and aligned with the page title.
 - Give every clickable left-sidebar entry its own page. Keep the dynamic page
@@ -55,7 +56,7 @@ depends on CDN resources and requires an internet connection.
 
 | Resource                   | URL                                                                    | Purpose                                      |
 | -------------------------- | ---------------------------------------------------------------------- | -------------------------------------------- |
-| Tailwind CSS browser build | `https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4`                  | Generates utilities from classes in the page |
+| Tailwind CSS browser build | `https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5`              | Generates utilities from classes in the page |
 | Boxicons                   | `https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css`                | Icon font used by the landing page           |
 | Marked                     | `https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js`             | Parses Markdown into HTML                    |
 | DOMPurify                  | `https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js`      | Sanitizes rendered Markdown HTML             |

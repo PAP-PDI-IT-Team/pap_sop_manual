@@ -28,9 +28,14 @@ Record meaningful changes here. Date released versions when they are approved.
 - Corrected repository guidance to reflect runtime Markdown rendering and shared custom stylesheets.
 - Documented the current landing-page hero, CTA, card-hover, and search-shortcut patterns in the design system.
 - Added the shared SVG favicon to the landing page and all inner-page entry points.
+- Added a PNG favicon fallback alongside the existing SVG favicon.
+- Pinned Tailwind's browser CDN to version 4.3.5.
+- Distinguished Reference, For contributors, and Draft badges by purpose and color.
+- Documented the landing-page badge colors and updated the Tailwind CDN reference.
 
 ### Fixed
 
+- Removed the overlapping link and card focus rings while keeping a keyboard-only card outline.
 - Prevented Teams from also highlighting Documentation in the sidebar.
 - Routed the landing-page Teams card through the same Markdown viewer as the sidebar.
 - Limited manual search to page titles and descriptions, excluding unrelated navigation and section headings.

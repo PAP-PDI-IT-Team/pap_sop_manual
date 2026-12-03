@@ -32,9 +32,13 @@ html {
   position: static;
 }
 
-.interactive-card:focus-within {
+.interactive-card:has(a:focus-visible) {
   outline: 2px solid #1d4ed8;
   outline-offset: 2px;
+}
+
+.interactive-card > a:focus-visible {
+  outline: none;
 }
 
 .feature-icon {
