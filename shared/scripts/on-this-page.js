@@ -121,11 +121,34 @@
       });
     };
 
+    const teamPageCardHighlightTimeouts = new WeakMap();
+
+    const showTeamPageCardHighlight = (teamPageCard) => {
+      const previousTimeout = teamPageCardHighlightTimeouts.get(teamPageCard);
+
+      if (previousTimeout) window.clearTimeout(previousTimeout);
+
+      teamPageCard.classList.add("is-toc-highlighted");
+      teamPageCardHighlightTimeouts.set(
+        teamPageCard,
+        window.setTimeout(() => {
+          teamPageCard.classList.remove("is-toc-highlighted");
+          teamPageCardHighlightTimeouts.delete(teamPageCard);
+        }, 500),
+      );
+    };
+
     const isHeadingInActiveRegion = (heading) => {
       const bounds = heading.getBoundingClientRect();
       const activeRegionBottom = window.innerHeight * 0.35;
 
       return bounds.bottom > 96 && bounds.top < activeRegionBottom;
+    };
+
+    const isHeadingInViewport = (heading) => {
+      const bounds = heading.getBoundingClientRect();
+
+      return bounds.bottom > 0 && bounds.top < window.innerHeight;
     };
 
     const findFragmentTarget = (fragmentId) => {
@@ -158,9 +181,20 @@
     };
 
     let pendingTargetId = "";
+    let pendingTeamPageCard;
 
     const handleScrollEnd = () => {
       pendingTargetId = "";
+
+      if (pendingTeamPageCard) {
+        const { card, heading } = pendingTeamPageCard;
+
+        if (isHeadingInViewport(heading)) {
+          showTeamPageCardHighlight(card);
+        }
+
+        pendingTeamPageCard = undefined;
+      }
 
       const activeFragmentTarget = findVisibleFragmentTarget();
 
@@ -180,6 +214,20 @@
         pendingTargetId = isHeadingInActiveRegion(target.heading)
           ? ""
           : targetId;
+        pendingTeamPageCard = undefined;
+
+        const teamPageCard = target.heading.closest("[data-team-page-card]");
+
+        if (teamPageCard) {
+          if (isHeadingInViewport(target.heading)) {
+            showTeamPageCardHighlight(teamPageCard);
+          } else {
+            pendingTeamPageCard = {
+              card: teamPageCard,
+              heading: target.heading,
+            };
+          }
+        }
 
         highlightTarget(targetId);
       });
@@ -187,18 +235,18 @@
 
     if ("onscrollend" in window) {
       document.addEventListener("scrollend", handleScrollEnd);
-    } else {
-      let scrollTimer;
-
-      document.addEventListener(
-        "scroll",
-        () => {
-          window.clearTimeout(scrollTimer);
-          scrollTimer = window.setTimeout(handleScrollEnd, 150);
-        },
-        { passive: true },
-      );
     }
+
+    let scrollTimer;
+
+    document.addEventListener(
+      "scroll",
+      () => {
+        window.clearTimeout(scrollTimer);
+        scrollTimer = window.setTimeout(handleScrollEnd, 150);
+      },
+      { passive: true },
+    );
 
     const initialFragment = decodeURIComponent(window.location.hash.slice(1));
     const initialTarget = findFragmentTarget(initialFragment);
@@ -219,6 +267,14 @@
               intersectingHeadings.delete(entry.target);
             }
           });
+
+          if (
+            pendingTeamPageCard &&
+            isHeadingInViewport(pendingTeamPageCard.heading)
+          ) {
+            showTeamPageCardHighlight(pendingTeamPageCard.card);
+            pendingTeamPageCard = undefined;
+          }
 
           const visibleHeadings = Array.from(intersectingHeadings).sort(
             (first, second) =>

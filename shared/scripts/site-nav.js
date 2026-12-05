@@ -5,6 +5,7 @@
   const rootUrl = new URL("../../", document.currentScript.src);
   const sidebarScrollPositionKey = "site-sidebar-scroll-position";
   const sidebarScrollDestinationKey = "site-sidebar-scroll-destination";
+  const selectedTeamNavigationKey = "site-selected-team-navigation";
 
   const navigationGroups = [
     {
@@ -34,21 +35,18 @@
           label: "Teams",
           path: "pages/teams/index.html",
           matchPathOnly: true,
-        },
-        {
-          label: "Implementation Workflow",
-          path: "pages/implementation-workflow/index.html",
-          matchPathOnly: true,
-        },
-        {
-          label: "Job Order Creation",
-          path: "pages/job-order-creation/index.html",
-          matchPathOnly: true,
-        },
-        {
-          label: "Version Control Practice",
-          path: "pages/version-control-practice/index.html",
-          matchPathOnly: true,
+          teamOverviewLinks: [
+            {
+              id: "ac-team",
+              label: "AC Team",
+              path: "pages/teams/ac-team/index.html",
+            },
+            {
+              id: "discflow",
+              label: "Discflow",
+              path: "pages/teams/discflow/index.html",
+            },
+          ],
         },
       ],
     },
@@ -104,17 +102,43 @@
     return new URL(path, rootUrl);
   };
 
-  window.siteScripts.navigationItems = navigationGroups.flatMap((group) =>
-    [
+  window.siteScripts.navigationItems = navigationGroups
+    .flatMap((group) => [
       ...(group.links || []),
       ...(group.sections || []).flatMap((section) => section.links),
-    ].map((link) => ({
+    ])
+    .flatMap((link) => [
+      link,
+      ...(link.teamOverviewLinks || []).map((teamLink) => ({
+        label: teamLink.label,
+        path: teamLink.path,
+        matchPathOnly: true,
+      })),
+    ])
+    .map((link) => ({
       label: link.label,
       url: resolveLinkUrl(link.path, link.documentPath).href,
-    })),
-  );
+    }));
 
   const normalizePath = (pathname) => pathname.replace(/index\.html$/, "");
+
+  const teamNavigationLinks = navigationGroups.flatMap((group) =>
+    (group.links || []).flatMap((link) => link.teamOverviewLinks || []),
+  );
+  const teamNavigationIds = teamNavigationLinks.map((teamLink) => teamLink.id);
+
+  const teamsPagePath = normalizePath(
+    resolveLinkUrl("pages/teams/index.html").pathname,
+  );
+
+  if (normalizePath(window.location.pathname) === teamsPagePath) {
+    sessionStorage.removeItem(selectedTeamNavigationKey);
+  }
+
+  const getSelectedTeamId = () => {
+    const storedTeamId = sessionStorage.getItem(selectedTeamNavigationKey);
+    return teamNavigationIds.includes(storedTeamId) ? storedTeamId : null;
+  };
 
   const navigationAnchors = [];
 
@@ -141,11 +165,59 @@
 
     anchor.href = linkUrl.href;
 
-    navigationAnchors.push({ anchor, link, linkUrl, isDesktop });
+    navigationAnchors.push({
+      anchor,
+      link,
+      linkUrl,
+      isDesktop,
+    });
 
     listItem.append(anchor);
 
+    if (link.teamOverviewLinks) {
+      anchor.classList.add("flex-1");
+      listItem.className = "flex w-full flex-wrap items-center";
+      buildTeamNavigationMenu(listItem, link.teamOverviewLinks, isDesktop);
+    }
+
     return listItem;
+  };
+
+  const buildTeamNavigationMenu = (listItem, teamLinks, isDesktop) => {
+    const selectedTeamId = getSelectedTeamId();
+    const hasSelection = Boolean(selectedTeamId);
+    const teamListId = isDesktop
+      ? "desktop-team-navigation-links"
+      : "mobile-team-navigation-links";
+    const teamList = createElementWithClass(
+      "ul",
+      "mt-1 flex w-full flex-col gap-1 pl-3",
+    );
+
+    teamList.id = teamListId;
+    teamList.dataset.teamNavigationList = "";
+    teamList.hidden = !hasSelection;
+
+    teamLinks.forEach((teamLink) => {
+      const teamLinkItem = buildLinkItem(
+        {
+          label: teamLink.label,
+          path: teamLink.path,
+          matchPathOnly: true,
+        },
+        isDesktop,
+      );
+      const overviewLink = teamLinkItem.querySelector("a");
+
+      if (!(overviewLink instanceof HTMLAnchorElement)) {
+        throw new Error("A team navigation link could not be created.");
+      }
+
+      overviewLink.dataset.teamNavigationLink = teamLink.id;
+      teamList.append(teamLinkItem);
+    });
+
+    listItem.append(teamList);
   };
 
   // Original mobile navigation layout is preserved.
@@ -260,12 +332,39 @@
         anchor.className = isActive ? activeClass : linkClass;
       }
 
+      if (link.teamOverviewLinks) {
+        anchor.classList.add("flex-1");
+      }
+
       if (isActive) {
         anchor.setAttribute("aria-current", linkUrl.hash ? "location" : "page");
       } else {
         anchor.removeAttribute("aria-current");
       }
     });
+  };
+
+  const updateTeamNavigationSelection = (selectedTeamId) => {
+    const hasSelection = teamNavigationIds.includes(selectedTeamId);
+
+    document
+      .querySelectorAll("[data-team-navigation-list]")
+      .forEach((teamList) => {
+        teamList.hidden = !hasSelection;
+      });
+  };
+
+  const storeTeamNavigationSelection = (teamId) => {
+    if (!teamNavigationIds.includes(teamId)) {
+      throw new Error(`Unknown team selection: ${teamId}`);
+    }
+
+    sessionStorage.setItem(selectedTeamNavigationKey, teamId);
+  };
+
+  const selectTeamNavigation = (teamId) => {
+    storeTeamNavigationSelection(teamId);
+    updateTeamNavigationSelection(teamId);
   };
 
   document.querySelectorAll("[data-site-nav]").forEach((container) => {
@@ -286,6 +385,27 @@
         isMobileDrawer ? buildMobileGroup(group) : buildDesktopGroup(group),
       );
     });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) {
+      return;
+    }
+
+    const selectedTeamOverviewLink = event.target.closest(
+      "[data-team-navigation-link]",
+    );
+
+    if (selectedTeamOverviewLink) {
+      selectTeamNavigation(selectedTeamOverviewLink.dataset.teamNavigationLink);
+      return;
+    }
+
+    const selectedTeamCard = event.target.closest("[data-team-selection]");
+
+    if (selectedTeamCard) {
+      storeTeamNavigationSelection(selectedTeamCard.dataset.teamSelection);
+    }
   });
 
   const sidebarScrollContainer = document.querySelector(
@@ -399,6 +519,7 @@
     sessionStorage.removeItem(sidebarScrollPositionKey);
   }
 
+  updateTeamNavigationSelection(getSelectedTeamId());
   updateActiveLinks();
 
   window.addEventListener("hashchange", updateActiveLinks);

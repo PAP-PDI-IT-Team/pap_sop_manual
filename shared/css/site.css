@@ -28,27 +28,30 @@ html {
   z-index: 1;
 }
 
-.feature-icon,
-.contributor-avatar {
-  transition: transform 200ms ease;
+.interactive-card > a {
+  position: static;
 }
 
-.scrollbar-hidden {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+.interactive-card:has(a:focus-visible) {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
 }
 
-.scrollbar-hidden::-webkit-scrollbar {
+.interactive-card > a:focus-visible {
+  outline: none;
+}
+
+[data-team-navigation-list][hidden] {
   display: none;
 }
 
 @media (hover: hover) {
   .interactive-card:hover {
-    transform: translateY(-6px) scale(1.025);
+    transform: translateY(-2px);
     border-color: #67e8f9;
     box-shadow:
-      0 16px 30px rgb(8 145 178 / 18%),
-      0 5px 12px rgb(37 99 235 / 10%);
+      0 8px 18px rgb(8 145 178 / 14%),
+      0 3px 8px rgb(37 99 235 / 8%);
   }
 
   .interactive-card:hover::before {
@@ -83,7 +86,6 @@ html {
 
 @media (min-width: 1024px) {
   .site-sidebar {
-    min-height: calc(100vh - 5rem);
     padding: 1.5rem 1rem;
     background: #ffffff;
   }
