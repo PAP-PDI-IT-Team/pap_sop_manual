@@ -2,7 +2,7 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
-## [1.1.1] - 2026-12-02
+## [1.1.1]
 
 ### Updated
 
@@ -18,7 +18,14 @@ Record meaningful changes here. Date released versions when they are approved.
 - Grouped Documentation, Structure, and SOP Template under Manual Guides in the sidebar; aligned Manual links with Quick Access and removed global process links until team pages are ready.
 - Added a Back to top control to the landing page and removed hard-coded footer years from manual pages.
 - Added a sample Help Desk request-handling draft with placeholders for unconfirmed support channels, priorities, and escalation details.
-- Reworked the landing-page hero with updated messaging, a decorative grid and cyan glow, revised CTA styling, and a Learn more link to About.
+- Reworked the landing-page hero with updated messaging, a decorative grid, revised CTA styling, and a Learn more link to About.
+- Replaced the header book icons with the PAP logo and used the supplied small logo as the PNG favicon across the landing and manual pages.
+- Removed the hero logo and circular glow, split the title across two lines, accented the brand line in blue, and matched the primary CTA to the logo's blue.
+- Added a shared fade-up reveal for page headings, section copy, Markdown blocks, interactive cards, and individual glossary entries, with reduced-motion support.
+- Added the responsive Teams landing page with AC Team and DiscFlow Team cards and page asset placeholders.
+- Refined team cards with verified descriptions, full-card links, aligned actions, visible keyboard focus, restrained hover and arrow motion, and reduced-motion support.
+- Updated team navigation and documentation to use the DiscFlow page route and spelling.
+- Kept the desktop sidebar sticky within its page column so it stops before the footer without scroll-triggered resizing.
 - Renamed the Quick Access section anchor and updated the links that target it.
 - Replaced the Quick Access subtitle and Draft notice with a single approval-status sentence.
 - Showed the Ctrl K shortcut on the landing-page search trigger at desktop widths while preserving inner-page behavior.
