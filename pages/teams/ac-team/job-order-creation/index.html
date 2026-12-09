@@ -25,7 +25,11 @@
     <script src="../../../../shared/scripts/back-to-top.js" defer></script>
   </head>
 
-  <body id="top" class="min-h-screen bg-white text-slate-900 antialiased">
+  <body
+    id="top"
+    class="flex min-h-screen flex-col bg-white text-slate-900 antialiased"
+    data-team-page-loading
+  >
     <header
       class="site-header flex items-center justify-between gap-6 border-b border-slate-200 bg-white px-6 py-4 shadow-sm sm:px-8 md:sticky md:top-0 md:z-40"
     >
@@ -91,7 +95,7 @@
     </header>
 
     <div
-      class="mx-auto grid max-w-[90rem] grid-cols-1 gap-x-8 px-6 lg:grid-cols-[14rem_minmax(0,1fr)_12rem]"
+      class="mx-auto grid w-full flex-1 max-w-[90rem] grid-cols-1 gap-x-8 px-6 lg:grid-cols-[14rem_minmax(0,1fr)_12rem]"
     >
       <aside class="hidden lg:block">
         <div

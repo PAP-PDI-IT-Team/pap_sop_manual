@@ -34,7 +34,7 @@
   ) => {
     const teamRoot = pageRoot.dataset.teamRoot;
     const usesAcTeamTheme = pageRoot.dataset.teamTheme === "ac-team";
-    const section = createElement("section", "mt-14 scroll-mt-24", undefined);
+    const section = createElement("section", "mt-14 scroll-mt-24");
     const heading = createElement(
       "h2",
       "text-3xl font-semibold tracking-tight text-slate-900",
@@ -48,7 +48,6 @@
     const cardList = createElement(
       "div",
       "mt-8 grid gap-6 text-left sm:grid-cols-2",
-      undefined,
     );
 
     if (!teamRoot) {
@@ -65,6 +64,7 @@
         "interactive-card flex min-h-60 flex-col rounded-xl bg-white p-6 shadow-sm",
       );
       pageCard.setAttribute("data-team-page-card", teamPage.id);
+
       const iconContainer = createElement(
         "div",
         usesAcTeamTheme
@@ -75,8 +75,14 @@
       const pageCardLink = createElement(
         "a",
         usesAcTeamTheme
-          ? "mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-[#ed0019] underline decoration-red-300 underline-offset-4 transition-colors hover:text-[#d40018] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
-          : "mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 underline decoration-blue-300 underline-offset-4 hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700",
+          ? "group mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-[#ed0019] transition-colors hover:text-[#d40018] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+          : "group mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 transition-colors hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700",
+      );
+      const pageCardLinkText = createElement(
+        "span",
+        usesAcTeamTheme
+          ? "decoration-red-300 underline-offset-4 group-hover:underline group-focus-visible:underline"
+          : "decoration-blue-300 underline-offset-4 group-hover:underline group-focus-visible:underline",
         "Open page",
       );
       const cardHeading = createElement(
@@ -107,7 +113,7 @@
       pageIcon.setAttribute("aria-hidden", "true");
       arrow.setAttribute("aria-hidden", "true");
       pageCardLink.href = `${teamRoot}${teamPage.id}/index.html`;
-      pageCardLink.append(arrow);
+      pageCardLink.append(pageCardLinkText, arrow);
       iconContainer.append(pageIcon);
       pageCard.append(
         iconContainer,
@@ -139,7 +145,7 @@
       "div",
       "grid items-center gap-8 px-6 py-10 sm:px-8 sm:py-12 md:grid-cols-2 md:gap-12",
     );
-    const heroCopy = createElement("div", "", undefined);
+    const heroCopy = createElement("div");
     const eyebrow = createElement(
       "span",
       usesAcTeamTheme
@@ -243,8 +249,45 @@
     return section;
   };
 
-  const createWorkflowDiagram = (diagramSource, headingText = "Workflow") => {
-    const section = createElement("section", "mt-8");
+  const AC_LOCAL_VERSION_CONTROL_DIAGRAM = `%%{init: {'flowchart': {'nodeSpacing': 22, 'rankSpacing': 30, 'curve': 'basis'}}}%%
+flowchart TD
+    DEVELOP["develop branch"] -->|"#1 Create feature branch"| FEATURE["feature/1"]
+    FEATURE -->|"#2 Merge feature into develop"| DEVELOP
+    MAIN["main branch"] -->|"#3 Create release branch"| RELEASE["release/*"]
+    DEVELOP -->|"#4 Git cherry-pick"| RELEASE
+    RELEASE -->|"#5 Promote release"| PREPROD["pre-prod"]
+    PREPROD -->|"#6 Merge into main"| MAIN
+    RELEASE -->|"#7 Merge release back"| DEVELOP
+    classDef branch fill:#ede9fe,stroke:#8b5cf6,color:#334155,stroke-width:1px
+    class DEVELOP,FEATURE,MAIN,RELEASE,PREPROD branch
+    linkStyle default stroke:#64748b,stroke-width:1px`;
+
+  const GOPICK_VERSION_CONTROL_DIAGRAM = `%%{init: {'flowchart': {'nodeSpacing': 24, 'rankSpacing': 34, 'curve': 'basis'}}}%%
+flowchart TD
+    PREVIEW["Deploy Preview Site"] --> READY_MERGE{"Ready to Merge?"}
+    READY_MERGE -->|"Yes"| SQUASH["Squash Merge into main"]
+    SQUASH --> ACTIONS["GitHub Actions"] --> DEV["Deploy latest main to Dev"]
+    READY_MERGE -->|"No"| DEV
+    DEV --> READY_RELEASE{"Ready for Release?"}
+    READY_RELEASE -->|"Yes"| SELECT["Select Release Commit"] --> TAG["Create Staging Tag"] --> STAGING["Deploy to Staging"] --> QA["QA Testing"] --> QA_PASSED{"QA Passed?"}
+    READY_RELEASE -->|"No"| TICKET["New Ticket"] --> FEATURE["Create Feature Branch from main"]
+    QA_PASSED -->|"No"| FEATURE
+    QA_PASSED -->|"Yes"| APPROVE["Approve Production Release"] --> PRODUCTION["Deploy Same Commit to Production"] --> COMPLETE["Release Complete"]
+    FEATURE --> IMPLEMENT["Developer Implements Changes"] --> PREVIEW
+    classDef process fill:#ffffff,stroke:#c4b5fd,color:#334155,stroke-width:1px
+    classDef decision fill:#ede9fe,stroke:#8b5cf6,color:#334155,stroke-width:1px
+    classDef outcome fill:#ffffff,stroke:#c4b5fd,color:#334155,stroke-width:1px
+    class PREVIEW,SQUASH,ACTIONS,DEV,SELECT,TAG,STAGING,QA,TICKET,FEATURE,APPROVE,PRODUCTION,IMPLEMENT process
+    class READY_MERGE,READY_RELEASE,QA_PASSED decision
+    class COMPLETE outcome
+    linkStyle default stroke:#64748b,stroke-width:1px`;
+
+  const createWorkflowDiagram = (
+    diagramSource,
+    headingText = "Workflow",
+    sectionClass = "mt-8",
+  ) => {
+    const section = createElement("section", sectionClass);
     const heading = createElement(
       "h2",
       "text-2xl font-semibold tracking-tight text-red-900",
@@ -323,9 +366,17 @@
       "mt-3 leading-relaxed text-slate-600",
       "Illustrative example only; this flow is not confirmed project information.",
     );
+    const isAcLocalProject = project.name === "AC Local JFP";
+    const versionControlDiagram = isAcLocalProject
+      ? AC_LOCAL_VERSION_CONTROL_DIAGRAM
+      : GOPICK_VERSION_CONTROL_DIAGRAM;
+    const diagramThemeClass = isAcLocalProject
+      ? "project-version-control-ac-local"
+      : "project-version-control-gopick";
     const exampleDiagram = createWorkflowDiagram(
-      'flowchart LR\n    A["Change"] --> B["Review"] --> C["Updated version"]',
+      versionControlDiagram,
       "Illustrative Version Control Flow",
+      `mt-8 project-version-control-diagram ${diagramThemeClass}`,
     );
 
     backButton.type = "button";
@@ -356,84 +407,48 @@
     } else {
       const projectList = createElement(
         "ul",
-        "mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2",
+        "mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
       );
 
       projects.forEach((project) => {
-        const isStandaloneManual = project.name === "GoPick Manual";
         const projectItem = createElement(
           "li",
-          "project-card rounded-xl border border-slate-200 bg-white p-5 shadow-sm",
+          "project-card project-card-modern",
         );
         projectItem.setAttribute("data-team-page-card", project.name);
-
-        if (isStandaloneManual) {
-          projectItem.classList.add("project-card-manual");
-        }
-
-        const projectCardLink = createElement(
-          "a",
-          "block rounded-md text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700",
+        const projectCardSurface = createElement(
+          "button",
+          "project-card-surface",
         );
-        const projectCategory = createElement(
-          "p",
-          "text-xs font-semibold uppercase tracking-wide text-red-700",
-          "Project",
-        );
+
+        const projectIconContainer = createElement("div", "project-card-icon");
+        const projectIcon = createElement("i", `bx ${project.icon}`);
         const projectHeading = createElement(
           "h3",
-          "mt-1 text-xl font-semibold !text-red-900",
+          "project-card-title",
           project.name,
         );
-
-        projectCardLink.href = "#project-version-control";
-        projectCardLink.setAttribute(
+        const projectDescription = createElement(
+          "p",
+          "project-card-description",
+          project.description,
+        );
+        projectIcon.setAttribute("aria-hidden", "true");
+        projectIconContainer.append(projectIcon);
+        projectCardSurface.type = "button";
+        projectCardSurface.setAttribute(
           "aria-label",
           `View ${project.name} Version Control placeholder`,
         );
-        projectCardLink.addEventListener("click", (event) => {
-          event.preventDefault();
-          onProjectSelect(project, projectCardLink);
+        projectCardSurface.addEventListener("click", () => {
+          onProjectSelect(project, projectCardSurface);
         });
-        projectCardLink.append(projectCategory, projectHeading);
-
-        if (project.description) {
-          projectCardLink.append(
-            createElement(
-              "p",
-              "mt-2 leading-relaxed text-slate-600",
-              project.description,
-            ),
-          );
-        }
-
-        if (project.subsystems?.length) {
-          const subsystemList = createElement(
-            "ul",
-            "mt-3 space-y-3 border-l-2 border-red-100 pl-4",
-          );
-
-          project.subsystems.forEach((subsystem) => {
-            const subsystemItem = createElement("li");
-            const subsystemHeading = createElement(
-              "h4",
-              "text-sm font-semibold text-slate-800",
-              subsystem.name,
-            );
-            const subsystemDescription = createElement(
-              "p",
-              "mt-1 text-sm leading-relaxed text-slate-600",
-              subsystem.description,
-            );
-
-            subsystemItem.append(subsystemHeading, subsystemDescription);
-            subsystemList.append(subsystemItem);
-          });
-
-          projectCardLink.append(subsystemList);
-        }
-
-        projectItem.append(projectCardLink);
+        projectCardSurface.append(
+          projectIconContainer,
+          projectHeading,
+          projectDescription,
+        );
+        projectItem.append(projectCardSurface);
 
         if (project.url) {
           const projectUrl = new URL(project.url);
@@ -446,11 +461,11 @@
 
           const projectLinkSection = createElement(
             "div",
-            "mt-4 border-t border-red-100 pt-4",
+            "project-card-external-link",
           );
           const projectLink = createElement(
             "a",
-            "inline-flex min-h-11 items-center gap-2 font-semibold text-[#ed0019] transition-colors hover:text-[#d40018] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700",
+            "project-card-external-link-anchor",
           );
           const projectArrow = createElement(
             "i",
@@ -477,7 +492,7 @@
           projectItem.append(
             createElement(
               "p",
-              "mt-4 border-t border-red-100 pt-4 text-sm text-slate-600",
+              "project-card-missing-link",
               "Project website destination has not been provided.",
             ),
           );
@@ -531,35 +546,20 @@
     return section;
   };
 
-  const createDevTreeItems = (members) => {
+  // Development Tree member cards.
+  const createDevTreeItems = (members, levelIndex) => {
     const memberList = createElement(
       "ul",
-      "mt-4 space-y-3 border-l-2 border-slate-200 pl-5",
+      `dev-tree-level dev-tree-level-${levelIndex}`,
     );
 
     members.forEach((member) => {
-      const memberItem = createElement("li", "relative");
-      const memberCard = createElement(
-        "div",
-        "rounded-lg bg-white p-4 shadow-sm",
-      );
-      const memberName = createElement(
-        "h3",
-        "font-semibold text-red-900",
-        member.name,
-      );
-      const memberRole = createElement(
-        "p",
-        "mt-1 text-sm text-slate-600",
-        member.role,
-      );
+      const memberItem = createElement("li", "dev-tree-node");
+      const memberCard = createElement("article", "dev-tree-card");
+      const memberName = createElement("h3", "dev-tree-name", member.name);
+      const memberRole = createElement("p", "dev-tree-role", member.role);
 
       memberCard.append(memberName, memberRole);
-
-      if (member.children.length > 0) {
-        memberCard.append(createDevTreeItems(member.children));
-      }
-
       memberItem.append(memberCard);
       memberList.append(memberItem);
     });
@@ -567,51 +567,51 @@
     return memberList;
   };
 
-  const createDevTreeDirectory = (members) => {
-    const section = createElement("section", "mt-8");
-    const heading = createElement(
+  // Development Tree hierarchy and connectors.
+  const createDevTreeDirectory = (levels) => {
+    const section = createElement("section", "dev-tree-directory");
+    const directoryHeading = createElement(
       "h2",
-      "text-2xl font-semibold tracking-tight text-red-900",
-      "Team and roles",
+      "mb-4 text-2xl font-semibold tracking-tight text-red-900",
+      "Team Members and Roles",
     );
+    const hierarchy = createElement("div", "dev-tree-hierarchy");
 
-    section.append(heading);
+    levels.forEach((members, index) => {
+      if (index > 0) {
+        let connectorClass = "dev-tree-connector";
+        const parentMembers = levels[index - 1];
 
-    if (members.length === 0) {
-      const emptyState = createElement(
-        "p",
-        "mt-4 rounded-lg bg-red-50 p-4 leading-relaxed text-slate-700",
-        "Team members and role assignments have not been added yet.",
-      );
+        if (parentMembers.length === 2) {
+          connectorClass += " dev-tree-connector-2";
+        } else if (members.length === 3) {
+          connectorClass += " dev-tree-connector-3";
+        } else if (members.length === 1) {
+          connectorClass += " dev-tree-connector-single";
+        }
 
-      section.append(emptyState);
+        const connector = createElement("div", connectorClass);
 
-      return section;
-    }
+        if (parentMembers.length === 2 || members.length === 3) {
+          const branchCount = parentMembers.length === 2 ? 2 : 3;
 
-    section.append(createDevTreeItems(members));
+          for (let branchIndex = 0; branchIndex < branchCount; branchIndex++) {
+            connector.append(createElement("span", "dev-tree-branch"));
+          }
+        }
 
-    return section;
-  };
-
-  const validateDevTreeMembers = (members) => {
-    if (!Array.isArray(members)) {
-      throw new Error("AC Team Dev Tree data must be an array.");
-    }
-
-    members.forEach((member) => {
-      if (
-        typeof member.name !== "string" ||
-        typeof member.role !== "string" ||
-        !Array.isArray(member.children)
-      ) {
-        throw new Error(
-          "Every Dev Tree entry needs a name, role, and children.",
-        );
+        hierarchy.append(connector);
       }
 
-      validateDevTreeMembers(member.children);
+      const memberList = createDevTreeItems(members, index + 1);
+
+      memberList.style.setProperty("--dev-tree-columns", members.length);
+      hierarchy.append(memberList);
     });
+
+    section.append(directoryHeading, hierarchy);
+
+    return section;
   };
 
   const renderTeamPage = (teamData, definitions) => {
@@ -687,7 +687,6 @@
         const pageNotice = createElement(
           "p",
           "mb-6 rounded-lg bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-900",
-          undefined,
         );
 
         pageNotice.setAttribute("role", "note");
@@ -712,10 +711,10 @@
       if (isProjectsPage) {
         const projectsDirectory = createProjectsDirectory(
           pageData.projects,
-          (project, projectCardLink) => {
+          (project, projectCardSurface) => {
             const projectView = createProjectVersionControlView(project, () => {
               pageContent.replaceChildren(pageHeader, projectsDirectory);
-              projectCardLink.focus();
+              projectCardSurface.focus();
               document.dispatchEvent(new Event("markdown:rendered"));
             });
 
@@ -729,7 +728,7 @@
       }
 
       if (isDevTreePage) {
-        pageContent.append(createDevTreeDirectory(pageData.members));
+        pageContent.append(createDevTreeDirectory(pageData.levels));
       }
 
       appendWorkflowDetails(pageContent, pageData, definitions);
@@ -738,6 +737,7 @@
     pageRoot.replaceChildren(pageContent);
     pageRoot.setAttribute("aria-busy", "false");
     document.body.removeAttribute("data-team-page-loading");
+
     document.dispatchEvent(new Event("markdown:rendered"));
   };
 
@@ -753,6 +753,30 @@
     pageRoot.setAttribute("aria-busy", "false");
     document.body.removeAttribute("data-team-page-loading");
     console.error("AC Team page rendering failed:", error);
+  };
+
+  const validateDevTreeLevels = (levels) => {
+    if (!Array.isArray(levels) || levels.length === 0) {
+      throw new Error("AC Team Dev Tree must contain at least one level.");
+    }
+
+    levels.forEach((members, index) => {
+      if (!Array.isArray(members) || members.length === 0) {
+        throw new Error(`Dev Tree level ${index + 1} must contain members.`);
+      }
+
+      members.forEach((member) => {
+        if (
+          !member ||
+          typeof member.name !== "string" ||
+          typeof member.role !== "string"
+        ) {
+          throw new Error(
+            `Dev Tree level ${index + 1} contains an invalid member.`,
+          );
+        }
+      });
+    });
   };
 
   const loadTeamPageData = async () => {
@@ -782,7 +806,7 @@
       !teamData.projectsPage ||
       !Array.isArray(teamData.projectsPage.projects) ||
       !teamData.devTreePage ||
-      !Array.isArray(teamData.devTreePage.members) ||
+      !Array.isArray(teamData.devTreePage.levels) ||
       !teamData.workflows
     ) {
       throw new Error("AC Team page data has an invalid shape.");
@@ -805,12 +829,15 @@
         (project) =>
           !project ||
           typeof project.name !== "string" ||
+          typeof project.icon !== "string" ||
           (project.description !== undefined &&
             typeof project.description !== "string") ||
           (project.url !== undefined && typeof project.url !== "string") ||
           (project.versionControl !== undefined &&
             (!project.versionControl ||
-              typeof project.versionControl.status !== "string")) ||
+              typeof project.versionControl.status !== "string" ||
+              (project.versionControl.diagram !== undefined &&
+                typeof project.versionControl.diagram !== "string"))) ||
           (project.subsystems !== undefined &&
             (!Array.isArray(project.subsystems) ||
               project.subsystems.some(
@@ -828,7 +855,7 @@
       throw new Error("AC Team workflow hub guide is missing.");
     }
 
-    validateDevTreeMembers(teamData.devTreePage.members);
+    validateDevTreeLevels(teamData.devTreePage.levels);
 
     if (
       pageRoot.dataset.teamTheme &&
