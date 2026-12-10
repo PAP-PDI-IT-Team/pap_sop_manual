@@ -1,9 +1,11 @@
 # Design System
 
-The landing page uses Tailwind CSS utilities from the Tailwind browser CDN and
-Boxicons from its CDN. The site does not keep a generated CSS bundle or custom
-stylesheet. This keeps the current scaffold simple while it uses standard
-utilities and does not need to work offline.
+The site uses Tailwind CSS utilities from the Tailwind browser CDN and Boxicons
+from its CDN. It has no generated CSS bundle, but it does use the shared
+custom stylesheets `shared/css/site.css` for site presentation and
+`shared/css/markdown-content.css` for rendered manual content. Prefer existing
+Tailwind utilities and shared styles over adding new stylesheets. The site
+depends on CDN resources and requires an internet connection.
 
 ## Guidelines
 
@@ -23,18 +25,68 @@ utilities and does not need to work offline.
   states across content cards and reduced-motion-aware card and mobile-menu
   animations.
 - Keep active documentation navigation and important links in the established
-  blue and cyan palette.
+  blue and cyan palette. Use blue badges for reference material, cyan badges
+  for contributor guidance, and slate badges for status labels such as Draft.
 - Keep manual-page copy and previous/next controls compact, keyboard
   accessible, and aligned with the page title.
 - Give every clickable left-sidebar entry its own page. Keep the dynamic page
   TOC on the right for headings within that page.
 
+## Landing page patterns
+
+- Use `shared/images/logo-big.png` as the site-header mark and
+  `shared/images/logo-small.png` as the PNG favicon. Keep the decorative logo
+  out of the landing-page hero.
+- Keep the hero heading on two lines, with `Profiles Asia Pacific` in
+  `text-sky-200` and `Standard Operating Procedure` in white.
+- Style the primary hero button with `bg-sky-700`, white text,
+  `hover:bg-sky-800`, and `focus-visible:outline-cyan-300`. Keep it free of a
+  glow shadow.
+- Keep the decorative hero grid at 48px spacing with white 8%-opacity lines
+  and 40% layer opacity. Keep the grid hidden from assistive technology and
+  behind the content; do not add a circular glow layer.
+- On hover-capable devices, interactive cards use `translateY(-2px)` without
+  scaling, border color `#67e8f9`, and shadows
+  `0 10px 20px rgb(8 145 178 / 14%)` and `0 3px 8px rgb(37 99 235 / 8%)`.
+  Keep the `::before` tint fade and move feature icons with `translateY(-1px)`.
+  Card transform, border, and shadow transitions are 200ms; the tint fade is
+  220ms. Reduced-motion settings disable the transforms and transitions.
+- Use `shared/scripts/scroll-reveal.js` across every page. Reveal page headings,
+  section paragraphs, Markdown blocks, interactive cards, and glossary entries
+  individually as they enter the viewport. Use a 16px upward offset and a
+  500ms ease-out opacity and transform transition. Show content immediately
+  without motion when reduced motion is requested. Keep cards and glossary
+  entries as single reveal units rather than animating their nested text.
+- Show the landing-page `Ctrl K` hint from the `md` breakpoint up, using a
+  slate-100 background against the white search trigger. Keep it hidden on
+  mobile; inner pages retain their existing `sm` breakpoint and white hint
+  background.
+
+## Teams page patterns
+
+- Use a two-card layout for AC Team and DiscFlow Team, with the cards side by
+  side at wider widths and stacked on narrow screens.
+- Preserve AC's burgundy and red identity and DiscFlow's navy and teal identity.
+  Keep decorative rings and lighting subtle behind each card's content.
+- Keep each card as a full-card link with a visible inset keyboard focus ring.
+  Align the icon, identifier, heading, supporting copy, and bottom action in
+  the same structure across both cards.
+- Use only team details supported by project records. Keep undocumented
+  responsibilities and systems described as undocumented.
+- On hover-capable devices, lift team cards by 2px and move the action arrow by
+  4px without scaling the icon. Respect reduced-motion preferences.
+- Keep the desktop sidebar sticky within its page column so it stops before
+  the footer; do not resize or reposition it from a scroll handler.
+
 ## External resources
 
-| Resource                   | URL                                                     | Purpose                                      |
-| -------------------------- | ------------------------------------------------------- | -------------------------------------------- |
-| Tailwind CSS browser build | `https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4`   | Generates utilities from classes in the page |
-| Boxicons                   | `https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css` | Icon font used by the landing page           |
+| Resource                   | URL                                                                    | Purpose                                      |
+| -------------------------- | ---------------------------------------------------------------------- | -------------------------------------------- |
+| Tailwind CSS browser build | `https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5`              | Generates utilities from classes in the page |
+| Boxicons                   | `https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css`                | Icon font used by the landing page           |
+| Marked                     | `https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js`             | Parses Markdown into HTML                    |
+| DOMPurify                  | `https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js`      | Sanitizes rendered Markdown HTML             |
+| Mermaid                    | `https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs` | Renders diagrams in documentation            |
 
 These resources require an internet connection. If offline support becomes a
 requirement, revisit the delivery approach and document the added local assets.

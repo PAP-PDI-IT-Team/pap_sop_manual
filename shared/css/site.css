@@ -1,5 +1,7 @@
-html {
-  scrollbar-gutter: stable;
+@media (min-width: 1024px) {
+  html {
+    scrollbar-gutter: stable;
+  }
 }
 
 .interactive-card {
@@ -41,15 +43,44 @@ html {
   outline: none;
 }
 
-[data-team-navigation-list][hidden] {
+.feature-icon {
+  transition: transform 200ms ease;
+}
+
+.site-reveal-enabled .site-reveal-target {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out;
+}
+
+.site-reveal-enabled .site-reveal-target.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
   display: none;
 }
 
 @media (hover: hover) {
   .interactive-card:hover {
     transform: translateY(-2px);
+    transform: translateY(-2px);
     border-color: #67e8f9;
     box-shadow:
+      0 10px 20px rgb(8 145 178 / 14%),
+      0 3px 8px rgb(37 99 235 / 8%);
+  }
+
+  .site-reveal-enabled .site-reveal-target.interactive-card:hover {
+    transform: translateY(-2px);
       0 8px 18px rgb(8 145 178 / 14%),
       0 3px 8px rgb(37 99 235 / 8%);
   }
@@ -58,24 +89,31 @@ html {
     opacity: 1;
   }
 
-  .interactive-card:hover .feature-icon,
-  .interactive-card:hover .contributor-avatar {
-    transform: translateY(-2px) scale(1.04);
+  .interactive-card:hover .feature-icon {
+    transform: translateY(-1px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-reveal-enabled .site-reveal-target {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .interactive-card,
   .interactive-card::before,
-  .feature-icon,
-  .contributor-avatar {
+  .feature-icon {
     animation: none;
     transition: none;
   }
 
   .interactive-card:hover,
-  .interactive-card:hover .feature-icon,
-  .interactive-card:hover .contributor-avatar {
+  .interactive-card:hover .feature-icon {
+    transform: none;
+  }
+
+  .site-reveal-enabled .site-reveal-target.interactive-card:hover {
     transform: none;
   }
 }
@@ -86,18 +124,8 @@ html {
 
 @media (min-width: 1024px) {
   .site-sidebar {
+    min-height: calc(100vh - 5rem);
     padding: 1.5rem 1rem;
-    background: #ffffff;
-  }
-
-  .site-sidebar.is-footer-pinned > .scrollbar-hidden {
-    position: fixed;
-    z-index: 10;
-    top: 6rem;
-    left: var(--site-sidebar-panel-left);
-    height: var(--site-sidebar-panel-height);
-    max-height: none;
-    width: var(--site-sidebar-panel-width);
     background: #ffffff;
   }
 

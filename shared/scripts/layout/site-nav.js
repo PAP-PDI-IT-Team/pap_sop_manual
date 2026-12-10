@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const rootUrl = new URL("../../", document.currentScript.src);
+  const rootUrl = new URL("../../../", document.currentScript.src);
   const sidebarScrollPositionKey = "site-sidebar-scroll-position";
   const sidebarScrollDestinationKey = "site-sidebar-scroll-destination";
   const selectedTeamNavigationKey = "site-selected-team-navigation";
@@ -10,53 +10,76 @@
   const navigationGroups = [
     {
       title: "Get started",
-      links: [{ label: "Introduction", path: "index.html" }],
+      links: [
+        {
+          label: "Introduction",
+          path: "index.html",
+          description:
+            "One shared guide for IT procedures, project scope, and handoffs between departments.",
+        },
+      ],
     },
     {
       title: "Manual",
       links: [
         {
-          label: "Documentation",
-          path: "pages/documentation/index.html",
-          documentPath: "docs/README.md",
-          matchPathOnly: true,
-        },
-        {
           label: "Glossary",
           path: "pages/glossary/index.html",
           matchPathOnly: true,
+          description:
+            "Search and filter the terms and abbreviations used across the manual.",
         },
         {
-          label: "Structure",
-          path: "pages/structure/index.html",
-          matchPathOnly: true,
+          label: "Teams",
+          path: "docs/team_records/team-list.md",
+          description:
+            "Browse team pages, their systems, projects, and responsibilities.",
         },
         {
           label: "Teams",
           path: "pages/teams/index.html",
           matchPathOnly: true,
-          teamOverviewLinks: [
-            {
-              id: "ac-team",
-              label: "AC Local",
-              path: "pages/teams/ac-team/index.html",
-            },
-            {
-              id: "discflow",
-              label: "Discflow",
-              path: "pages/teams/discflow/index.html",
-            },
-          ],
+        },
+        {
+          label: "Implementation Workflow",
+          path: "pages/implementation-workflow/index.html",
+          matchPathOnly: true,
+        },
+        {
+          label: "Job Order Creation",
+          path: "pages/job-order-creation/index.html",
+          matchPathOnly: true,
+        },
+        {
+          label: "Version Control Practice",
+          path: "pages/version-control-practice/index.html",
+          matchPathOnly: true,
         },
       ],
     },
     {
-      title: "Draft",
+      title: "Manual Guides",
       links: [
+        {
+          label: "Documentation",
+          path: "pages/documentation/index.html",
+          documentPath: "docs/README.md",
+          description:
+            "Rules, conventions, and redirections for maintaining the manual.",
+        },
+        {
+          label: "Structure",
+          path: "pages/structure/index.html",
+          matchPathOnly: true,
+          description:
+            "How pages and folders are organized, and where new pages go.",
+        },
         {
           label: "SOP Template",
           path: "pages/sop-template/index.html",
           documentPath: "docs/sop-template.md",
+          description:
+            "A reusable format for writing a standard operating procedure.",
         },
       ],
     },
@@ -117,6 +140,7 @@
     ])
     .map((link) => ({
       label: link.label,
+      description: link.description,
       url: resolveLinkUrl(link.path, link.documentPath).href,
     }));
 
@@ -186,8 +210,9 @@
   const buildTeamNavigationMenu = (listItem, teamLinks, isDesktop) => {
     const selectedTeamId = getSelectedTeamId();
     const hasSelection = Boolean(selectedTeamId);
-    const teamListId = isDesktop
-      ? "desktop-team-navigation-links"
+    const teamListId =
+      isDesktop ?
+        "desktop-team-navigation-links"
       : "mobile-team-navigation-links";
     const teamList = createElementWithClass(
       "ul",
@@ -319,8 +344,9 @@
       const linkDocument = linkUrl.searchParams.get("doc");
       const isSameDocument = linkDocument === currentDocument;
 
-      const isCurrentLink = linkUrl.hash
-        ? currentUrl.hash === linkUrl.hash && (!linkDocument || isSameDocument)
+      const isCurrentLink =
+        linkUrl.hash ?
+          currentUrl.hash === linkUrl.hash && (!linkDocument || isSameDocument)
         : link.matchPathOnly ||
           (!hasCurrentHash && (!linkDocument || isSameDocument));
 
@@ -411,113 +437,55 @@
   const sidebarScrollContainer = document.querySelector(
     ".site-sidebar .scrollbar-hidden",
   );
-  const sidebar = document.querySelector(".site-sidebar");
 
-  if (sidebar) {
-    if (!sidebarScrollContainer) {
-      throw new Error("The desktop sidebar scroll container is missing.");
-    }
-
-    const pageFooter = document.querySelector("footer");
-
-    if (!(pageFooter instanceof HTMLElement)) {
-      throw new Error("The documentation page footer is missing.");
-    }
-
-    const updateSidebarFooterPosition = (updatePanelGeometry = false) => {
-      const footerBounds = pageFooter.getBoundingClientRect();
-      const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-      const isFooterVisible =
-        footerBounds.top < window.innerHeight && footerBounds.bottom > 0;
-      const isFooterPinned = sidebar.classList.contains("is-footer-pinned");
-
-      if (
-        isDesktop &&
-        isFooterVisible &&
-        (!isFooterPinned || updatePanelGeometry)
-      ) {
-        const sidebarBounds = sidebar.getBoundingClientRect();
-        const sidebarStyles = window.getComputedStyle(sidebar);
-        const panelStyles = window.getComputedStyle(sidebarScrollContainer);
-        const sidebarPaddingLeft = parseFloat(sidebarStyles.paddingLeft);
-        const sidebarPaddingRight = parseFloat(sidebarStyles.paddingRight);
-        const panelTop = parseFloat(panelStyles.top);
-
-        sidebar.style.setProperty(
-          "--site-sidebar-panel-left",
-          `${sidebarBounds.left + sidebarPaddingLeft}px`,
-        );
-        sidebar.style.setProperty(
-          "--site-sidebar-panel-width",
-          `${sidebar.clientWidth - sidebarPaddingLeft - sidebarPaddingRight}px`,
-        );
-        sidebar.style.setProperty(
-          "--site-sidebar-panel-height",
-          `${Math.max(0, footerBounds.top - panelTop)}px`,
-        );
-      }
-
-      sidebar.classList.toggle(
-        "is-footer-pinned",
-        isDesktop && isFooterVisible,
-      );
-    };
-
-    updateSidebarFooterPosition();
-    window.addEventListener("scroll", updateSidebarFooterPosition, {
-      passive: true,
-    });
-    window.addEventListener("resize", () => updateSidebarFooterPosition(true));
+  if (!(sidebarScrollContainer instanceof HTMLElement)) {
+    throw new Error("The desktop sidebar scroll container is missing.");
   }
 
-  if (sidebarScrollContainer) {
-    sidebarScrollContainer.addEventListener("click", (event) => {
-      if (
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      ) {
-        return;
-      }
+  sidebarScrollContainer.addEventListener("click", (event) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
 
-      const clickedLink = event.target.closest("a");
-
-      if (
-        !clickedLink ||
-        (clickedLink.target && clickedLink.target !== "_self") ||
-        new URL(clickedLink.href).origin !== window.location.origin
-      ) {
-        return;
-      }
-
-      sessionStorage.setItem(
-        sidebarScrollPositionKey,
-        String(sidebarScrollContainer.scrollTop),
-      );
-      sessionStorage.setItem(sidebarScrollDestinationKey, clickedLink.href);
-    });
-
-    const savedDestination = sessionStorage.getItem(
-      sidebarScrollDestinationKey,
-    );
-    const savedScrollPosition = Number(
-      sessionStorage.getItem(sidebarScrollPositionKey),
-    );
+    const clickedLink = event.target.closest("a");
 
     if (
-      savedDestination === window.location.href &&
-      Number.isFinite(savedScrollPosition)
+      !clickedLink ||
+      (clickedLink.target && clickedLink.target !== "_self") ||
+      new URL(clickedLink.href).origin !== window.location.origin
     ) {
-      requestAnimationFrame(() => {
-        sidebarScrollContainer.scrollTop = savedScrollPosition;
-      });
+      return;
     }
 
-    sessionStorage.removeItem(sidebarScrollDestinationKey);
-    sessionStorage.removeItem(sidebarScrollPositionKey);
+    sessionStorage.setItem(
+      sidebarScrollPositionKey,
+      String(sidebarScrollContainer.scrollTop),
+    );
+    sessionStorage.setItem(sidebarScrollDestinationKey, clickedLink.href);
+  });
+
+  const savedDestination = sessionStorage.getItem(sidebarScrollDestinationKey);
+  const savedScrollPosition = Number(
+    sessionStorage.getItem(sidebarScrollPositionKey),
+  );
+
+  if (
+    savedDestination === window.location.href &&
+    Number.isFinite(savedScrollPosition)
+  ) {
+    requestAnimationFrame(() => {
+      sidebarScrollContainer.scrollTop = savedScrollPosition;
+    });
   }
+
+  sessionStorage.removeItem(sidebarScrollDestinationKey);
+  sessionStorage.removeItem(sidebarScrollPositionKey);
 
   updateTeamNavigationSelection(getSelectedTeamId());
   updateActiveLinks();
