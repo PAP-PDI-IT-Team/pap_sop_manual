@@ -23,8 +23,35 @@ Record meaningful changes here. Date released versions when they are approved.
 
 ### [1.1.1]
 
-## Fixed
+### Added
 
+- Added the Level 3 AC Local Team overview page.
+- Added AC Local Team documentation pages for:
+  - Dev Tree
+  - Job Order Creation
+  - Job Order Workflow
+  - Projects
+    - Version Control Practice
+- Added shared team-page rendering functionality using structured team data.
+- Added project directory navigation and project-specific version control views.
+- Added workflow diagrams and structured workflow documentation.
+- Added the AC Local Team Dev Tree with its documented levels.
+- Added the required asset directories for the Teams and AC Local Team pages.
+
+### Updated
+
+- Improved Teams page card layouts, proportions, alignment, and mobile responsiveness.
+- Refined AC Local Team page layouts and navigation.
+- Converted team-page styling to Tailwind utilities.
+- Updated team-page script references and repaired internal page links.
+- Unified icon styling across AC Local Team pages.
+- Updated team records and site documentation to reflect the Teams structure.
+
+### Fixed
+
+- Corrected broken links and navigation paths across AC Local Team pages.
+- Fixed team-page script loading references.
+- Aligned the page folder structure with the GitHub Actions file-structure validation requirements.
 - Added the required asset directories for the Teams, AC Team, and Discflow pages.
 - Aligned folder structure with the GitHub Actions file structure validation to prevent missing directory errors.
 
