@@ -9,6 +9,13 @@ Record meaningful changes here. Date released versions when they are approved.
 - Added the required asset directories for the Teams, AC Team, and Discflow pages.
 - Aligned the folder structure with the GitHub Actions file structure validation to prevent missing directory errors.
 
+### Added
+
+- Created a dedicated Discflow documentation page under the PAP SOP Manual.
+- Added an overview explaining Discflow's purpose.
+- Added a workflow diagram to illustrate the process.
+- Organized documentation into clear and accessible sections.
+
 ## [1.1.0]
 
 ### Fixed
