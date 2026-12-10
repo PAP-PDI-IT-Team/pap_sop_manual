@@ -10,11 +10,26 @@ Record meaningful changes here. Date released versions when they are approved.
 - Refined shared JavaScript behavior for static page navigation.
 - Applied code formatting and validation checks.
 
+## [1.1.4] - 2026-12-10
+
+### Changed
+
+- Converted the Help Desk and Structure documentation from Markdown-based content to directly embedded HTML.
+- Embedded the Documentation and SOP Template content directly into their respective HTML pages.
+- Improved static page navigation and table-of-contents initialization by removing inline scripts and reusing shared JavaScript.
+
+### Maintenance
+
+- Improved consistency across the Documentation, SOP Template, Structure, and Help Desk pages.
+- Refined shared JavaScript behavior for static page navigation.
+- Applied code formatting and validation checks.
+
 ### [1.1.4]
 
 ## Fixed
 
 - Changed AC Local to Assessment Center
+- Restored Mermaid process flow diagram rendering on the SOP Template page.
 
 ### [1.1.3]
 

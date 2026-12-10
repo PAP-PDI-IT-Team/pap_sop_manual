@@ -27,19 +27,11 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
     <script src="../../shared/scripts/features/scroll-reveal.js" defer></script>
-
-    <!-- Shared website components -->
     <script src="../../shared/scripts/layout/site-nav.js" defer></script>
     <script src="../../shared/scripts/features/site-search.js" defer></script>
     <script src="../../shared/scripts/layout/mobile-nav.js" defer></script>
     <script src="../../shared/scripts/layout/site-footer.js" defer></script>
     <script src="../../shared/scripts/layout/site-header.js" defer></script>
-
-    <!-- Markdown renderer must load before the TOC script -->
-    <script
-      src="../../shared/scripts/renderers/markdown-renderer.js"
-      defer
-    ></script>
     <script
       src="../../shared/scripts/renderers/diagram-renderer.js"
       defer
@@ -48,14 +40,7 @@
     <script src="../../shared/scripts/features/back-to-top.js" defer></script>
   </head>
 
-  <body
-    id="top"
-    data-document-path="docs/sop-template.md"
-    data-document-title="SOP Template"
-    data-document-description="Reusable structure for writing a standard operating procedure."
-    class="min-h-screen bg-white text-slate-900 antialiased"
-  >
-    <!-- Header -->
+  <body id="top" class="min-h-screen bg-white text-slate-900 antialiased">
     <header
       class="site-header flex items-center justify-between gap-6 border-b border-slate-200 bg-white px-6 py-4 shadow-sm sm:px-8 md:sticky md:top-0 md:z-40"
     >
@@ -82,7 +67,7 @@
           <li>
             <a
               class="text-slate-700 transition hover:text-blue-700"
-              href="../../pages/glossary/index.html"
+              href="../glossary/index.html"
               >Glossary</a
             >
           </li>
@@ -115,6 +100,7 @@
             class="flex flex-col gap-6"
           ></nav>
         </div>
+
         <button
           class="fixed bottom-6 right-6 z-10 inline-flex size-12 items-center justify-center rounded-full border border-blue-800 bg-blue-700 text-white shadow-lg transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
           type="button"
@@ -126,11 +112,9 @@
       </dialog>
     </header>
 
-    <!-- Main layout -->
     <div
       class="mx-auto grid max-w-[90rem] grid-cols-1 gap-x-8 px-6 lg:grid-cols-[14rem_minmax(0,1fr)_12rem]"
     >
-      <!-- Left sidebar -->
       <aside class="hidden lg:block">
         <div
           class="scrollbar-hidden sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto overscroll-contain py-6 pr-3"
@@ -144,10 +128,8 @@
         </div>
       </aside>
 
-      <!-- Main content -->
       <main id="main" class="min-w-0 py-8">
         <div class="max-w-4xl">
-          <!-- Document information -->
           <div class="mb-8">
             <h1
               id="document-title"
@@ -164,7 +146,6 @@
             </p>
           </div>
 
-          <!-- Mobile table of contents -->
           <details
             class="mb-8 rounded-xl border border-slate-200 bg-white p-4 lg:hidden"
           >
@@ -175,17 +156,80 @@
             <nav data-toc aria-label="On this page" class="mt-4"></nav>
           </details>
 
-          <!-- Markdown content -->
           <article
             id="markdown-content"
             data-markdown-content
-            aria-busy="true"
+            aria-busy="false"
             class="markdown-content min-w-0"
-          ></article>
+          >
+            <h2 id="sop-title">[SOP title]</h2>
+
+            <p>
+              Template preview only. Replace bracketed prompts with
+              process-owner-approved information before publication. Do not
+              treat this template as an approved operating procedure.
+            </p>
+
+            <h2 id="document-details">Document details</h2>
+
+            <div class="overflow-x-auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Entry</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Document ID</td>
+                    <td>[Assign document ID]</td>
+                  </tr>
+                  <tr>
+                    <td>Version</td>
+                    <td>[Set version]</td>
+                  </tr>
+                  <tr>
+                    <td>Status</td>
+                    <td>[Draft / Approved]</td>
+                  </tr>
+                  <tr>
+                    <td>Process owner</td>
+                    <td>[Department / role]</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="departments-involved">Departments involved</h2>
+
+            <ul>
+              <li>
+                <strong>Lead department:</strong>
+                [Enter the process-owning department]
+              </li>
+              <li>
+                <strong>Supporting departments:</strong>
+                [Enter supporting departments]
+              </li>
+            </ul>
+
+            <h2 id="process-flow">Process flow</h2>
+
+            <p>
+              Illustrative process flow showing the general structure of an SOP.
+              Replace these steps with the approved process.
+            </p>
+
+            <pre><code class="language-mermaid">flowchart TD
+    A([01 Trigger]) --> B[02 Process step]
+    B --> C{03 Decision}
+    C -->|Approved| D([04 Outcome])
+    C -->|Needs revision| B</code></pre>
+          </article>
         </div>
       </main>
 
-      <!-- Right sidebar -->
       <aside class="hidden lg:block">
         <div class="sticky top-24 py-8">
           <h2 class="mb-4 text-sm font-semibold text-slate-900">
@@ -197,9 +241,7 @@
       </aside>
     </div>
 
-    <!-- Footer -->
-
-    <footer hidden class="bg-slate-950 px-6 py-6 text-slate-100 sm:px-8">
+    <footer class="bg-slate-950 px-6 py-6 text-slate-100 sm:px-8">
       <div class="mx-auto max-w-6xl text-center">
         <p class="text-lg font-semibold">PAP SOP Manual</p>
         <p class="mt-1 text-sm text-slate-400">Build. Align. Deliver.</p>
@@ -209,6 +251,7 @@
         &copy; <span id="footer-year"></span> PAP SOP Manual
       </p>
     </footer>
+
     <a
       href="#top"
       aria-label="Back to top"

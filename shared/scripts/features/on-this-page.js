@@ -366,17 +366,5 @@
   // Register global event listeners only once.
   document.addEventListener("markdown:rendered", initializeTableOfContents);
 
-  document.addEventListener("click", handleContentsClick);
-
-  document.addEventListener("scroll", handleScroll, { passive: true });
-
-  if ("onscrollend" in window) {
-    document.addEventListener("scrollend", handleScrollEnd);
-  }
-
-  // Initialize static pages immediately.
-  // Markdown pages wait for their rendering event.
-  if (!document.querySelector("[data-markdown-content]")) {
-    initializeTableOfContents();
-  }
+  initializeTableOfContents();
 })();

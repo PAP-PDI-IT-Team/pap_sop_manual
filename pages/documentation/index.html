@@ -27,29 +27,16 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
     <script src="../../shared/scripts/features/scroll-reveal.js" defer></script>
-
-    <!-- Shared website components -->
     <script src="../../shared/scripts/layout/site-nav.js" defer></script>
     <script src="../../shared/scripts/features/site-search.js" defer></script>
     <script src="../../shared/scripts/layout/mobile-nav.js" defer></script>
     <script src="../../shared/scripts/layout/site-footer.js" defer></script>
     <script src="../../shared/scripts/layout/site-header.js" defer></script>
-
-    <!-- Markdown renderer must load before the TOC script -->
-    <script
-      src="../../shared/scripts/renderers/markdown-renderer.js"
-      defer
-    ></script>
-    <script
-      src="../../shared/scripts/renderers/diagram-renderer.js"
-      defer
-    ></script>
     <script src="../../shared/scripts/features/on-this-page.js" defer></script>
     <script src="../../shared/scripts/features/back-to-top.js" defer></script>
   </head>
 
   <body id="top" class="min-h-screen bg-white text-slate-900 antialiased">
-    <!-- Header -->
     <header
       class="site-header flex items-center justify-between gap-6 border-b border-slate-200 bg-white px-6 py-4 shadow-sm sm:px-8 md:sticky md:top-0 md:z-40"
     >
@@ -76,7 +63,7 @@
           <li>
             <a
               class="text-slate-700 transition hover:text-blue-700"
-              href="../../pages/glossary/index.html"
+              href="../glossary/index.html"
               >Glossary</a
             >
           </li>
@@ -120,11 +107,9 @@
       </dialog>
     </header>
 
-    <!-- Main layout -->
     <div
       class="mx-auto grid max-w-[90rem] grid-cols-1 gap-x-8 px-6 lg:grid-cols-[14rem_minmax(0,1fr)_12rem]"
     >
-      <!-- Left sidebar -->
       <aside class="hidden lg:block">
         <div
           class="scrollbar-hidden sticky top-24 max-h-[calc(100vh-6rem)] overflow-y-auto overscroll-contain py-6 pr-3"
@@ -138,27 +123,19 @@
         </div>
       </aside>
 
-      <!-- Main content -->
       <main id="main" class="min-w-0 py-8">
         <div class="max-w-4xl">
-          <!-- Document information -->
           <div class="mb-8">
-            <h1
-              id="document-title"
-              class="text-3xl font-bold tracking-tight text-slate-900"
-            >
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900">
               Documentation
             </h1>
 
-            <p
-              id="document-description"
-              class="mt-3 text-base leading-7 text-slate-600"
-            >
-              Documentation and reference materials.
+            <p class="mt-3 text-base leading-7 text-slate-600">
+              Documentation rules, conventions, and references for maintaining
+              the PAP SOP Manual.
             </p>
           </div>
 
-          <!-- Mobile table of contents -->
           <details
             class="mb-8 rounded-xl border border-slate-200 bg-white p-4 lg:hidden"
           >
@@ -169,17 +146,94 @@
             <nav data-toc aria-label="On this page" class="mt-4"></nav>
           </details>
 
-          <!-- Markdown content -->
           <article
             id="markdown-content"
             data-markdown-content
-            aria-busy="true"
+            aria-busy="false"
             class="markdown-content min-w-0"
-          ></article>
+          >
+            <h2 id="rules">Rules</h2>
+
+            <ul>
+              <li>
+                Write for the role using the document. Keep entry pages brief;
+                place necessary detail in the owning topic.
+              </li>
+              <li>
+                Centralize document titles and subtitles in the
+                <a href="../../docs/table_of_content.md">table of contents</a>.
+                Link to its relevant section instead of maintaining duplicate
+                document lists (<a href="../glossary/index.html#28-dry"
+                  >DRY [28]</a
+                >).
+              </li>
+              <li>
+                Centralize jargon definitions in the
+                <a href="../glossary/index.html">glossary</a>, grouped by
+                concern. Give each entry a stable number; link the first prose
+                use of a term in each document to its numbered entry, for
+                example <a href="../glossary/index.html#1-jo">JO [1]</a>. Do not
+                repeat definitions across documents (DRY).
+              </li>
+              <li>
+                Keep rules and redirections here, directory layout in
+                <a href="../structure/index.html">structure</a>, navigation in
+                the table of contents, terminology in the glossary, and
+                operational details in their owning topics (<a
+                  href="../glossary/index.html#29-soc"
+                  >SoC [29]</a
+                >).
+              </li>
+              <li>
+                Add diagrams when documenting flows and handoffs. Prefer
+                <code>flowchart TD</code> so readers follow the sequence from
+                top to bottom. Preserve unknown branches and evidence
+                qualifications.
+              </li>
+              <li>
+                Keep draft and discovery status visible. Reported practice is
+                not an approved operating procedure.
+              </li>
+              <li>
+                Follow the
+                <a href="../../SOP.md">documentation maintenance SOP</a>
+                for review. Assign a process owner and approver before adopting
+                a procedure; check any corresponding HTML summary for
+                consistency.
+              </li>
+            </ul>
+
+            <h2 id="conventions">Conventions</h2>
+
+            <ul>
+              <li>
+                Use lowercase, hyphen-separated names for new page folders and
+                asset files.
+              </li>
+              <li>
+                Use <code>index.html</code> as each page folder's entry point.
+              </li>
+              <li>
+                Put reusable site-wide styles, scripts, data, and images under
+                <code>shared/</code>.
+              </li>
+              <li>
+                Keep page-specific styles and scripts under that page's
+                <code>assets/</code> folder.
+              </li>
+              <li>
+                Use relative paths so the site can run from a local folder or a
+                hosted subfolder.
+              </li>
+              <li>
+                Keep editable procedure sources and supporting references in
+                <code>docs/</code>.
+              </li>
+            </ul>
+          </article>
         </div>
       </main>
 
-      <!-- Right sidebar -->
       <aside class="hidden lg:block">
         <div class="sticky top-24 py-8">
           <h2 class="mb-4 text-sm font-semibold text-slate-900">
@@ -191,8 +245,6 @@
       </aside>
     </div>
 
-    <!-- Footer -->
-
     <footer hidden class="bg-slate-950 px-6 py-6 text-slate-100 sm:px-8">
       <div class="mx-auto max-w-6xl text-center">
         <p class="text-lg font-semibold">PAP SOP Manual</p>
@@ -203,6 +255,7 @@
         &copy; <span id="footer-year"></span> PAP SOP Manual
       </p>
     </footer>
+
     <a
       href="#top"
       aria-label="Back to top"
