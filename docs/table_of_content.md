@@ -12,6 +12,8 @@
   - [Development and validation](glossary.md#development-and-validation)
   - [Information and documentation](glossary.md#information-and-documentation)
 
+- [Help Desk](help-desk.md)
+
 - [Structure](structure.md)
 
 - [Implementation Workflow](processes/jo-implementation-workflow.md)
@@ -25,11 +27,22 @@
   - [Preparation and handover](processes/job-order-creation.md#preparation-and-handover)
   - [Details to verify](processes/job-order-creation.md#details-to-verify)
 
-- [Version Control Practice](processes/version-control-practice.md)
-  - [Branch flow](processes/version-control-practice.md#branch-flow)
-  - [Working with changes](processes/version-control-practice.md#working-with-changes)
-  - [Details to verify](processes/version-control-practice.md#details-to-verify)
+- [Version Control Practice](processes/ac-local/version-control-practice.md)
+  - [Branch flow](processes/ac-local/version-control-practice.md#branch-flow)
+  - [Working with changes](processes/ac-local/version-control-practice.md#working-with-changes)
+  - [Details to verify](processes/ac-local/version-control-practice.md#details-to-verify)
 
-- [List of Teams:](team_records/team-list.md)
+- [Teams](team_records/team-list.md)
   - [Assessment Center Team:](team_records/team-list.md#assessment-center-team)
+    - [JO Creation](../pages/teams/ac-team/index.html#jo-creation)
+    - [JO Workflow](../pages/teams/ac-team/index.html#jo-workflow)
+    - [Projects](../pages/teams/ac-team/index.html#projects)
+    - [Version Control](../pages/teams/ac-team/index.html#version-control)
+    - [Dev Tree](../pages/teams/ac-team/index.html#dev-tree)
   - [DiskFlow Team:](team_records/team-list.md#diskflow-team)
+    - [Team Contact](../pages/teams/diskflow-team/index.html#team-contact)
+    - [JO Creation](../pages/teams/diskflow-team/index.html#jo-creation)
+    - [JO Workflow](../pages/teams/diskflow-team/index.html#jo-workflow)
+    - [Projects](../pages/teams/diskflow-team/index.html#projects)
+    - [Version Control](../pages/teams/diskflow-team/index.html#version-control)
+    - [Dev Tree](../pages/teams/diskflow-team/index.html#dev-tree)

@@ -13,15 +13,22 @@
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
     />
     <link rel="stylesheet" href="../../shared/css/site.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../shared/images/logo-small.png"
+    />
     <link rel="stylesheet" href="assets/styles/glossary.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <script src="../../shared/scripts/site-nav.js" defer></script>
-    <script src="../../shared/scripts/site-search.js" defer></script>
-    <script src="../../shared/scripts/mobile-nav.js" defer></script>
-    <script src="../../shared/scripts/site-footer.js" defer></script>
-    <script src="../../shared/scripts/site-header.js" defer></script>
-    <script src="../../shared/scripts/on-this-page.js" defer></script>
-    <script src="../../shared/scripts/back-to-top.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <script src="../../shared/scripts/features/scroll-reveal.js" defer></script>
+    <script src="../../shared/scripts/layout/site-nav.js" defer></script>
+    <script src="../../shared/scripts/features/site-search.js" defer></script>
+    <script src="../../shared/scripts/layout/mobile-nav.js" defer></script>
+    <script src="../../shared/scripts/layout/site-footer.js" defer></script>
+    <script src="../../shared/scripts/layout/site-header.js" defer></script>
+    <script src="../../shared/scripts/features/on-this-page.js" defer></script>
+    <script src="../../shared/scripts/features/back-to-top.js" defer></script>
     <script src="assets/script/glossary.js" defer></script>
   </head>
 
@@ -40,10 +47,13 @@
       class="site-header flex items-center justify-between gap-6 border-b border-slate-200 bg-white px-6 py-4 shadow-sm sm:px-8 md:sticky md:top-0 md:z-40"
     >
       <a href="../../index.html" class="flex items-center gap-2">
-        <i
-          class="bx bx-book-open text-3xl text-blue-700"
-          aria-hidden="true"
-        ></i>
+        <img
+          src="../../shared/images/logo-big.png"
+          alt=""
+          width="36"
+          height="36"
+          class="size-9"
+        />
         <span class="text-lg font-semibold tracking-tight">PAP SOP Manual</span>
       </a>
 
@@ -895,7 +905,7 @@
         <p class="mt-1 text-sm text-slate-400">Build. Align. Deliver.</p>
       </div>
       <p class="mx-auto mt-6 max-w-6xl text-center text-xs text-slate-400">
-        &copy; <span id="footer-year">2026</span> PAP SOP Manual
+        &copy; <span id="footer-year"></span> PAP SOP Manual
       </p>
     </footer>
     <a

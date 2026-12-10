@@ -2,6 +2,51 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.1.1]
+
+### Updated
+
+- Grouped Documentation, Structure, and the draft SOP Template cards under a new Manual Guides landing-page section.
+- Added separate header links to the Quick Access and Manual Guides sections.
+- Applied alternating light gradients across the landing-page content sections.
+- Clarified the landing-page introduction and renamed the Quick Access section heading.
+- Aligned the landing-page header content within the same centered max-width container used by GoPick Manual.
+- Kept the search control inside the centered header container.
+- Matched the landing-page search trigger to GoPick Manual's compact header control while preserving the wider trigger on deeper pages.
+- Removed Glossary from the landing page's desktop header while retaining its mobile-menu link and card.
+- Removed the standalone Implementation Workflow, Job Order Creation, and Version Control Practice HTML pages; kept their Markdown source entries in the table of contents and removed obsolete HTML links from the README and structure references.
+- Grouped Documentation, Structure, and SOP Template under Manual Guides in the sidebar; aligned Manual links with Quick Access and removed global process links until team pages are ready.
+- Added a Back to top control to the landing page and removed hard-coded footer years from manual pages.
+- Added a sample Help Desk request-handling draft with placeholders for unconfirmed support channels, priorities, and escalation details.
+- Reworked the landing-page hero with updated messaging, a decorative grid, revised CTA styling, and a Learn more link to About.
+- Replaced the header book icons with the PAP logo and used the supplied small logo as the PNG favicon across the landing and manual pages.
+- Removed the hero logo and circular glow, split the title across two lines, accented the brand line in blue, and matched the primary CTA to the logo's blue.
+- Added a shared fade-up reveal for page headings, section copy, Markdown blocks, interactive cards, and individual glossary entries, with reduced-motion support.
+- Added the responsive Teams landing page with AC Team and DiscFlow Team cards and page asset placeholders.
+- Refined team cards with verified descriptions, full-card links, aligned actions, visible keyboard focus, restrained hover and arrow motion, and reduced-motion support.
+- Updated team navigation and documentation to use the DiscFlow page route and spelling.
+- Kept the desktop sidebar sticky within its page column so it stops before the footer without scroll-triggered resizing.
+- Renamed the Quick Access section anchor and updated the links that target it.
+- Replaced the Quick Access subtitle and Draft notice with a single approval-status sentence.
+- Showed the Ctrl K shortcut on the landing-page search trigger at desktop widths while preserving inner-page behavior.
+- Made the six Quick Access and Manual Guides cards fully clickable with card-wide keyboard focus.
+- Changed the Teams badge to Draft, removed contributor card hover styling and ordinal badges.
+- Reduced interactive-card hover movement, feature-icon motion, and shadow strength.
+- Corrected repository guidance to reflect runtime Markdown rendering and shared custom stylesheets.
+- Documented the current landing-page hero, CTA, card-hover, and search-shortcut patterns in the design system.
+- Added the shared SVG favicon to the landing page and all inner-page entry points.
+- Added a PNG favicon fallback alongside the existing SVG favicon.
+- Pinned Tailwind's browser CDN to version 4.3.5.
+- Distinguished Reference, For contributors, and Draft badges by purpose and color.
+- Documented the landing-page badge colors and updated the Tailwind CDN reference.
+
+### Fixed
+
+- Removed the overlapping link and card focus rings while keeping a keyboard-only card outline.
+- Prevented Teams from also highlighting Documentation in the sidebar.
+- Routed the landing-page Teams card through the same Markdown viewer as the sidebar.
+- Limited manual search to page titles and descriptions, excluding unrelated navigation and section headings.
+
 ## [1.1.0]
 
 ### Fixed

@@ -16,18 +16,32 @@
     return;
   }
 
+  const siteRootPath = new URL("../../../", document.currentScript.src)
+    .pathname;
+  const currentPagePath = window.location.pathname.replace(/index\.html$/, "");
+  const isLandingPage = currentPagePath === siteRootPath;
+  const LANDING_SEARCH_TRIGGER_CLASS =
+    "inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:justify-start";
+  const INNER_PAGE_SEARCH_TRIGGER_CLASS =
+    "inline-flex h-11 w-11 items-center justify-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-600 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:w-[min(20rem,45vw)] sm:justify-start sm:px-4";
+
   const triggerContainer = createElement(
     "div",
     "ml-auto flex items-center md:ml-4",
   );
   const trigger = createElement(
     "button",
-    "inline-flex h-11 w-11 items-center justify-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-600 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:w-[min(20rem,45vw)] sm:justify-start sm:px-4",
+    isLandingPage
+      ? LANDING_SEARCH_TRIGGER_CLASS
+      : INNER_PAGE_SEARCH_TRIGGER_CLASS,
   );
   trigger.type = "button";
   trigger.setAttribute("aria-label", "Search manual");
 
-  const searchIcon = createElement("i", "bx bx-search text-lg text-slate-500");
+  const searchIcon = createElement(
+    "i",
+    `bx bx-search ${isLandingPage ? "text-base" : "text-lg"} text-slate-500`,
+  );
   searchIcon.setAttribute("aria-hidden", "true");
   trigger.append(searchIcon);
 
@@ -38,17 +52,20 @@
   );
   trigger.append(searchLabel);
 
-  const shortcut = createElement(
-    "kbd",
-    "ml-auto hidden whitespace-nowrap rounded bg-white px-2 py-1 text-xs font-medium text-slate-600 sm:inline",
-    "Ctrl K",
-  );
+  const shortcutClass = isLandingPage
+    ? "ml-auto hidden whitespace-nowrap rounded bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600 md:inline"
+    : "ml-auto hidden whitespace-nowrap rounded bg-white px-2 py-1 text-xs font-medium text-slate-600 sm:inline";
+  const shortcut = createElement("kbd", shortcutClass, "Ctrl K");
   trigger.append(shortcut);
+
   triggerContainer.append(trigger);
 
   const navigation = siteHeader.querySelector('[aria-label="Primary"]');
   if (navigation) {
-    siteHeader.insertBefore(triggerContainer, navigation.nextSibling);
+    navigation.parentElement.insertBefore(
+      triggerContainer,
+      navigation.nextSibling,
+    );
   } else {
     siteHeader.append(triggerContainer);
   }
@@ -95,7 +112,7 @@
   const searchDescription = createElement(
     "p",
     "text-base text-slate-600",
-    "Search results show the page and section where the match lives.",
+    "Search page titles and descriptions.",
   );
   const resultStatus = createElement(
     "p",
@@ -114,34 +131,37 @@
   dialog.append(dialogTitle, searchPanel, searchDescription, resultRegion);
   document.body.append(dialog);
 
-  const searchItems = [];
   const normalizedNavigationItems =
     window.siteScripts && Array.isArray(window.siteScripts.navigationItems)
       ? window.siteScripts.navigationItems
       : [];
 
-  normalizedNavigationItems.forEach((item) => {
-    const navigationUrl = new URL(item.url);
-    if (!navigationUrl.hash) {
-      searchItems.push({
-        label: item.label,
-        description: "Page",
-        searchText: item.label,
-        preview: item.label,
-        url: navigationUrl.href,
-      });
-    }
-  });
-
-  if (!searchItems.length) {
-    searchItems.push({
-      label: "PAP SOP Manual",
-      description: "Page",
-      searchText: "PAP SOP Manual Home",
-      preview: "PAP SOP Manual",
-      url: new URL("index.html", document.baseURI).href,
-    });
+  if (!normalizedNavigationItems.length) {
+    throw new Error("Manual search requires shared site navigation data.");
   }
+
+  const searchItems = normalizedNavigationItems
+    .map((item) => {
+      if (
+        typeof item.label !== "string" ||
+        !item.label.trim() ||
+        typeof item.description !== "string" ||
+        !item.description.trim() ||
+        typeof item.url !== "string" ||
+        !item.url.trim()
+      ) {
+        throw new Error(
+          "Every searchable navigation item needs a title, description, and URL.",
+        );
+      }
+
+      return {
+        title: item.label,
+        description: item.description,
+        url: item.url,
+      };
+    })
+    .filter((item) => !new URL(item.url).hash);
 
   const openSearch = () => {
     if (!dialog.open) {
@@ -209,26 +229,27 @@
       return;
     }
 
-    const matchingItems = searchItems
-      .filter((item) => {
-        return (
-          item.label.toLowerCase().includes(normalizedQuery) ||
-          item.description.toLowerCase().includes(normalizedQuery) ||
-          item.searchText.toLowerCase().includes(normalizedQuery)
-        );
-      })
-      .slice(0, 12);
+    const matchingItems = searchItems.filter((item) => {
+      return (
+        item.title.toLowerCase().includes(normalizedQuery) ||
+        item.description.toLowerCase().includes(normalizedQuery)
+      );
+    });
 
     if (!matchingItems.length) {
-      resultStatus.textContent = "No matching pages or sections found.";
+      resultStatus.textContent = "No matching pages found.";
       resultStatus.classList.remove("hidden");
       return;
     }
 
-    resultStatus.textContent = `${matchingItems.length} matching result${matchingItems.length === 1 ? "" : "s"}.`;
+    const visibleItems = matchingItems.slice(0, 12);
+    resultStatus.textContent =
+      matchingItems.length > visibleItems.length
+        ? `Showing ${visibleItems.length} of ${matchingItems.length} matching pages.`
+        : `${matchingItems.length} matching page${matchingItems.length === 1 ? "" : "s"}.`;
     resultStatus.classList.remove("hidden");
 
-    matchingItems.forEach((item) => {
+    visibleItems.forEach((item) => {
       const listItem = document.createElement("li");
       const anchor = createElement(
         "a",
@@ -241,13 +262,13 @@
         createElement(
           "span",
           "block text-sm font-medium text-slate-500",
-          item.description,
+          "Page",
         ),
-        createElement("span", "block font-semibold text-slate-900", item.label),
+        createElement("span", "block font-semibold text-slate-900", item.title),
         createElement(
           "span",
           "mt-0.5 block text-sm text-slate-600",
-          item.preview,
+          item.description,
         ),
       );
 
@@ -260,121 +281,5 @@
 
   input.addEventListener("input", () => renderResults(input.value));
 
-  const uniquePageUrls = [...new Set(searchItems.map((item) => item.url))];
-
-  uniquePageUrls.forEach(async (pageUrl) => {
-    try {
-      const response = await fetch(pageUrl);
-      if (!response.ok) {
-        throw new Error(
-          `Search index could not load ${pageUrl}: ${response.status}`,
-        );
-      }
-
-      const documentText = await response.text();
-      const pageDocument = new DOMParser().parseFromString(
-        documentText,
-        "text/html",
-      );
-      const pageTitle =
-        pageDocument.querySelector("h1")?.textContent?.trim() ||
-        pageDocument.title ||
-        "PAP SOP Manual";
-      const matchedNavigationItem = searchItems.find(
-        (item) => item.url === pageUrl,
-      );
-
-      if (matchedNavigationItem) {
-        matchedNavigationItem.label = pageTitle;
-        matchedNavigationItem.description = "Page";
-        matchedNavigationItem.searchText =
-          pageDocument
-            .querySelector("main")
-            ?.textContent?.replace(/\s+/g, " ")
-            .trim() || pageTitle;
-        matchedNavigationItem.preview =
-          pageDocument
-            .querySelector("main p")
-            ?.textContent?.replace(/\s+/g, " ")
-            .trim() || pageTitle;
-      }
-
-      pageDocument.querySelectorAll("h1, h2, h3").forEach((heading) => {
-        const headingText = heading.textContent?.trim();
-        const headingId = heading.id;
-
-        if (!headingText || headingText === pageTitle) {
-          return;
-        }
-
-        const headingUrl = new URL(pageUrl);
-        if (headingId) {
-          headingUrl.hash = headingId;
-        }
-
-        const sectionContainer = heading.closest("section, article");
-        const sectionText = (
-          sectionContainer?.textContent ||
-          heading.parentElement?.textContent ||
-          headingText
-        )
-          .replace(/\s+/g, " ")
-          .trim();
-        const headingDescription = getHeadingDescription(heading);
-
-        searchItems.push({
-          label: headingText,
-          description: pageTitle,
-          searchText: sectionText,
-          preview: headingDescription || headingText,
-          url: headingUrl.href,
-        });
-      });
-
-      if (dialog.open) {
-        renderResults(input.value);
-      }
-    } catch (error) {
-      console.error("Could not load the shared search index.", error);
-    }
-  });
-
   renderResults("");
-
-  function getHeadingDescription(heading) {
-    let currentElement = heading;
-
-    while (currentElement.parentElement) {
-      let siblingElement = currentElement.nextElementSibling;
-
-      while (siblingElement) {
-        if (
-          siblingElement.matches("h1, h2, h3") ||
-          siblingElement.querySelector("h1, h2, h3")
-        ) {
-          break;
-        }
-
-        const paragraphElement = siblingElement.matches("p")
-          ? siblingElement
-          : siblingElement.querySelector("p");
-
-        if (paragraphElement) {
-          return (
-            paragraphElement.textContent?.replace(/\s+/g, " ").trim() || ""
-          );
-        }
-
-        siblingElement = siblingElement.nextElementSibling;
-      }
-
-      if (currentElement.parentElement.matches("main, body")) {
-        break;
-      }
-
-      currentElement = currentElement.parentElement;
-    }
-
-    return "";
-  }
 })();
