@@ -16,7 +16,8 @@
     return;
   }
 
-  const siteRootPath = new URL("../../", document.currentScript.src).pathname;
+  const siteRootPath = new URL("../../../", document.currentScript.src)
+    .pathname;
   const currentPagePath = window.location.pathname.replace(/index\.html$/, "");
   const isLandingPage = currentPagePath === siteRootPath;
   const LANDING_SEARCH_TRIGGER_CLASS =
