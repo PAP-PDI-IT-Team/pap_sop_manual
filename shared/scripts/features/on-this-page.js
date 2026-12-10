@@ -250,7 +250,5 @@
 
   document.addEventListener("markdown:rendered", initializeTableOfContents);
 
-  if (!document.querySelector("[data-markdown-content]")) {
-    initializeTableOfContents();
-  }
+  initializeTableOfContents();
 })();
