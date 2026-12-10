@@ -2,6 +2,12 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.1.3]
+
+### Fixed
+
+- Fixed the link pathing of the script links in Teams Page
+
 ## [1.1.2]
 
 ### Added
