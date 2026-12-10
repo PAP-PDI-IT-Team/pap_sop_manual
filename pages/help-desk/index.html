@@ -6,10 +6,10 @@
 
     <meta
       name="description"
-      content="Reported branch, change-selection, and release practices with details to verify."
+      content="Sample draft for receiving, assessing, resolving, and escalating IT support requests."
     />
 
-    <title>Version Control Practice | PAP SOP Manual</title>
+    <title>Help Desk | PAP SOP Manual</title>
 
     <link
       rel="stylesheet"
@@ -17,29 +17,52 @@
     />
 
     <link rel="stylesheet" href="../../shared/css/site.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../shared/images/logo-small.png"
+    />
     <link rel="stylesheet" href="../../shared/css/markdown-content.css" />
 
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <script src="../../shared/scripts/features/scroll-reveal.js" defer></script>
 
-    <script src="../../shared/scripts/site-nav.js" defer></script>
-    <script src="../../shared/scripts/site-search.js" defer></script>
-    <script src="../../shared/scripts/mobile-nav.js" defer></script>
-    <script src="../../shared/scripts/site-footer.js" defer></script>
-    <script src="../../shared/scripts/site-header.js" defer></script>
-    <script src="../../shared/scripts/diagram-renderer.js" defer></script>
-    <script src="../../shared/scripts/on-this-page.js" defer></script>
-    <script src="../../shared/scripts/back-to-top.js" defer></script>
+    <script src="../../shared/scripts/layout/site-nav.js" defer></script>
+    <script src="../../shared/scripts/features/site-search.js" defer></script>
+    <script src="../../shared/scripts/layout/mobile-nav.js" defer></script>
+    <script src="../../shared/scripts/layout/site-footer.js" defer></script>
+    <script src="../../shared/scripts/layout/site-header.js" defer></script>
+    <script
+      src="../../shared/scripts/renderers/markdown-renderer.js"
+      defer
+    ></script>
+    <script
+      src="../../shared/scripts/renderers/diagram-renderer.js"
+      defer
+    ></script>
+    <script src="../../shared/scripts/features/on-this-page.js" defer></script>
+    <script src="../../shared/scripts/features/back-to-top.js" defer></script>
   </head>
 
-  <body id="top" class="min-h-screen bg-white text-slate-900 antialiased">
+  <body
+    id="top"
+    data-document-path="docs/help-desk.md"
+    data-document-title="Help Desk"
+    data-document-description="Sample draft for receiving, assessing, resolving, and escalating IT support requests."
+    class="min-h-screen bg-white text-slate-900 antialiased"
+  >
     <header
       class="site-header flex items-center justify-between gap-6 border-b border-slate-200 bg-white px-6 py-4 shadow-sm sm:px-8 md:sticky md:top-0 md:z-40"
     >
       <a href="../../index.html" class="flex items-center gap-2">
-        <i
-          class="bx bx-book-open text-3xl text-blue-700"
-          aria-hidden="true"
-        ></i>
+        <img
+          src="../../shared/images/logo-big.png"
+          alt=""
+          width="36"
+          height="36"
+          class="size-9"
+        />
         <span class="text-lg font-semibold tracking-tight">PAP SOP Manual</span>
       </a>
 
@@ -55,7 +78,7 @@
           <li>
             <a
               class="text-slate-700 transition hover:text-blue-700"
-              href="../../pages/glossary/index.html"
+              href="../glossary/index.html"
               >Glossary</a
             >
           </li>
@@ -122,15 +145,15 @@
               id="document-title"
               class="text-3xl font-bold tracking-tight text-slate-900"
             >
-              Version Control Practice
+              Help Desk
             </h1>
 
             <p
               id="document-description"
               class="mt-3 text-base leading-7 text-slate-600"
             >
-              Reported branch, change-selection, and release practices with
-              details to verify.
+              Sample draft for receiving, assessing, resolving, and escalating
+              IT support requests.
             </p>
           </div>
 
@@ -144,94 +167,12 @@
             <nav data-toc aria-label="On this page" class="mt-4"></nav>
           </details>
 
-          <article class="markdown-content min-w-0">
-            <h2 id="branch-flow">Branch flow</h2>
-            <pre><code class="language-mermaid">flowchart TD
-    DEV[Dev branch] --&gt;|Branch off| FIX[Fix branch]
-    FIX --&gt;|PR and merge back| DEV
-    DEV --&gt;|Deployment| STAGING[Staging site]
-    STAGING --&gt;|Issues found| FIX
-    BASE[Main branch] --&gt;|Branch off| PRE[Pre-release branch]
-    STAGING --&gt;|Pass: manually copy selected lines from dev| PRE
-    PRE --&gt;|PR| PB[Preprod branch]
-    PB --&gt;|Deployment| PP[Preprod site]
-    PP --&gt;|ASD acceptance| MAINPR[PR to main]
-    MAINPR --&gt;|Authorized approval and senior merge| BASE[Main branch]
-    BASE --&gt;|Automatic deployment| LIVE[Live site]
-</code></pre>
-            <h2 id="working-with-changes">Working with changes</h2>
-            <table>
-              <thead>
-                <tr>
-                  <th>Stage</th>
-                  <th>What happens</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Development</td>
-                  <td>
-                    Branch from
-                    <a href="../glossary/index.html#17-dev">Dev [17]</a> to
-                    implement the fix. Open a PR back to dev; after merge, test
-                    on the staging site deployed from dev. Issues return to the
-                    fix branch and through another PR to dev.
-                  </td>
-                </tr>
-                <tr>
-                  <td>Change selection</td>
-                  <td>
-                    Create a
-                    <a href="../glossary/index.html#20-pre-release"
-                      >pre-release [20]</a
-                    >
-                    branch from main. Manually copy/edit the selected,
-                    staging-tested code lines from dev into it.
-                  </td>
-                </tr>
-                <tr>
-                  <td>Preproduction</td>
-                  <td>
-                    A
-                    <a href="../glossary/index.html#14-pr">PR [14]</a> proposes
-                    those changes for
-                    <a href="../glossary/index.html#19-preprod">preprod [19]</a
-                    >.
-                  </td>
-                </tr>
-                <tr>
-                  <td>Production</td>
-                  <td>
-                    After
-                    <a href="../glossary/index.html#6-asd">ASD [6]</a>
-                    acceptance, a PR targets main. An authorized person
-                    approves, a senior merges, and deployment is automatic.
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <p>
-              For QA, huddles, live checks, and closure, see the
-              <a href="../implementation-workflow/index.html"
-                >implementation workflow</a
-              >.
-            </p>
-            <h2 id="details-to-verify">Details to verify</h2>
-            <ul>
-              <li>
-                Confirm the branch and merge practices for dev, main,
-                pre-release, and preprod before adopting the reported flow.
-              </li>
-              <li>
-                Confirm who may approve a production-targeting pull request and
-                who is responsible for the final merge.
-              </li>
-              <li>
-                Confirm the evidence required for ASD acceptance, production
-                checks, and job-order closure.
-              </li>
-            </ul>
-          </article>
+          <article
+            id="markdown-content"
+            data-markdown-content
+            aria-busy="true"
+            class="markdown-content min-w-0"
+          ></article>
         </div>
       </main>
 
@@ -246,7 +187,7 @@
       </aside>
     </div>
 
-    <footer class="bg-slate-950 px-6 py-6 text-slate-100 sm:px-8">
+    <footer hidden class="bg-slate-950 px-6 py-6 text-slate-100 sm:px-8">
       <div class="mx-auto max-w-6xl text-center">
         <p class="text-lg font-semibold">PAP SOP Manual</p>
         <p class="mt-1 text-sm text-slate-400">Build. Align. Deliver.</p>
