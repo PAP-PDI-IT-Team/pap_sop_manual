@@ -1,4 +1,4 @@
-# AGENTS.md instructions
+# AGENTS.md Instructions
 
 Do not assume scope, confirmations, or intent from context unless explicitly verified in the repository or stated by the user.
 
@@ -8,7 +8,7 @@ Keep responses direct, factual, and based on verified repository state.
 
 ## Scope
 
-Apply these instructions everywhere
+Apply these instructions everywhere.
 
 ## Human Priority
 
@@ -21,8 +21,14 @@ Apply these instructions everywhere
 - This is a static, zero-build documentation site using HTML, Tailwind CSS, and browser JavaScript. Do not introduce a framework, bundler, package requirement, or build step without explicit approval.
 - The root `index.html` owns the home-page shell. Its page-specific assets live under `assets/`.
 - Reusable site-wide styles, scripts, data, and images belong under `shared/`.
-- Markdown source content lives under `docs/`. The Documentation, Help Desk, and SOP Template pages render selected Markdown files at runtime through `shared/scripts/markdown-renderer.js`. It fetches the source and uses Marked to render and DOMPurify to sanitize the HTML, loading both libraries from jsDelivr when needed. Treat Markdown as the source of truth; update related navigation or metadata as necessary and verify the rendered page.
-- `shared\scripts\on-this-page.js`owns shared inner-page navigation behavior.
+- Shared JavaScript files are organized by responsibility:
+  - `shared/scripts/layout/` for shared navigation, header, footer, and mobile layout behavior.
+  - `shared/scripts/features/` for reusable site features and interactions.
+  - `shared/scripts/renderers/` for content and diagram rendering.
+- When moving or reorganizing shared scripts, update every affected HTML script reference and any internal relative path calculations.
+- Resolve project-root URLs based on the actual script location. Do not assume that moving a script preserves its previous relative directory depth.
+- Markdown source content lives under `docs/`. The Documentation, Help Desk, and SOP Template pages render selected Markdown files at runtime through `shared/scripts/renderers/markdown-renderer.js`. It fetches the source and uses Marked to render and DOMPurify to sanitize the HTML, loading both libraries from jsDelivr when needed. Treat Markdown as the source of truth; update related navigation or metadata as necessary and verify the rendered page.
+- `shared/scripts/features/on-this-page.js` owns shared inner-page navigation behavior.
 - `design-system.md` is the source of truth for visual tokens and design decisions. Cross-reference it before changing colors, spacing, radii, or typography.
 
 ## Coding Principles
@@ -47,6 +53,8 @@ Apply these instructions everywhere
 
 - Verify changed pages render locally through a static file server.
 - Confirm changed shared assets and every applicable page reference remain synchronized.
+- Verify dynamically generated URLs and fetched resources resolve from the project root, not the script's nested directory.
+- Test navigation and runtime-loaded Markdown documents after moving or reorganizing shared scripts.
 - Update relevant `docs/*.md` files when behavior changes.
 - Ensure images have alternative text and form controls have labels.
 - Verify keyboard access, focus behavior, and relevant ARIA state for drawers, dialogs, navigation, and interactive controls.
@@ -65,11 +73,22 @@ Apply these instructions everywhere
 - Do not commit contribution work directly to `main`. Use one dedicated `<label>/<intent-summary>` branch per pull request.
 - Branch labels are limited to `feat` for new work and `fix` for changes, repairs, corrections, or alterations to existing work.
 - Write the branch intent summary in lowercase kebab-case with no more than five hyphen-separated words.
-- Commit labels are limited to `feat`, `fix`, or `docs`.
+- Commit types are limited to `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, and `ci`.
 - Use `docs` for any commit that changes a Markdown (`.md`) file, including additions, corrections, and removals.
-- Use `feat` for a new non-Markdown capability. Use `fix` for every other non-Markdown change, repair, alteration, refactor, maintenance task, or security correction.
+- Use `feat` for a new non-Markdown capability.
+- Use `fix` for repairs, corrections, or changes that restore existing functionality.
+- Use `refactor` for restructuring or improving code without changing its intended behavior.
+- Use `test` for adding or modifying tests.
+- Use `chore` for maintenance tasks and repository housekeeping.
+- Use `ci` for continuous integration and automation changes.
 - When one logical commit changes Markdown and non-Markdown files, use `docs`. Split it only when the changes are genuinely independent responsibilities.
-- Format commits as `<label>(<optional-scope>): <imperative summary>`. Keep summaries concise, specific, lowercase after the colon, and without a trailing period.
+- Format commit messages as `<type>(<optional-scope>): <imperative summary>`.
+- Keep commit subjects concise, specific, lowercase after the colon, and without a trailing period.
+- Leave one blank line after the commit subject.
+- The commit body must explain why the change is needed and list related changes that provide useful context.
+- Include a `Validation:` section listing commands executed and their results when relevant.
+- Include a `Related issue:` section using `Refs #123` or `Closes #123` when applicable. Do not invent issue references.
+- Do not claim that validation was performed unless the commands were actually executed.
 - One branch maps to one pull request and one changelog version. Additional commits in the same pull request do not create another version.
 - Every pull request targeting `main` requires approval from at least one reviewer other than the author.
 - Do not merge while requested changes or review conversations remain unresolved.
