@@ -32,6 +32,10 @@
     <script src="../../shared/scripts/layout/mobile-nav.js" defer></script>
     <script src="../../shared/scripts/layout/site-footer.js" defer></script>
     <script src="../../shared/scripts/layout/site-header.js" defer></script>
+    <script
+      src="../../shared/scripts/renderers/diagram-renderer.js"
+      defer
+    ></script>
     <script src="../../shared/scripts/features/on-this-page.js" defer></script>
     <script src="../../shared/scripts/features/back-to-top.js" defer></script>
   </head>
@@ -209,6 +213,19 @@
                 [Enter supporting departments]
               </li>
             </ul>
+
+            <h2 id="process-flow">Process flow</h2>
+
+            <p>
+              Illustrative process flow showing the general structure of an SOP.
+              Replace these steps with the approved process.
+            </p>
+
+            <pre><code class="language-mermaid">flowchart TD
+    A([01 Trigger]) --> B[02 Process step]
+    B --> C{03 Decision}
+    C -->|Approved| D([04 Outcome])
+    C -->|Needs revision| B</code></pre>
           </article>
         </div>
       </main>
@@ -244,11 +261,5 @@
     >
       <i class="bx bx-up-arrow-alt text-2xl" aria-hidden="true"></i>
     </a>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        document.dispatchEvent(new CustomEvent("markdown:rendered"));
-      });
-    </script>
   </body>
 </html>
