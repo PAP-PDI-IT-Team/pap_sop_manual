@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const rootUrl = new URL("../../", document.currentScript.src);
+  const rootUrl = new URL("../../../", document.currentScript.src);
   const sidebarScrollPositionKey = "site-sidebar-scroll-position";
   const sidebarScrollDestinationKey = "site-sidebar-scroll-destination";
 

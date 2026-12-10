@@ -38,7 +38,7 @@
     return;
   }
 
-  const rootUrl = new URL("../../", document.currentScript.src);
+  const rootUrl = new URL("../../../", document.currentScript.src);
   const documentUrl = new URL(documentPath, rootUrl);
 
   const loadLibraries = () => {
