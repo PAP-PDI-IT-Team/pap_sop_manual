@@ -4,10 +4,16 @@ Record meaningful changes here. Date released versions when they are approved.
 
 ### [1.1.1]
 
+### Added
+
+- Added team section chips to the Teams hub cards.
+
 ## Fixed
 
 - Added the required asset directories for the Teams, AC Team, and DiscFlow pages.
 - Aligned the folder structure with the GitHub Actions file structure validation to prevent missing directory errors.
+- Fixed the footer not reaching the bottom or right edge on narrow screens.
+- Removed the "PAP SOP MANUAL" eyebrow from the Teams page.
 
 ## [1.1.0]
 

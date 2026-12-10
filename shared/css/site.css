@@ -1,5 +1,7 @@
-html {
-  scrollbar-gutter: stable;
+@media (min-width: 1024px) {
+  html {
+    scrollbar-gutter: stable;
+  }
 }
 
 .interactive-card {
