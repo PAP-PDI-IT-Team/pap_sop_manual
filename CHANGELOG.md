@@ -2,11 +2,9 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
-### [1.1.5]
-
-- Once again fixed merged conflicts
-
 ### [1.1.4]
+
+## Fixed
 
 - Changed AC Local to Assessment Center
 
