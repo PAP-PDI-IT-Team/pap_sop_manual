@@ -30,9 +30,9 @@
   );
   const trigger = createElement(
     "button",
-    isLandingPage ?
-      LANDING_SEARCH_TRIGGER_CLASS
-    : INNER_PAGE_SEARCH_TRIGGER_CLASS,
+    isLandingPage
+      ? LANDING_SEARCH_TRIGGER_CLASS
+      : INNER_PAGE_SEARCH_TRIGGER_CLASS,
   );
   trigger.type = "button";
   trigger.setAttribute("aria-label", "Search manual");
@@ -131,9 +131,9 @@
   document.body.append(dialog);
 
   const normalizedNavigationItems =
-    window.siteScripts && Array.isArray(window.siteScripts.navigationItems) ?
-      window.siteScripts.navigationItems
-    : [];
+    window.siteScripts && Array.isArray(window.siteScripts.navigationItems)
+      ? window.siteScripts.navigationItems
+      : [];
 
   if (!normalizedNavigationItems.length) {
     throw new Error("Manual search requires shared site navigation data.");
@@ -243,9 +243,9 @@
 
     const visibleItems = matchingItems.slice(0, 12);
     resultStatus.textContent =
-      matchingItems.length > visibleItems.length ?
-        `Showing ${visibleItems.length} of ${matchingItems.length} matching pages.`
-      : `${matchingItems.length} matching page${matchingItems.length === 1 ? "" : "s"}.`;
+      matchingItems.length > visibleItems.length
+        ? `Showing ${visibleItems.length} of ${matchingItems.length} matching pages.`
+        : `${matchingItems.length} matching page${matchingItems.length === 1 ? "" : "s"}.`;
     resultStatus.classList.remove("hidden");
 
     visibleItems.forEach((item) => {
