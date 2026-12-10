@@ -2,6 +2,14 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.1.5]
+
+### Maintenance
+
+- Improved consistency across the Documentation, SOP Template, Structure, and Help Desk pages.
+- Refined shared JavaScript behavior for static page navigation.
+- Applied code formatting and validation checks.
+
 ## [1.1.4] - 2026-12-10
 
 ### Changed
