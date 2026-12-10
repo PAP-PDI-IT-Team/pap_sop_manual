@@ -10,7 +10,7 @@
 - GoPick JFP: Subsystem under GoPick
 - GoPick Manual: Standalone Subsystem records of GoPick, Link: https://manual.gopick.global/
 
-## DiskFlow Team:
+## DiscFlow Team:
 
 **Contact:** @cjmalabanan-tpg
 
