@@ -60,15 +60,16 @@
       window.clearTimeout(previousTimeout);
     }
 
-    teamPageCard.classList.remove("is-toc-highlighted");
+    const highlightClasses = [
+      "bg-red-50",
+      "shadow-[0_0_0_2px_rgb(237_0_25_/_20%)]",
+    ];
 
-    // Restart the animation when the same card is selected again.
-    void teamPageCard.offsetWidth;
-
-    teamPageCard.classList.add("is-toc-highlighted");
+    teamPageCard.classList.remove(...highlightClasses);
+    teamPageCard.classList.add(...highlightClasses);
 
     const timeout = window.setTimeout(() => {
-      teamPageCard.classList.remove("is-toc-highlighted");
+      teamPageCard.classList.remove(...highlightClasses);
       teamPageCardHighlightTimeouts.delete(teamPageCard);
     }, 500);
 
@@ -247,7 +248,7 @@
       (heading) =>
         !heading.closest("aside") &&
         !heading.closest("[data-glossary-entry]") &&
-        !heading.classList.contains("dev-tree-name") &&
+        !heading.hasAttribute("data-dev-tree-member-name") &&
         !(
           heading.tagName === "H3" && heading.closest("[data-topic-navigation]")
         ),

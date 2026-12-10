@@ -2,7 +2,7 @@
   "team": {
     "name": "AC Team",
     "description": "AC Team scope and overview.",
-    "about": "Sample introduction: The AC Team coordinates job-order requests and delivery work for AC and JFP - AC. This section brings together references for request creation, implementation, version control, projects, and team roles. Confirm this sample against the team's actual responsibilities before operational use.",
+    "about": "The AC Team coordinates job-order requests and delivery work for AC and JFP - AC. This section brings together references for request creation, implementation, version control, projects, and team roles.",
     "scope": ["AC", "JFP - AC"],
     "note": "Other team responsibilities have not yet been confirmed."
   },

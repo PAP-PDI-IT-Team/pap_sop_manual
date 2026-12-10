@@ -61,28 +61,28 @@
     teamPages.forEach((teamPage) => {
       const pageCard = createElement(
         "article",
-        "interactive-card flex min-h-60 flex-col rounded-xl bg-white p-6 shadow-sm",
+        "group flex min-h-60 flex-col rounded-xl border-0 bg-white p-6 shadow-[0_2px_8px_rgb(127_29_29_/_10%)] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_5px_12px_rgb(127_29_29_/_11%)] motion-reduce:transition-none motion-reduce:hover:transform-none",
       );
       pageCard.setAttribute("data-team-page-card", teamPage.id);
 
       const iconContainer = createElement(
         "div",
-        usesAcTeamTheme
-          ? "feature-icon mb-4 grid size-12 place-items-center rounded-full bg-red-50 text-[#ed0019]"
-          : "feature-icon mb-4 grid size-12 place-items-center rounded-full bg-blue-50 text-blue-700",
+        usesAcTeamTheme ?
+          "mb-4 grid size-12 place-items-center rounded-full bg-red-50 text-[#ed0019] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+        : "mb-4 grid size-12 place-items-center rounded-full bg-blue-50 text-blue-700 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-[1.01] motion-reduce:transition-none motion-reduce:group-hover:transform-none",
       );
       const pageIcon = createElement("i", `bx ${teamPage.icon} text-2xl`);
       const pageCardLink = createElement(
         "a",
-        usesAcTeamTheme
-          ? "group mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-[#ed0019] transition-colors hover:text-[#d40018] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
-          : "group mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 transition-colors hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700",
+        usesAcTeamTheme ?
+          "group mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-[#ed0019] transition-colors hover:text-[#d40018] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+        : "group mt-auto inline-flex min-h-11 items-center gap-2 whitespace-nowrap pt-3 font-semibold text-blue-700 transition-colors hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700",
       );
       const pageCardLinkText = createElement(
         "span",
-        usesAcTeamTheme
-          ? "decoration-red-300 underline-offset-4 group-hover:underline group-focus-visible:underline"
-          : "decoration-blue-300 underline-offset-4 group-hover:underline group-focus-visible:underline",
+        usesAcTeamTheme ?
+          "decoration-red-300 underline-offset-4 no-underline group-hover:underline group-focus-visible:underline"
+        : "decoration-blue-300 underline-offset-4 no-underline group-hover:underline group-focus-visible:underline",
         "Open page",
       );
       const cardHeading = createElement(
@@ -97,9 +97,9 @@
       );
       const pageType = createElement(
         "span",
-        usesAcTeamTheme
-          ? "mt-4 mb-2 inline-flex w-fit rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-900"
-          : "mt-4 mb-2 inline-flex w-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-900",
+        usesAcTeamTheme ?
+          "mt-4 mb-2 inline-flex w-fit rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-900"
+        : "mt-4 mb-2 inline-flex w-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-900",
         teamPage.category || "Team workflow",
       );
       const arrow = createElement("i", "bx bx-right-arrow-alt text-xl");
@@ -137,9 +137,9 @@
     const usesAcTeamTheme = pageRoot.dataset.teamTheme === "ac-team";
     const heroSection = createElement(
       "section",
-      usesAcTeamTheme
-        ? "team-overview-hero overflow-hidden rounded-2xl bg-gradient-to-br from-red-950 via-red-950 to-stone-900 text-white shadow-sm"
-        : "overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 text-white",
+      usesAcTeamTheme ?
+        "overflow-hidden rounded-2xl bg-gradient-to-br from-red-950 via-red-950 to-stone-900 text-white shadow-sm"
+      : "overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 text-white",
     );
     const heroContent = createElement(
       "div",
@@ -148,9 +148,9 @@
     const heroCopy = createElement("div");
     const eyebrow = createElement(
       "span",
-      usesAcTeamTheme
-        ? "inline-flex w-fit rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-red-800"
-        : "inline-flex w-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-900",
+      usesAcTeamTheme ?
+        "inline-flex w-fit rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wide text-red-800"
+      : "inline-flex w-fit rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-900",
       "Team overview",
     );
     const titleRow = createElement(
@@ -159,40 +159,40 @@
     );
     const heading = createElement(
       "h1",
-      usesAcTeamTheme
-        ? "text-4xl font-bold tracking-tight text-white sm:text-5xl"
-        : "text-4xl font-bold tracking-tight sm:text-5xl",
+      usesAcTeamTheme ?
+        "text-4xl font-bold tracking-tight text-white sm:text-5xl"
+      : "text-4xl font-bold tracking-tight sm:text-5xl",
       teamData.team.name,
     );
     const mobileIcon = createElement("span", "shrink-0 md:hidden");
     const mobileIconGlyph = createElement(
       "i",
-      usesAcTeamTheme
-        ? "bx bx-group text-5xl text-red-300"
-        : "bx bx-group text-5xl text-cyan-300",
+      usesAcTeamTheme ?
+        "bx bx-group text-5xl text-red-300"
+      : "bx bx-group text-5xl text-cyan-300",
     );
     const scopeLabel = createElement(
       "p",
-      usesAcTeamTheme
-        ? "mt-5 text-sm font-semibold uppercase tracking-wide text-red-100"
-        : "mt-5 text-sm font-semibold uppercase tracking-wide text-blue-100",
+      usesAcTeamTheme ?
+        "mt-5 text-sm font-semibold uppercase tracking-wide text-red-100"
+      : "mt-5 text-sm font-semibold uppercase tracking-wide text-blue-100",
       "Current scope",
     );
     const scopeList = createElement("ul", "mt-3 flex flex-wrap gap-2");
     const actionList = createElement("div", "mt-8 flex flex-wrap gap-3");
     const workflowLink = createElement(
       "a",
-      usesAcTeamTheme
-        ? "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#ed0019] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#d40018] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
-        : "inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow transition hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300",
+      usesAcTeamTheme ?
+        "inline-flex min-h-11 items-center justify-center rounded-lg bg-[#ed0019] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#d40018] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+      : "inline-flex min-h-11 items-center justify-center rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow transition hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300",
       "Explore team workflows",
     );
     const desktopIcon = createElement("div", "hidden justify-center md:flex");
     const desktopIconGlyph = createElement(
       "i",
-      usesAcTeamTheme
-        ? "bx bx-group text-[14rem] leading-none text-red-300"
-        : "bx bx-group text-[14rem] leading-none text-cyan-300",
+      usesAcTeamTheme ?
+        "bx bx-group text-[14rem] leading-none text-red-300"
+      : "bx bx-group text-[14rem] leading-none text-cyan-300",
     );
 
     heroSection.setAttribute("aria-labelledby", "team-overview-title");
@@ -205,9 +205,9 @@
     teamData.team.scope.forEach((scopeItem) => {
       const scopeTag = createElement(
         "li",
-        usesAcTeamTheme
-          ? "rounded-full bg-white px-3 py-1 text-sm font-medium text-red-900"
-          : "rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-medium text-white",
+        usesAcTeamTheme ?
+          "rounded-full bg-white px-3 py-1 text-sm font-medium text-red-900"
+        : "rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm font-medium text-white",
         scopeItem,
       );
 
@@ -353,7 +353,7 @@ flowchart TD
     const section = createElement("section", "mt-8");
     const backButton = createElement(
       "button",
-      "inline-flex min-h-11 items-center gap-2 font-semibold text-[#ed0019] underline decoration-red-300 underline-offset-4 transition-colors hover:text-[#d40018] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700",
+      "inline-flex min-h-11 items-center gap-2 font-semibold text-[#ed0019] transition-colors hover:text-[#d40018] hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700",
       "Back to Projects",
     );
     const heading = createElement(
@@ -367,16 +367,14 @@ flowchart TD
       "Illustrative example only; this flow is not confirmed project information.",
     );
     const isAcLocalProject = project.name === "AC Local JFP";
-    const versionControlDiagram = isAcLocalProject
-      ? AC_LOCAL_VERSION_CONTROL_DIAGRAM
+    const versionControlDiagram =
+      isAcLocalProject ?
+        AC_LOCAL_VERSION_CONTROL_DIAGRAM
       : GOPICK_VERSION_CONTROL_DIAGRAM;
-    const diagramThemeClass = isAcLocalProject
-      ? "project-version-control-ac-local"
-      : "project-version-control-gopick";
     const exampleDiagram = createWorkflowDiagram(
       versionControlDiagram,
       "Illustrative Version Control Flow",
-      `mt-8 project-version-control-diagram ${diagramThemeClass}`,
+      "mt-8 flex min-h-0 flex-col overflow-visible rounded-xl border border-slate-200 bg-slate-50 [&>h2]:px-4 [&>h2]:pt-4 [&_.rendered-diagram]:m-0 [&_.rendered-diagram]:flex [&_.rendered-diagram]:w-full [&_.rendered-diagram]:min-w-0 [&_.rendered-diagram]:max-w-full [&_.rendered-diagram]:items-center [&_.rendered-diagram]:justify-center [&_.rendered-diagram]:overflow-x-auto [&_.rendered-diagram]:overflow-y-hidden [&_.rendered-diagram]:bg-white [&_.rendered-diagram]:p-4 [&_.rendered-diagram_svg]:h-auto [&_.rendered-diagram_svg]:w-full [&_.rendered-diagram_svg]:max-w-full max-md:[&_.rendered-diagram]:justify-start",
     );
 
     backButton.type = "button";
@@ -413,24 +411,30 @@ flowchart TD
       projects.forEach((project) => {
         const projectItem = createElement(
           "li",
-          "project-card project-card-modern",
+          "group relative flex min-h-40 min-w-0 flex-col items-center justify-start gap-3 rounded-xl border border-slate-200 bg-[#fafafa] p-5 text-center shadow-[0_2px_8px_rgb(15_23_42_/_6%)] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_5px_12px_rgb(127_29_29_/_11%)] motion-reduce:transition-none motion-reduce:hover:transform-none",
         );
         projectItem.setAttribute("data-team-page-card", project.name);
         const projectCardSurface = createElement(
           "button",
-          "project-card-surface",
+          "flex w-full flex-1 cursor-pointer flex-col items-center gap-4 border-0 bg-transparent p-0 text-center focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#ed0019]",
         );
 
-        const projectIconContainer = createElement("div", "project-card-icon");
-        const projectIcon = createElement("i", `bx ${project.icon}`);
+        const projectIconContainer = createElement(
+          "div",
+          "grid size-14 place-items-center rounded-full bg-[rgb(255_40_62_/_85%)] text-white",
+        );
+        const projectIcon = createElement(
+          "i",
+          `bx ${project.icon} text-[1.75rem]`,
+        );
         const projectHeading = createElement(
           "h3",
-          "project-card-title",
+          "m-0 text-xl font-bold text-[#333333]",
           project.name,
         );
         const projectDescription = createElement(
           "p",
-          "project-card-description",
+          "m-0 leading-relaxed text-[#888888]",
           project.description,
         );
         projectIcon.setAttribute("aria-hidden", "true");
@@ -459,13 +463,10 @@ flowchart TD
             );
           }
 
-          const projectLinkSection = createElement(
-            "div",
-            "project-card-external-link",
-          );
+          const projectLinkSection = createElement("div", "mt-1");
           const projectLink = createElement(
             "a",
-            "project-card-external-link-anchor",
+            "inline-flex min-h-8 items-center gap-2 text-[0.8125rem] font-semibold text-[#ed0019] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#ed0019]",
           );
           const projectArrow = createElement(
             "i",
@@ -473,7 +474,7 @@ flowchart TD
           );
           const projectLinkText = createElement(
             "span",
-            "decoration-red-300 underline-offset-4 hover:underline",
+            "decoration-red-300 underline-offset-4 no-underline decoration-red-300 underline-offset-4 hover:underline focus-visible:underline",
             project.name,
           );
 
@@ -492,7 +493,7 @@ flowchart TD
           projectItem.append(
             createElement(
               "p",
-              "project-card-missing-link",
+              "mt-1 text-[0.8125rem] text-[#888888]",
               "Project website destination has not been provided.",
             ),
           );
@@ -550,15 +551,31 @@ flowchart TD
   const createDevTreeItems = (members, levelIndex) => {
     const memberList = createElement(
       "ul",
-      `dev-tree-level dev-tree-level-${levelIndex}`,
+      levelIndex === 1 ?
+        "m-0 grid w-full max-w-[42rem] grid-cols-2 items-center gap-4 p-0 max-md:grid-cols-1 max-md:row-gap-4"
+      : levelIndex === 2 || levelIndex === 3 ?
+        "m-0 grid w-full max-w-[26rem] grid-cols-1 items-center gap-4 p-0 max-md:row-gap-4"
+      : "m-0 grid w-full max-w-[58rem] grid-cols-3 items-center gap-x-6 gap-y-4 p-0 max-md:max-w-[26rem] max-md:grid-cols-1 max-md:row-gap-4",
     );
 
     members.forEach((member) => {
-      const memberItem = createElement("li", "dev-tree-node");
-      const memberCard = createElement("article", "dev-tree-card");
-      const memberName = createElement("h3", "dev-tree-name", member.name);
-      const memberRole = createElement("p", "dev-tree-role", member.role);
+      const memberItem = createElement("li", "flex min-w-0 justify-center");
+      const memberCard = createElement(
+        "article",
+        "flex h-32 w-72 min-w-0 flex-none flex-col items-center justify-center rounded-xl border border-red-100 bg-white p-5 text-center shadow-[0_2px_8px_rgb(127_29_29_/_8%)] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_10px_rgb(127_29_29_/_10%)] motion-reduce:transition-none motion-reduce:hover:transform-none max-md:w-full",
+      );
+      const memberName = createElement(
+        "h3",
+        "m-0 text-base font-bold leading-6 text-red-900",
+        member.name,
+      );
+      const memberRole = createElement(
+        "p",
+        "mt-2 text-sm leading-6 text-slate-500",
+        member.role,
+      );
 
+      memberName.setAttribute("data-dev-tree-member-name", "true");
       memberCard.append(memberName, memberRole);
       memberItem.append(memberCard);
       memberList.append(memberItem);
@@ -569,35 +586,58 @@ flowchart TD
 
   // Development Tree hierarchy and connectors.
   const createDevTreeDirectory = (levels) => {
-    const section = createElement("section", "dev-tree-directory");
+    const section = createElement("section", "mt-8 w-full");
     const directoryHeading = createElement(
       "h2",
       "mb-4 text-2xl font-semibold tracking-tight text-red-900",
       "Team Members and Roles",
     );
-    const hierarchy = createElement("div", "dev-tree-hierarchy");
+    const hierarchy = createElement(
+      "div",
+      "flex w-full flex-col items-center gap-0 max-md:gap-4",
+    );
 
     levels.forEach((members, index) => {
       if (index > 0) {
-        let connectorClass = "dev-tree-connector";
         const parentMembers = levels[index - 1];
+        const connectsTwoParents = parentMembers.length === 2;
+        const connectsThreeChildren = members.length === 3;
 
-        if (parentMembers.length === 2) {
-          connectorClass += " dev-tree-connector-2";
-        } else if (members.length === 3) {
-          connectorClass += " dev-tree-connector-3";
-        } else if (members.length === 1) {
-          connectorClass += " dev-tree-connector-single";
-        }
+        const connector = createElement(
+          "div",
+          connectsTwoParents ?
+            "relative grid h-10 w-full max-w-[42rem] grid-cols-2 items-center gap-4 max-md:hidden"
+          : connectsThreeChildren ?
+            "relative grid h-10 w-full max-w-[58rem] grid-cols-3 items-center gap-4 max-md:hidden"
+          : "h-10 w-0.5 bg-red-300 max-md:hidden",
+        );
 
-        const connector = createElement("div", connectorClass);
-
-        if (parentMembers.length === 2 || members.length === 3) {
-          const branchCount = parentMembers.length === 2 ? 2 : 3;
+        if (connectsTwoParents || connectsThreeChildren) {
+          const branchCount = connectsTwoParents ? 2 : 3;
 
           for (let branchIndex = 0; branchIndex < branchCount; branchIndex++) {
-            connector.append(createElement("span", "dev-tree-branch"));
+            connector.append(
+              createElement(
+                "span",
+                "justify-self-center h-1/2 w-0.5 bg-red-300",
+              ),
+            );
           }
+
+          connector.append(
+            createElement(
+              "span",
+              connectsTwoParents ?
+                "absolute left-1/4 right-1/4 top-1/2 h-0.5 bg-red-300"
+              : "absolute left-[16.666667%] right-[16.666667%] top-1/2 h-0.5 bg-red-300",
+            ),
+            createElement(
+              "span",
+              connectsTwoParents ?
+                "absolute left-1/2 top-1/2 h-1/2 w-0.5 -translate-x-1/2 bg-red-300"
+              : "absolute left-1/2 top-0 h-1/2 w-0.5 -translate-x-1/2 bg-red-300",
+            ),
+          );
         }
 
         hierarchy.append(connector);
@@ -620,15 +660,16 @@ flowchart TD
     const isWorkflowHub = pageId === "job-order-workflow";
     const isProjectsPage = pageId === "projects";
     const isDevTreePage = pageId === "dev-tree";
-    const pageData = isOverview
-      ? teamData.team
-      : isWorkflowHub
-        ? teamData.workflowHub
-        : isProjectsPage
-          ? teamData.projectsPage
-          : isDevTreePage
-            ? teamData.devTreePage
-            : teamData.workflows[pageId];
+    pageRoot.className =
+      isOverview ? "min-w-0 py-8" : (
+        "min-w-0 my-6 rounded-xl bg-white p-8 shadow-[0_2px_8px_rgb(127_29_29_/_8%)] max-md:my-3 max-md:p-4"
+      );
+    const pageData =
+      isOverview ? teamData.team
+      : isWorkflowHub ? teamData.workflowHub
+      : isProjectsPage ? teamData.projectsPage
+      : isDevTreePage ? teamData.devTreePage
+      : teamData.workflows[pageId];
     const pageTitleText = pageData?.title || pageData?.name;
     const pageDescription = document.querySelector('meta[name="description"]');
 
