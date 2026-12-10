@@ -1,5 +1,7 @@
-html {
-  scrollbar-gutter: stable;
+@media (min-width: 1024px) {
+  html {
+    scrollbar-gutter: stable;
+  }
 }
 
 .interactive-card {
@@ -121,17 +123,6 @@ html {
   .site-sidebar {
     min-height: calc(100vh - 5rem);
     padding: 1.5rem 1rem;
-    background: #ffffff;
-  }
-
-  .site-sidebar.is-footer-pinned > .scrollbar-hidden {
-    position: fixed;
-    z-index: 10;
-    top: 6rem;
-    left: var(--site-sidebar-panel-left);
-    height: var(--site-sidebar-panel-height);
-    max-height: none;
-    width: var(--site-sidebar-panel-width);
     background: #ffffff;
   }
 
