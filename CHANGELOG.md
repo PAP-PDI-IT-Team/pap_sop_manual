@@ -2,7 +2,7 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
-## [1.1.4] - 2026-12-10
+## [1.1.4] 
 
 ### Changed
 
@@ -12,6 +12,7 @@ Record meaningful changes here. Date released versions when they are approved.
 
 ### Fixed
 
+- Changed AC Local to Assessment Center
 - Restored Mermaid process flow diagram rendering on the SOP Template page.
 
 ## [1.1.3]
