@@ -10,7 +10,7 @@ Record meaningful changes here. Date released versions when they are approved.
 
 ## Fixed
 
-- Added the required asset directories for the Teams, AC Team, and DiscFlow pages.
+- Added the required asset directories for the Teams, AC Local, and DiscFlow pages.
 - Aligned the folder structure with the GitHub Actions file structure validation to prevent missing directory errors.
 - Fixed the footer not reaching the bottom or right edge on narrow screens.
 - Removed the "PAP SOP MANUAL" eyebrow from the Teams page.
