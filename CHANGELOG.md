@@ -4,13 +4,14 @@ Record meaningful changes here. Date released versions when they are approved.
 
 ### [1.1.4]
 
-- Fixed merged conflicts
+- - Changed AC Local to Assessment Center
 
 ### [1.1.3]
 
 ## Fixed
 
 - Fixed the link pathing of the script links in Teams Page
+- Fixed merged conflicts
 
 ### [1.1.2]
 
