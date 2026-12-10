@@ -1,8 +1,8 @@
 {
   "team": {
-    "name": "AC Team",
-    "description": "AC Team scope and overview.",
-    "about": "The AC Team coordinates job-order requests and delivery work for AC and JFP - AC. This section brings together references for request creation, implementation, version control, projects, and team roles.",
+    "name": "AC Local",
+    "description": "AC Local scope and overview.",
+    "about": "The AC Local coordinates job-order requests and delivery work for AC and JFP - AC. This section brings together references for request creation, implementation, version control, projects, and team roles.",
     "scope": ["AC", "JFP - AC"],
     "note": "Other team responsibilities have not yet been confirmed."
   },
@@ -33,7 +33,7 @@
       "title": "Dev Tree",
       "icon": "bx-network-chart",
       "category": "Team directory",
-      "description": "View AC Team members and their roles."
+      "description": "View AC Local members and their roles."
     }
   ],
   "workflowHub": {
@@ -152,7 +152,7 @@
     },
     "version-control-practice": {
       "title": "Version Control Practice",
-      "description": "Reported branch and release flow; confirm its application to AC Team.",
+      "description": "Reported branch and release flow; confirm its application to AC Local.",
       "status": "Draft: branch, approval, and merge responsibilities need confirmation.",
       "diagram": "flowchart TD\n    DEV[\"Dev\"] --> FIX[\"Fix branch\"]\n    FIX -->|PR and merge| DEV\n    DEV --> STG[\"Staging deployment\"]\n    STG -->|Issue| FIX\n    STG -->|Pass: select tested changes| PRE[\"Pre-release from main\"]\n    PRE -->|PR| PP[\"Preprod\"]\n    PP -->|ASD acceptance| MAIN[\"Authorized PR to main\"]\n    PP -->|Issue| FIX\n    MAIN --> LIVE[\"Senior merge and automatic deployment\"]",
       "sections": [
@@ -178,7 +178,7 @@
     "implementation-workflow": {
       "title": "Implementation Workflow",
       "description": "Reported feature and change delivery sequence.",
-      "status": "Draft: confirm this reported workflow applies to AC Team and verify closure criteria.",
+      "status": "Draft: confirm this reported workflow applies to AC Local and verify closure criteria.",
       "diagram": "flowchart TD\n    A[\"JO received\"] --> B[\"IT and ASD alignment huddle\"]\n    B --> C[\"Branch from Dev and implement\"]\n    C --> D[\"PR merge to Dev; deploy to Staging\"]\n    D --> E[\"Manual QA\"]\n    E -->|\"Issue\"| C\n    E -->|\"Pass\"| F[\"Select tested changes for Pre-release\"]\n    F --> G[\"PR to Preprod\"]\n    G --> H{\"UAT\"}\n    H -->|\"Issue found\"| C\n    H -->|\"Passed\"| I[\"ASD Demo\"]\n    I --> J[\"Authorized PR to main\"]\n    J --> K[\"Senior merge; auto-deploy\"]\n    K --> L[\"Live checks by QA and ASD\"]\n    L -->|\"Issue\"| C\n    L -->|\"Pass\"| M[\"Close JO: criteria unverified\"]",
       "sections": [
         {

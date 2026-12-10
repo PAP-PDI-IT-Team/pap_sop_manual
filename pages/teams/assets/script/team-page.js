@@ -5,7 +5,7 @@
   const glossaryData = window.siteScripts?.glossaryData;
 
   if (!(pageRoot instanceof HTMLElement)) {
-    throw new Error("The AC Team page root is missing.");
+    throw new Error("The AC Local page root is missing.");
   }
 
   if (!glossaryData?.load || !glossaryData?.appendText) {
@@ -30,7 +30,7 @@
     pageRoot,
     teamPages = teamData.pages,
     headingText = "Everything You Need",
-    introductionText = "Quick access to AC Team workflows.",
+    introductionText = "Quick access to AC Local workflows.",
   ) => {
     const teamRoot = pageRoot.dataset.teamRoot;
     const usesAcTeamTheme = pageRoot.dataset.teamTheme === "ac-team";
@@ -51,7 +51,7 @@
     );
 
     if (!teamRoot) {
-      throw new Error("The AC Team page is missing its team root URL.");
+      throw new Error("The AC Local page is missing its team root URL.");
     }
 
     section.id = "team-pages";
@@ -106,7 +106,7 @@
 
       if (!teamPage.icon) {
         throw new Error(
-          `The AC Team page "${teamPage.id}" is missing its icon.`,
+          `The AC Local page "${teamPage.id}" is missing its icon.`,
         );
       }
 
@@ -262,7 +262,7 @@ flowchart TD
     class DEVELOP,FEATURE,MAIN,RELEASE,PREPROD branch
     linkStyle default stroke:#64748b,stroke-width:1px`;
 
-  const GOPICK_VERSION_CONTROL_DIAGRAM = `%%{init: {'flowchart': {'nodeSpacing': 24, 'rankSpacing': 34, 'curve': 'basis'}}}%%
+  const GOPICK_MANUAL_VERSION_CONTROL_DIAGRAM = `%%{init: {'flowchart': {'nodeSpacing': 24, 'rankSpacing': 34, 'curve': 'basis'}}}%%
 flowchart TD
     PREVIEW["Deploy Preview Site"] --> READY_MERGE{"Ready to Merge?"}
     READY_MERGE -->|"Yes"| SQUASH["Squash Merge into main"]
@@ -349,6 +349,293 @@ flowchart TD
     return article;
   };
 
+  const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+
+  const createSvgElement = (tagName, attributes = {}) => {
+    const element = document.createElementNS(SVG_NAMESPACE, tagName);
+
+    Object.entries(attributes).forEach(([attributeName, attributeValue]) => {
+      element.setAttribute(attributeName, attributeValue);
+    });
+
+    return element;
+  };
+
+  const appendSvgText = (
+    container,
+    text,
+    horizontalPosition,
+    verticalPosition,
+    attributes = {},
+  ) => {
+    const label = createSvgElement("text", {
+      x: String(horizontalPosition),
+      y: String(verticalPosition),
+      ...attributes,
+    });
+
+    label.textContent = text;
+    container.append(label);
+    return label;
+  };
+
+  const appendSvgBox = (
+    container,
+    horizontalPosition,
+    verticalPosition,
+    width,
+    height,
+    text,
+    fill,
+    stroke,
+    textColor = "#ffffff",
+  ) => {
+    const rectangle = createSvgElement("rect", {
+      x: String(horizontalPosition),
+      y: String(verticalPosition),
+      width: String(width),
+      height: String(height),
+      rx: "8",
+      fill,
+      stroke,
+      "stroke-width": "2",
+    });
+    const textElement = appendSvgText(
+      container,
+      text,
+      horizontalPosition + width / 2,
+      verticalPosition + 29,
+      {
+        "text-anchor": "middle",
+        fill: textColor,
+        "font-size": "16",
+        "font-weight": "700",
+      },
+    );
+
+    container.append(rectangle);
+    container.append(textElement);
+  };
+
+  const appendSvgArrow = (container, pathData, stroke = "#fda4af") => {
+    container.append(
+      createSvgElement("path", {
+        d: pathData,
+        fill: "none",
+        stroke,
+        "stroke-width": "3",
+        "marker-end": "url(#goPickArrow)",
+      }),
+    );
+  };
+
+  const createGoPickTrunkDiagram = (sectionClass) => {
+    const section = createElement("section", sectionClass);
+    const heading = createElement(
+      "h2",
+      "text-2xl font-semibold tracking-tight text-red-900",
+      "Illustrative Version Control Flow",
+    );
+    const article = createElement("article", "rendered-diagram min-w-0");
+    const diagramSvg = createSvgElement("svg", {
+      viewBox: "0 0 800 900",
+      role: "img",
+      "aria-labelledby": "goPickTrunkTitle goPickTrunkDescription",
+      class: "h-auto w-full max-w-full",
+    });
+    const title = createSvgElement("title", { id: "goPickTrunkTitle" });
+    const description = createSvgElement("desc", {
+      id: "goPickTrunkDescription",
+    });
+
+    title.textContent = "GoPick JFP trunk-based version control flow";
+    description.textContent =
+      "A vertical main trunk with feature branches, Preview, Dev, Staging, and Production steps.";
+
+    const definitions = createSvgElement("defs");
+    const marker = createSvgElement("marker", {
+      id: "goPickArrow",
+      markerWidth: "8",
+      markerHeight: "8",
+      refX: "7",
+      refY: "4",
+      orient: "auto",
+    });
+    marker.append(
+      createSvgElement("path", {
+        d: "M0,0 L8,4 L0,8 Z",
+        fill: "#be123c",
+      }),
+    );
+    definitions.append(marker);
+    diagramSvg.append(title, description, definitions);
+
+    diagramSvg.append(
+      createSvgElement("rect", {
+        x: "8",
+        y: "8",
+        width: "784",
+        height: "884",
+        rx: "14",
+        fill: "#f8fafc",
+        stroke: "#e2e8f0",
+        "stroke-width": "2",
+      }),
+    );
+
+    appendSvgText(diagramSvg, "SHORT FEATURE BRANCHES", 40, 48, {
+      fill: "#9f1239",
+      "font-size": "13",
+      "font-weight": "700",
+      "letter-spacing": "1.2",
+    });
+    appendSvgText(diagramSvg, "SERVERS · DEV TO PRODUCTION", 40, 330, {
+      fill: "#9f1239",
+      "font-size": "13",
+      "font-weight": "700",
+      "letter-spacing": "1.2",
+    });
+
+    appendSvgArrow(diagramSvg, "M400 120 L400 780", "#7f1d1d");
+    appendSvgArrow(diagramSvg, "M400 210 C325 210 275 150 210 150");
+    appendSvgArrow(diagramSvg, "M210 210 C275 210 325 260 400 260");
+    appendSvgArrow(diagramSvg, "M400 210 C475 210 525 150 590 150");
+    appendSvgArrow(diagramSvg, "M400 210 C475 210 525 260 590 260");
+    appendSvgArrow(diagramSvg, "M400 290 L400 340");
+    appendSvgArrow(diagramSvg, "M400 430 L400 480");
+    appendSvgArrow(diagramSvg, "M400 570 L400 620");
+
+    appendSvgBox(
+      diagramSvg,
+      320,
+      75,
+      160,
+      45,
+      "main · trunk",
+      "#7f1d1d",
+      "#7f1d1d",
+    );
+    appendSvgBox(
+      diagramSvg,
+      75,
+      125,
+      180,
+      45,
+      "feature/JIRA-101",
+      "#be123c",
+      "#9f1239",
+    );
+    appendSvgBox(
+      diagramSvg,
+      75,
+      215,
+      180,
+      45,
+      "Preview",
+      "#fff1f2",
+      "#fda4af",
+      "#881337",
+    );
+    appendSvgBox(
+      diagramSvg,
+      545,
+      125,
+      180,
+      45,
+      "feature/JIRA-102",
+      "#be123c",
+      "#9f1239",
+    );
+    appendSvgBox(
+      diagramSvg,
+      545,
+      215,
+      180,
+      45,
+      "Preview",
+      "#fff1f2",
+      "#fda4af",
+      "#881337",
+    );
+    appendSvgBox(
+      diagramSvg,
+      320,
+      340,
+      160,
+      45,
+      "Dev · newest main",
+      "#9f1239",
+      "#881337",
+    );
+    appendSvgBox(
+      diagramSvg,
+      320,
+      480,
+      160,
+      45,
+      "Staging · QA copy",
+      "#c2410c",
+      "#9a3412",
+    );
+    appendSvgBox(
+      diagramSvg,
+      320,
+      620,
+      160,
+      45,
+      "Production · users",
+      "#e11d48",
+      "#be123c",
+    );
+
+    appendSvgText(diagramSvg, "1. branch off", 285, 178, {
+      fill: "#881337",
+      "font-size": "13",
+      "text-anchor": "middle",
+    });
+    appendSvgText(diagramSvg, "2. Preview", 165, 202, {
+      fill: "#881337",
+      "font-size": "13",
+      "text-anchor": "middle",
+    });
+    appendSvgText(diagramSvg, "3. squash and merge", 300, 250, {
+      fill: "#881337",
+      "font-size": "13",
+      "text-anchor": "middle",
+    });
+    appendSvgText(diagramSvg, "4. branch off", 515, 178, {
+      fill: "#881337",
+      "font-size": "13",
+      "text-anchor": "middle",
+    });
+    appendSvgText(diagramSvg, "5. Preview", 635, 202, {
+      fill: "#881337",
+      "font-size": "13",
+      "text-anchor": "middle",
+    });
+    appendSvgText(diagramSvg, "6. GitHub Actions", 440, 315, {
+      fill: "#881337",
+      "font-size": "13",
+    });
+    appendSvgText(diagramSvg, "7. QA copy", 440, 460, {
+      fill: "#881337",
+      "font-size": "13",
+    });
+    appendSvgText(diagramSvg, "8. same commit", 440, 600, {
+      fill: "#881337",
+      "font-size": "13",
+    });
+    appendSvgText(diagramSvg, "main trunk continues downward", 400, 725, {
+      fill: "#64748b",
+      "font-size": "14",
+      "text-anchor": "middle",
+    });
+
+    article.append(diagramSvg);
+    section.append(heading, article);
+    return section;
+  };
+
   const createProjectVersionControlView = (project, onBack) => {
     const section = createElement("section", "mt-8");
     const backButton = createElement(
@@ -367,14 +654,25 @@ flowchart TD
       "Illustrative example only; this flow is not confirmed project information.",
     );
     const isAcLocalProject = project.name === "AC Local JFP";
+    const isGoPickProject = project.name === "GoPick JFP";
     const versionControlDiagram = isAcLocalProject
       ? AC_LOCAL_VERSION_CONTROL_DIAGRAM
-      : GOPICK_VERSION_CONTROL_DIAGRAM;
-    const exampleDiagram = createWorkflowDiagram(
-      versionControlDiagram,
-      "Illustrative Version Control Flow",
-      "mt-8 flex min-h-0 flex-col overflow-visible rounded-xl border border-slate-200 bg-slate-50 [&>h2]:px-4 [&>h2]:pt-4 [&_.rendered-diagram]:m-0 [&_.rendered-diagram]:flex [&_.rendered-diagram]:w-full [&_.rendered-diagram]:min-w-0 [&_.rendered-diagram]:max-w-full [&_.rendered-diagram]:items-center [&_.rendered-diagram]:justify-center [&_.rendered-diagram]:overflow-x-auto [&_.rendered-diagram]:overflow-y-hidden [&_.rendered-diagram]:bg-white [&_.rendered-diagram]:p-4 [&_.rendered-diagram_svg]:h-auto [&_.rendered-diagram_svg]:w-full [&_.rendered-diagram_svg]:max-w-full max-md:[&_.rendered-diagram]:justify-start",
-    );
+      : GOPICK_MANUAL_VERSION_CONTROL_DIAGRAM;
+
+    if (!versionControlDiagram) {
+      throw new Error(
+        `AC Team project "${project.name}" is missing its Version Control diagram.`,
+      );
+    }
+    const diagramSectionClass =
+      "mt-8 flex min-h-0 flex-col overflow-visible rounded-xl border border-slate-200 bg-slate-50 [&>h2]:px-4 [&>h2]:pt-4 [&_.rendered-diagram]:m-0 [&_.rendered-diagram]:flex [&_.rendered-diagram]:w-full [&_.rendered-diagram]:min-w-0 [&_.rendered-diagram]:max-w-full [&_.rendered-diagram]:items-center [&_.rendered-diagram]:justify-center [&_.rendered-diagram]:overflow-x-auto [&_.rendered-diagram]:overflow-y-hidden [&_.rendered-diagram]:bg-white [&_.rendered-diagram]:p-4 [&_.rendered-diagram_svg]:h-auto [&_.rendered-diagram_svg]:w-full [&_.rendered-diagram_svg]:max-w-full max-md:[&_.rendered-diagram]:justify-start";
+    const exampleDiagram = isGoPickProject
+      ? createGoPickTrunkDiagram(diagramSectionClass)
+      : createWorkflowDiagram(
+          versionControlDiagram,
+          "Illustrative Version Control Flow",
+          diagramSectionClass,
+        );
 
     backButton.type = "button";
     backButton.addEventListener("click", onBack);
@@ -458,7 +756,7 @@ flowchart TD
 
           if (projectUrl.protocol !== "https:") {
             throw new Error(
-              `AC Team project "${project.name}" must use HTTPS.`,
+              `AC Local project "${project.name}" must use HTTPS.`,
             );
           }
 
@@ -675,11 +973,11 @@ flowchart TD
     const pageDescription = document.querySelector('meta[name="description"]');
 
     if (!pageData) {
-      throw new Error(`AC Team page data "${pageId}" is missing.`);
+      throw new Error(`AC Local page data "${pageId}" is missing.`);
     }
 
     if (!pageTitleText || !pageData.description) {
-      throw new Error(`AC Team page metadata "${pageId}" is incomplete.`);
+      throw new Error(`AC Local page metadata "${pageId}" is incomplete.`);
     }
 
     document.title = `${pageTitleText} | PAP SOP Manual`;
@@ -741,7 +1039,7 @@ flowchart TD
 
         if (!workflowPage) {
           throw new Error(
-            `AC Team workflow hub guide "${pageData.workflowPageId}" is missing.`,
+            `AC Local workflow hub guide "${pageData.workflowPageId}" is missing.`,
           );
         }
 
@@ -787,19 +1085,19 @@ flowchart TD
     const errorMessage = createElement(
       "p",
       "rounded-lg bg-red-50 p-4 text-red-900",
-      "AC Team page data could not be loaded. Please try again later.",
+      "AC Local page data could not be loaded. Please try again later.",
     );
 
     errorMessage.setAttribute("role", "alert");
     pageRoot.replaceChildren(errorMessage);
     pageRoot.setAttribute("aria-busy", "false");
     document.body.removeAttribute("data-team-page-loading");
-    console.error("AC Team page rendering failed:", error);
+    console.error("AC Local page rendering failed:", error);
   };
 
   const validateDevTreeLevels = (levels) => {
     if (!Array.isArray(levels) || levels.length === 0) {
-      throw new Error("AC Team Dev Tree must contain at least one level.");
+      throw new Error("AC Local Dev Tree must contain at least one level.");
     }
 
     levels.forEach((members, index) => {
@@ -825,14 +1123,14 @@ flowchart TD
     const dataPath = pageRoot.dataset.teamData;
 
     if (!dataPath) {
-      throw new Error("The AC Team page data URL is missing.");
+      throw new Error("The AC Local page data URL is missing.");
     }
 
     const response = await fetch(new URL(dataPath, document.baseURI));
 
     if (!response.ok) {
       throw new Error(
-        `AC Team page data could not be loaded (${response.status}).`,
+        `AC Local page data could not be loaded (${response.status}).`,
       );
     }
 
@@ -851,7 +1149,7 @@ flowchart TD
       !Array.isArray(teamData.devTreePage.levels) ||
       !teamData.workflows
     ) {
-      throw new Error("AC Team page data has an invalid shape.");
+      throw new Error("AC Local page data has an invalid shape.");
     }
 
     if (
@@ -863,7 +1161,7 @@ flowchart TD
           !teamPage.icon,
       )
     ) {
-      throw new Error("AC Team page data contains incomplete team pages.");
+      throw new Error("AC Local page data contains incomplete team pages.");
     }
 
     if (
@@ -890,11 +1188,11 @@ flowchart TD
               ))),
       )
     ) {
-      throw new Error("AC Team project data contains an invalid entry.");
+      throw new Error("AC Local project data contains an invalid entry.");
     }
 
     if (!teamData.workflows[teamData.workflowHub.workflowPageId]) {
-      throw new Error("AC Team workflow hub guide is missing.");
+      throw new Error("AC Local workflow hub guide is missing.");
     }
 
     validateDevTreeLevels(teamData.devTreePage.levels);
@@ -904,7 +1202,7 @@ flowchart TD
       pageRoot.dataset.teamTheme !== "ac-team"
     ) {
       throw new Error(
-        `AC Team page theme "${pageRoot.dataset.teamTheme}" is unsupported.`,
+        `AC Local page theme "${pageRoot.dataset.teamTheme}" is unsupported.`,
       );
     }
 

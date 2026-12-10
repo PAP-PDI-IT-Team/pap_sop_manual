@@ -38,7 +38,7 @@
           teamOverviewLinks: [
             {
               id: "ac-team",
-              label: "AC Team",
+              label: "AC Local",
               path: "pages/teams/ac-team/index.html",
             },
             {
@@ -186,8 +186,9 @@
   const buildTeamNavigationMenu = (listItem, teamLinks, isDesktop) => {
     const selectedTeamId = getSelectedTeamId();
     const hasSelection = Boolean(selectedTeamId);
-    const teamListId = isDesktop
-      ? "desktop-team-navigation-links"
+    const teamListId =
+      isDesktop ?
+        "desktop-team-navigation-links"
       : "mobile-team-navigation-links";
     const teamList = createElementWithClass(
       "ul",
@@ -319,8 +320,9 @@
       const linkDocument = linkUrl.searchParams.get("doc");
       const isSameDocument = linkDocument === currentDocument;
 
-      const isCurrentLink = linkUrl.hash
-        ? currentUrl.hash === linkUrl.hash && (!linkDocument || isSameDocument)
+      const isCurrentLink =
+        linkUrl.hash ?
+          currentUrl.hash === linkUrl.hash && (!linkDocument || isSameDocument)
         : link.matchPathOnly ||
           (!hasCurrentHash && (!linkDocument || isSameDocument));
 
