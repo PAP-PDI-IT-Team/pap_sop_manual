@@ -2,7 +2,7 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
-## [1.1.6]
+## [1.1.7]
 
 ### Added
 
