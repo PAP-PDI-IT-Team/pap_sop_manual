@@ -30,14 +30,10 @@
         },
         {
           label: "Teams",
-          path: "docs/team_records/team-list.md",
-          description:
-            "Browse team pages, their systems, projects, and responsibilities.",
-        },
-        {
-          label: "Teams",
           path: "pages/teams/index.html",
           matchPathOnly: true,
+          description:
+            "Browse team pages, their systems, projects, and responsibilities.",
         },
         {
           label: "Help Desk",
