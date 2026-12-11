@@ -17,7 +17,15 @@
     />
 
     <link rel="stylesheet" href="../../shared/css/site.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../../shared/images/logo-small.png"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <script src="../../shared/scripts/features/scroll-reveal.js" defer></script>
     <script src="../../shared/scripts/layout/site-nav.js" defer></script>
     <script src="../../shared/scripts/features/site-search.js" defer></script>
     <script src="../../shared/scripts/layout/mobile-nav.js" defer></script>
@@ -118,7 +126,7 @@
             <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">
               Teams
             </h1>
-            <p class="mt-2 text-base leading-7 text-slate-600">
+            <p class="mt-2 text-base leading-7 text-slate-600" data-reveal>
               Explore the teams behind PAP's systems and work.
             </p>
           </header>
@@ -127,175 +135,179 @@
             aria-label="Teams"
             class="grid w-full min-w-0 max-w-5xl gap-5 sm:grid-cols-2"
           >
-            <article
-              class="group group/card relative w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-red-900/30 bg-gradient-to-br from-red-950 via-red-950 to-stone-900 text-white shadow-md shadow-red-950/25 transition-all duration-200 hover:-translate-y-0.5 hover:border-red-400/60 hover:shadow-lg hover:shadow-red-950/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              <div
-                class="pointer-events-none absolute -right-8 -top-8 size-56 rounded-full bg-gradient-to-br from-red-400/15 via-red-500/5 to-transparent opacity-40 blur-xl transition-opacity duration-300 group-hover/card:opacity-70 motion-reduce:transition-none"
-                aria-hidden="true"
-              ></div>
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 size-32 rounded-full border border-red-500/30"
-                aria-hidden="true"
-              ></div>
-              <div
-                class="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full border border-red-500/20"
-                aria-hidden="true"
-              ></div>
-              <a
-                href="ac-team/index.html"
-                aria-label="AC Local, View team"
-                class="absolute inset-0 z-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
-              ></a>
-              <div
-                class="pointer-events-none relative z-10 flex h-full min-h-64 flex-col p-5"
+            <div class="h-full min-w-0" data-reveal>
+              <article
+                class="group group/card relative w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-red-900/30 bg-gradient-to-br from-red-950 via-red-950 to-stone-900 text-white shadow-md shadow-red-950/25 transition-all duration-200 hover:-translate-y-0.5 hover:border-red-400/60 hover:shadow-lg hover:shadow-red-950/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <div class="flex items-start gap-4">
-                  <span
-                    class="feature-icon grid size-14 shrink-0 place-items-center rounded-2xl border border-red-300/70 bg-gradient-to-br from-red-400 via-red-700 to-red-950 text-white shadow-lg shadow-red-500/30 transition-transform duration-200 motion-reduce:transition-none"
-                    aria-hidden="true"
-                  >
-                    <i class="bx bx-building-house text-2xl"></i>
-                  </span>
-                  <div class="min-w-0 grow pt-1">
-                    <div class="flex items-center justify-between gap-3">
-                      <h2
-                        class="text-2xl font-semibold leading-tight tracking-tight"
-                      >
-                        Assessment Center
-                      </h2>
-                      <span
-                        class="shrink-0 rounded-full border border-red-400/50 bg-red-800/70 px-3 py-1 text-xs font-semibold tracking-wide"
-                        aria-hidden="true"
-                      >
-                        AC
-                      </span>
+                <div
+                  class="pointer-events-none absolute -right-8 -top-8 size-56 rounded-full bg-gradient-to-br from-red-400/15 via-red-500/5 to-transparent opacity-40 blur-xl transition-opacity duration-300 group-hover/card:opacity-70 motion-reduce:transition-none"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="pointer-events-none absolute -right-5 -top-5 size-32 rounded-full border border-red-500/30"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full border border-red-500/20"
+                  aria-hidden="true"
+                ></div>
+                <a
+                  href="ac-team/index.html"
+                  aria-label="AC Local, View team"
+                  class="absolute inset-0 z-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+                ></a>
+                <div
+                  class="pointer-events-none relative z-10 flex h-full min-h-64 flex-col p-5"
+                >
+                  <div class="flex items-start gap-4">
+                    <span
+                      class="feature-icon grid size-14 shrink-0 place-items-center rounded-2xl border border-red-300/70 bg-gradient-to-br from-red-400 via-red-700 to-red-950 text-white shadow-lg shadow-red-500/30 transition-transform duration-200 motion-reduce:transition-none"
+                      aria-hidden="true"
+                    >
+                      <i class="bx bx-building-house text-2xl"></i>
+                    </span>
+                    <div class="min-w-0 grow pt-1">
+                      <div class="flex items-center justify-between gap-3">
+                        <h2
+                          class="text-2xl font-semibold leading-tight tracking-tight"
+                        >
+                          Assessment Center
+                        </h2>
+                        <span
+                          class="shrink-0 rounded-full border border-red-400/50 bg-red-800/70 px-3 py-1 text-xs font-semibold tracking-wide"
+                          aria-hidden="true"
+                        >
+                          AC
+                        </span>
+                      </div>
+                      <p class="mt-2 text-base leading-6 text-red-100">
+                        People Dynamics and GoPick systems
+                      </p>
                     </div>
-                    <p class="mt-2 text-base leading-6 text-red-100">
-                      People Dynamics and GoPick systems
-                    </p>
+                  </div>
+                  <div class="mt-5 flex w-full min-w-0 flex-wrap gap-2">
+                    <a
+                      href="ac-team/index.html"
+                      class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-red-300/35 bg-red-950/55 px-3 py-1.5 text-xs font-medium text-red-100 transition-colors hover:border-red-200/70 hover:bg-red-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                      >JO Creation</a
+                    >
+                    <a
+                      href="ac-team/index.html"
+                      class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-red-300/35 bg-red-950/55 px-3 py-1.5 text-xs font-medium text-red-100 transition-colors hover:border-red-200/70 hover:bg-red-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                      >JO Workflow</a
+                    >
+                    <a
+                      href="ac-team/index.html"
+                      class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-red-300/35 bg-red-950/55 px-3 py-1.5 text-xs font-medium text-red-100 transition-colors hover:border-red-200/70 hover:bg-red-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                      >Projects</a
+                    >
+                    <a
+                      href="ac-team/index.html"
+                      class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-red-300/35 bg-red-950/55 px-3 py-1.5 text-xs font-medium text-red-100 transition-colors hover:border-red-200/70 hover:bg-red-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                      >Dev Tree</a
+                    >
+                  </div>
+                  <div class="mt-auto">
+                    <span
+                      class="inline-flex min-h-10 w-fit items-center gap-2 pt-4 text-sm font-semibold text-red-100"
+                    >
+                      View team
+                      <i
+                        class="bx bx-right-arrow-alt text-xl transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                        aria-hidden="true"
+                      ></i>
+                    </span>
                   </div>
                 </div>
-                <div class="mt-5 flex w-full min-w-0 flex-wrap gap-2">
-                  <a
-                    href="ac-team/index.html"
-                    class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-red-300/35 bg-red-950/55 px-3 py-1.5 text-xs font-medium text-red-100 transition-colors hover:border-red-200/70 hover:bg-red-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                    >JO Creation</a
-                  >
-                  <a
-                    href="ac-team/index.html"
-                    class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-red-300/35 bg-red-950/55 px-3 py-1.5 text-xs font-medium text-red-100 transition-colors hover:border-red-200/70 hover:bg-red-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                    >JO Workflow</a
-                  >
-                  <a
-                    href="ac-team/index.html"
-                    class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-red-300/35 bg-red-950/55 px-3 py-1.5 text-xs font-medium text-red-100 transition-colors hover:border-red-200/70 hover:bg-red-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                    >Projects</a
-                  >
-                  <a
-                    href="ac-team/index.html"
-                    class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-red-300/35 bg-red-950/55 px-3 py-1.5 text-xs font-medium text-red-100 transition-colors hover:border-red-200/70 hover:bg-red-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                    >Dev Tree</a
-                  >
-                </div>
-                <div class="mt-auto">
-                  <span
-                    class="inline-flex min-h-10 w-fit items-center gap-2 pt-4 text-sm font-semibold text-red-100"
-                  >
-                    View team
-                    <i
-                      class="bx bx-right-arrow-alt text-xl transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                      aria-hidden="true"
-                    ></i>
-                  </span>
-                </div>
-              </div>
-            </article>
+              </article>
+            </div>
 
-            <article
-              class="group group/card relative w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-teal-900/30 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white shadow-md shadow-slate-950/30 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300/60 hover:shadow-lg hover:shadow-teal-950/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-            >
-              <div
-                class="pointer-events-none absolute -right-8 -top-8 size-56 rounded-full bg-gradient-to-br from-teal-300/15 via-teal-500/5 to-transparent opacity-40 blur-xl transition-opacity duration-300 group-hover/card:opacity-70 motion-reduce:transition-none"
-                aria-hidden="true"
-              ></div>
-              <div
-                class="pointer-events-none absolute -right-5 -top-5 size-32 rounded-full border border-teal-400/25"
-                aria-hidden="true"
-              ></div>
-              <div
-                class="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full border border-teal-400/15"
-                aria-hidden="true"
-              ></div>
-              <a
-                href="discflow-team/index.html"
-                aria-label="DiscFlow Team, View team"
-                class="absolute inset-0 z-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
-              ></a>
-              <div
-                class="pointer-events-none relative z-10 flex h-full min-h-64 flex-col p-5"
+            <div class="h-full min-w-0" data-reveal>
+              <article
+                class="group group/card relative w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-teal-900/30 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950 text-white shadow-md shadow-slate-950/30 transition-all duration-200 hover:-translate-y-0.5 hover:border-teal-300/60 hover:shadow-lg hover:shadow-teal-950/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
-                <div class="flex items-start gap-4">
-                  <span
-                    class="feature-icon grid size-14 shrink-0 place-items-center rounded-2xl border border-teal-200/60 bg-gradient-to-br from-teal-300 via-teal-700 to-teal-950 text-teal-50 shadow-lg shadow-teal-400/25 transition-transform duration-200 motion-reduce:transition-none"
-                    aria-hidden="true"
-                  >
-                    <i class="bx bx-git-branch text-2xl"></i>
-                  </span>
-                  <div class="min-w-0 grow pt-1">
-                    <div class="flex items-center justify-between gap-3">
-                      <h2
-                        class="text-2xl font-semibold leading-tight tracking-tight"
-                      >
-                        DiscFlow Team
-                      </h2>
-                      <span
-                        class="shrink-0 rounded-full border border-teal-300/40 bg-teal-900/70 px-3 py-1 text-xs font-semibold tracking-wide text-teal-100"
-                        aria-hidden="true"
-                      >
-                        DF
-                      </span>
+                <div
+                  class="pointer-events-none absolute -right-8 -top-8 size-56 rounded-full bg-gradient-to-br from-teal-300/15 via-teal-500/5 to-transparent opacity-40 blur-xl transition-opacity duration-300 group-hover/card:opacity-70 motion-reduce:transition-none"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="pointer-events-none absolute -right-5 -top-5 size-32 rounded-full border border-teal-400/25"
+                  aria-hidden="true"
+                ></div>
+                <div
+                  class="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full border border-teal-400/15"
+                  aria-hidden="true"
+                ></div>
+                <a
+                  href="discflow-team/index.html"
+                  aria-label="DiscFlow Team, View team"
+                  class="absolute inset-0 z-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white"
+                ></a>
+                <div
+                  class="pointer-events-none relative z-10 flex h-full min-h-64 flex-col p-5"
+                >
+                  <div class="flex items-start gap-4">
+                    <span
+                      class="feature-icon grid size-14 shrink-0 place-items-center rounded-2xl border border-teal-200/60 bg-gradient-to-br from-teal-300 via-teal-700 to-teal-950 text-teal-50 shadow-lg shadow-teal-400/25 transition-transform duration-200 motion-reduce:transition-none"
+                      aria-hidden="true"
+                    >
+                      <i class="bx bx-git-branch text-2xl"></i>
+                    </span>
+                    <div class="min-w-0 grow pt-1">
+                      <div class="flex items-center justify-between gap-3">
+                        <h2
+                          class="text-2xl font-semibold leading-tight tracking-tight"
+                        >
+                          DiscFlow Team
+                        </h2>
+                        <span
+                          class="shrink-0 rounded-full border border-teal-300/40 bg-teal-900/70 px-3 py-1 text-xs font-semibold tracking-wide text-teal-100"
+                          aria-hidden="true"
+                        >
+                          DF
+                        </span>
+                      </div>
+                      <p class="mt-3 text-base leading-6 text-teal-200">
+                        Responsibilities and systems are not yet documented.
+                      </p>
                     </div>
-                    <p class="mt-3 text-base leading-6 text-teal-200">
-                      Responsibilities and systems are not yet documented.
-                    </p>
+                  </div>
+                  <div class="mt-5 flex w-full min-w-0 flex-wrap gap-2">
+                    <a
+                      href="discflow-team/index.html"
+                      class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-teal-200/35 bg-teal-950/55 px-3 py-1.5 text-xs font-medium text-teal-100 transition-colors hover:border-teal-100/70 hover:bg-teal-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                      >Process</a
+                    >
+                    <a
+                      href="discflow-team/index.html"
+                      class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-teal-200/35 bg-teal-950/55 px-3 py-1.5 text-xs font-medium text-teal-100 transition-colors hover:border-teal-100/70 hover:bg-teal-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                      >Backlog & Assignment</a
+                    >
+                    <a
+                      href="discflow-team/index.html"
+                      class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-teal-200/35 bg-teal-950/55 px-3 py-1.5 text-xs font-medium text-teal-100 transition-colors hover:border-teal-100/70 hover:bg-teal-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                      >Development & QA</a
+                    >
+                    <a
+                      href="discflow-team/index.html"
+                      class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-teal-200/35 bg-teal-950/55 px-3 py-1.5 text-xs font-medium text-teal-100 transition-colors hover:border-teal-100/70 hover:bg-teal-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                      >UAT & Release</a
+                    >
+                  </div>
+                  <div class="mt-auto">
+                    <span
+                      class="inline-flex min-h-10 w-fit items-center gap-2 pt-4 text-sm font-semibold text-teal-100"
+                    >
+                      View team
+                      <i
+                        class="bx bx-right-arrow-alt text-xl transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                        aria-hidden="true"
+                      ></i>
+                    </span>
                   </div>
                 </div>
-                <div class="mt-5 flex w-full min-w-0 flex-wrap gap-2">
-                  <a
-                    href="discflow-team/index.html"
-                    class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-teal-200/35 bg-teal-950/55 px-3 py-1.5 text-xs font-medium text-teal-100 transition-colors hover:border-teal-100/70 hover:bg-teal-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                    >Process</a
-                  >
-                  <a
-                    href="discflow-team/index.html"
-                    class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-teal-200/35 bg-teal-950/55 px-3 py-1.5 text-xs font-medium text-teal-100 transition-colors hover:border-teal-100/70 hover:bg-teal-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                    >Backlog & Assignment</a
-                  >
-                  <a
-                    href="discflow-team/index.html"
-                    class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-teal-200/35 bg-teal-950/55 px-3 py-1.5 text-xs font-medium text-teal-100 transition-colors hover:border-teal-100/70 hover:bg-teal-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                    >Development & QA</a
-                  >
-                  <a
-                    href="discflow-team/index.html"
-                    class="pointer-events-auto relative z-10 min-h-8 rounded-full border border-teal-200/35 bg-teal-950/55 px-3 py-1.5 text-xs font-medium text-teal-100 transition-colors hover:border-teal-100/70 hover:bg-teal-900/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
-                    >UAT & Release</a
-                  >
-                </div>
-                <div class="mt-auto">
-                  <span
-                    class="inline-flex min-h-10 w-fit items-center gap-2 pt-4 text-sm font-semibold text-teal-100"
-                  >
-                    View team
-                    <i
-                      class="bx bx-right-arrow-alt text-xl transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                      aria-hidden="true"
-                    ></i>
-                  </span>
-                </div>
-              </div>
-            </article>
+              </article>
+            </div>
           </section>
         </div>
       </main>
