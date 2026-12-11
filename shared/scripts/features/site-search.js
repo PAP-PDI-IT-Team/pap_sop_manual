@@ -21,13 +21,15 @@
   const currentPagePath = window.location.pathname.replace(/index\.html$/, "");
   const isLandingPage = currentPagePath === siteRootPath;
   const LANDING_SEARCH_TRIGGER_CLASS =
-    "inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-600 shadow-sm transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:justify-start";
+    "inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-slate-100 px-3 text-sm text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:w-64 sm:justify-start lg:w-72";
   const INNER_PAGE_SEARCH_TRIGGER_CLASS =
     "inline-flex h-11 w-11 items-center justify-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-600 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:w-[min(20rem,45vw)] sm:justify-start sm:px-4";
 
   const triggerContainer = createElement(
     "div",
-    "ml-auto flex items-center md:ml-4",
+    isLandingPage
+      ? "ml-auto flex items-center"
+      : "ml-auto flex items-center md:ml-4",
   );
   const trigger = createElement(
     "button",
@@ -40,7 +42,7 @@
 
   const searchIcon = createElement(
     "i",
-    `bx bx-search ${isLandingPage ? "text-base" : "text-lg"} text-slate-500`,
+    `bx bx-search ${isLandingPage ? "text-base text-slate-500" : "text-lg text-slate-500"}`,
   );
   searchIcon.setAttribute("aria-hidden", "true");
   trigger.append(searchIcon);
@@ -53,7 +55,7 @@
   trigger.append(searchLabel);
 
   const shortcutClass = isLandingPage
-    ? "ml-auto hidden whitespace-nowrap rounded bg-slate-100 px-2 py-1 text-xs font-medium text-slate-600 md:inline"
+    ? "ml-auto hidden whitespace-nowrap rounded-md bg-white px-1.5 py-0.5 text-[11px] font-medium text-slate-500 md:inline"
     : "ml-auto hidden whitespace-nowrap rounded bg-white px-2 py-1 text-xs font-medium text-slate-600 sm:inline";
   const shortcut = createElement("kbd", shortcutClass, "Ctrl K");
   trigger.append(shortcut);
