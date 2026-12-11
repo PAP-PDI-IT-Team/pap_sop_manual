@@ -28,7 +28,7 @@
   const triggerContainer = createElement(
     "div",
     isLandingPage
-      ? "ml-auto flex items-center"
+      ? "ml-auto flex items-center md:ml-0"
       : "ml-auto flex items-center md:ml-4",
   );
   const trigger = createElement(

@@ -37,19 +37,11 @@
             "Browse team pages, their systems, projects, and responsibilities.",
         },
         {
-          label: "Implementation Workflow",
-          path: "pages/implementation-workflow/index.html",
+          label: "Help Desk",
+          path: "pages/help-desk/index.html",
           matchPathOnly: true,
-        },
-        {
-          label: "Job Order Creation",
-          path: "pages/job-order-creation/index.html",
-          matchPathOnly: true,
-        },
-        {
-          label: "Version Control Practice",
-          path: "pages/version-control-practice/index.html",
-          matchPathOnly: true,
+          description:
+            "Review a sample process for submitting and following up on IT support requests.",
         },
       ],
     },
