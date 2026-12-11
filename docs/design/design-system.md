@@ -35,13 +35,28 @@ depends on CDN resources and requires an internet connection.
 ## Landing page patterns
 
 - Use `shared/images/logo-big.png` as the site-header mark and
-  `shared/images/logo-small.png` as the PNG favicon. Keep the decorative logo
-  out of the landing-page hero.
-- Keep the hero heading on two lines, with `Profiles Asia Pacific` in
-  `text-sky-200` and `Standard Operating Procedure` in white.
-- Style the primary hero button with `bg-sky-700`, white text,
-  `hover:bg-sky-800`, and `focus-visible:outline-cyan-300`. Keep it free of a
-  glow shadow.
+  `shared/images/logo-small.png` as the PNG favicon. Keep the site logo out of
+  the landing-page hero.
+- Give the landing-page header a plain white `h-14` bar with no border, blur or
+  shadow. Put the `size-7` logo and title on the left, followed directly by
+  `text-sm` `text-slate-700` links with `px-3 py-2` and a `hover:bg-slate-100`
+  tone step. Put the search trigger on the right as a borderless `h-9`
+  `rounded-lg` `bg-slate-100` field (`sm:w-64 lg:w-72`) with a white shortcut
+  badge in the text face. Inner pages keep their own headers.
+- Give the hero a `bg-gradient-to-br from-slate-950 via-sky-950 to-teal-900`
+  background.
+- Center the hero content. Keep `Profiles Asia Pacific` as the large heading
+  line in `text-cyan-200`, with `Standard Operating Procedure` as a smaller
+  white line (`text-xl sm:text-2xl font-medium`) inside the same `h1`.
+- Below the heading, show the supported systems (GoPick, DiscFlow, AC-Local)
+  as a three-column list that stacks on small screens, separated from the
+  heading by a `border-white/10` rule. Each item shows its PNG logo from
+  `shared/images/` rendered solid white (`brightness-0 invert`) at 48px tall (64px from `sm`)
+  in a fixed-height row, then the system name and a one-line description. The
+  items are not links.
+- Below the systems list, show a `Scroll down`
+  link with a bouncing `bx-chevrons-down` icon that targets `#quick-access`.
+  Disable the bounce under reduced motion.
 - Keep the decorative hero grid at 48px spacing with white 8%-opacity lines
   and 40% layer opacity. Keep the grid hidden from assistive technology and
   behind the content; do not add a circular glow layer.

@@ -2,6 +2,23 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.1.8] - 2026-12-11
+
+### Added
+
+- Added a supported systems row (GoPick, DiscFlow, AC-Local) with logos and short descriptions to the landing page hero.
+- Added the GoPick, DiscFlow, and AC-Local (People Dynamics) logo images to `shared/images/`, shown solid white on the dark hero.
+- Added a `Scroll down` link with a bouncing double-chevron icon at the bottom of the hero that jumps to Quick Access.
+
+### Changed
+
+- Changed the landing page hero to a centered layout with `Standard Operating Procedure` as a smaller subtitle line under `Profiles Asia Pacific`.
+- Removed the hero description paragraph and the `Explore the Manual` and `Learn more` buttons; the `Scroll down` link and the header navigation cover the same destinations.
+- Changed the landing page header to a compact white bar with links next to the logo, hover tone steps, and a wide gray search field on the right.
+- Enlarged the hero system logos to 48px tall (64px on larger screens).
+- Changed the hero background to a navy-to-teal gradient and the `Profiles Asia Pacific` heading to cyan.
+- Updated the design system landing page patterns to match the new hero.
+
 ## [1.1.7]
 
 ### Added
