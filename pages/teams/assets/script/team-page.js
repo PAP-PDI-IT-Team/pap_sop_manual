@@ -844,6 +844,14 @@ flowchart TD
     return section;
   };
 
+  const getDevTreeColumnCount = (memberCount) => {
+    if (memberCount <= 3 || memberCount % 3 === 0) {
+      return Math.min(memberCount, 3);
+    }
+
+    return 2;
+  };
+
   // Development Tree member cards.
   const createDevTreeItems = (members, levelIndex) => {
     const memberList = createElement(
@@ -852,7 +860,9 @@ flowchart TD
         ? "m-0 grid w-full max-w-[42rem] grid-cols-2 items-center gap-4 p-0 max-md:grid-cols-1 max-md:row-gap-4"
         : levelIndex === 2 || levelIndex === 3
           ? "m-0 grid w-full max-w-[26rem] grid-cols-1 items-center gap-4 p-0 max-md:row-gap-4"
-          : "m-0 grid w-full max-w-[58rem] grid-cols-3 items-center gap-x-6 gap-y-4 p-0 max-md:max-w-[26rem] max-md:grid-cols-1 max-md:row-gap-4",
+          : getDevTreeColumnCount(members.length) === 2
+            ? "m-0 grid w-full max-w-[42rem] grid-cols-2 items-center gap-4 p-0 max-md:max-w-[26rem] max-md:grid-cols-1 max-md:row-gap-4"
+            : "m-0 grid w-full max-w-[58rem] grid-cols-3 items-center gap-x-6 gap-y-4 p-0 max-md:max-w-[26rem] max-md:grid-cols-1 max-md:row-gap-4",
     );
 
     members.forEach((member) => {
@@ -898,25 +908,33 @@ flowchart TD
       if (index > 0) {
         const parentMembers = levels[index - 1];
         const connectsTwoParents = parentMembers.length === 2;
-        const connectsThreeChildren = members.length === 3;
+        const childColumnCount = getDevTreeColumnCount(members.length);
+        const connectsThreeChildren = childColumnCount === 3;
+        const connectsTwoChildren =
+          !connectsTwoParents && childColumnCount === 2 && members.length > 2;
 
         const connector = createElement(
           "div",
-          connectsTwoParents
+          connectsTwoParents || connectsTwoChildren
             ? "relative grid h-10 w-full max-w-[42rem] grid-cols-2 items-center gap-4 max-md:hidden"
             : connectsThreeChildren
               ? "relative grid h-10 w-full max-w-[58rem] grid-cols-3 items-center gap-4 max-md:hidden"
               : "h-10 w-0.5 bg-red-300 max-md:hidden",
         );
 
-        if (connectsTwoParents || connectsThreeChildren) {
-          const branchCount = connectsTwoParents ? 2 : 3;
+        if (
+          connectsTwoParents ||
+          connectsTwoChildren ||
+          connectsThreeChildren
+        ) {
+          const branchCount = connectsThreeChildren ? 3 : 2;
+          const branchPosition = connectsTwoParents ? "self-start" : "self-end";
 
           for (let branchIndex = 0; branchIndex < branchCount; branchIndex++) {
             connector.append(
               createElement(
                 "span",
-                "justify-self-center h-1/2 w-0.5 bg-red-300",
+                `justify-self-center ${branchPosition} h-1/2 w-0.5 bg-red-300`,
               ),
             );
           }
@@ -924,7 +942,7 @@ flowchart TD
           connector.append(
             createElement(
               "span",
-              connectsTwoParents
+              connectsTwoParents || connectsTwoChildren
                 ? "absolute left-1/4 right-1/4 top-1/2 h-0.5 bg-red-300"
                 : "absolute left-[16.666667%] right-[16.666667%] top-1/2 h-0.5 bg-red-300",
             ),
