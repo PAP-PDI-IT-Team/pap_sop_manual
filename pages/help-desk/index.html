@@ -27,16 +27,11 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
     <script src="../../shared/scripts/features/scroll-reveal.js" defer></script>
-
     <script src="../../shared/scripts/layout/site-nav.js" defer></script>
     <script src="../../shared/scripts/features/site-search.js" defer></script>
     <script src="../../shared/scripts/layout/mobile-nav.js" defer></script>
     <script src="../../shared/scripts/layout/site-footer.js" defer></script>
     <script src="../../shared/scripts/layout/site-header.js" defer></script>
-    <script
-      src="../../shared/scripts/renderers/markdown-renderer.js"
-      defer
-    ></script>
     <script
       src="../../shared/scripts/renderers/diagram-renderer.js"
       defer
@@ -45,13 +40,7 @@
     <script src="../../shared/scripts/features/back-to-top.js" defer></script>
   </head>
 
-  <body
-    id="top"
-    data-document-path="docs/help-desk.md"
-    data-document-title="Help Desk"
-    data-document-description="Sample draft for receiving, assessing, resolving, and escalating IT support requests."
-    class="min-h-screen bg-white text-slate-900 antialiased"
-  >
+  <body id="top" class="min-h-screen bg-white text-slate-900 antialiased">
     <header
       class="site-header flex items-center justify-between gap-6 border-b border-slate-200 bg-white px-6 py-4 shadow-sm sm:px-8 md:sticky md:top-0 md:z-40"
     >
@@ -145,7 +134,7 @@
               id="document-title"
               class="text-3xl font-bold tracking-tight text-slate-900"
             >
-              Help Desk
+              Help Desk Request Handling
             </h1>
 
             <p
@@ -170,9 +159,218 @@
           <article
             id="markdown-content"
             data-markdown-content
-            aria-busy="true"
+            aria-busy="false"
             class="markdown-content min-w-0"
-          ></article>
+          >
+            <p>
+              <strong>Status:</strong> Sample draft — not an approved procedure.
+              Confirm the process owner, intake channel, priority rules,
+              response targets, and escalation contacts before use. Bracketed
+              items require local confirmation.
+            </p>
+
+            <h2 id="document-details">Document details</h2>
+
+            <div class="overflow-x-auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Field</th>
+                    <th>Entry</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Process owner</td>
+                    <td>[Department / role]</td>
+                  </tr>
+                  <tr>
+                    <td>Approver</td>
+                    <td>[Approver / role]</td>
+                  </tr>
+                  <tr>
+                    <td>Version</td>
+                    <td>[Set after approval]</td>
+                  </tr>
+                  <tr>
+                    <td>Effective date</td>
+                    <td>[Set after approval]</td>
+                  </tr>
+                  <tr>
+                    <td>Status</td>
+                    <td>Sample draft — not approved</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="purpose-and-scope">Purpose and scope</h2>
+
+            <p>
+              This draft describes a consistent way to receive, assess, assign,
+              resolve, and close IT support requests. Confirm which services,
+              users, incidents, and service requests are covered before adopting
+              it.
+            </p>
+
+            <p>
+              Use the approved support channel:
+              <strong>[Support portal, email, or other channel]</strong>. Do not
+              send passwords, authentication codes, or secret keys in a request.
+            </p>
+
+            <h2 id="proposed-request-handling-flow">
+              Proposed request-handling flow
+            </h2>
+
+            <pre><code class="language-mermaid">flowchart TD
+    A([Request received]) --> B[Record and acknowledge the request]
+    B --> C[Assess impact and assign using approved rules]
+    C --> D{Resolved within the assigned team's authority?}
+    D -->|Yes| E[Confirm outcome and close the record]
+    D -->|No| F[Escalate or reassign to an authorized owner]
+    F --> G[Continue work and update the requester]
+    G --> D</code></pre>
+
+            <h2 id="procedure">Procedure</h2>
+
+            <div class="overflow-x-auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Step</th>
+                    <th>Action</th>
+                    <th>Responsible role</th>
+                    <th>Record or outcome</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1. Submit</td>
+                    <td>
+                      Send the request through
+                      <strong>[approved support channel]</strong>. For a service
+                      outage or urgent risk, use
+                      <strong>[approved urgent reporting route]</strong>.
+                    </td>
+                    <td>Requester</td>
+                    <td>Request submitted</td>
+                  </tr>
+                  <tr>
+                    <td>2. Record</td>
+                    <td>
+                      Capture the requester's name and contact, affected service
+                      or device, a clear description, when the issue began, its
+                      observed impact, and relevant evidence. Use approved
+                      secure channels for sensitive information; never request
+                      passwords or authentication secrets.
+                    </td>
+                    <td>Help Desk / assigned support role</td>
+                    <td>Request record with a reference number</td>
+                  </tr>
+                  <tr>
+                    <td>3. Acknowledge</td>
+                    <td>
+                      Confirm receipt, provide the reference number, and explain
+                      the next update point according to
+                      <strong>[approved communication target]</strong>. Do not
+                      promise an unapproved resolution time.
+                    </td>
+                    <td>Help Desk / assigned support role</td>
+                    <td>Acknowledgement sent</td>
+                  </tr>
+                  <tr>
+                    <td>4. Assess and assign</td>
+                    <td>
+                      Categorize the request and assess impact and urgency using
+                      <strong>[approved priority matrix]</strong>. Assign an
+                      authorized owner. If the issue may involve a security or
+                      privacy incident, follow
+                      <strong>[approved incident escalation process]</strong>.
+                    </td>
+                    <td>Help Desk / triage role</td>
+                    <td>Category, priority, and owner recorded</td>
+                  </tr>
+                  <tr>
+                    <td>5. Investigate</td>
+                    <td>
+                      Troubleshoot using approved tools and access. Record
+                      actions and results. Get the required approval before
+                      making disruptive changes or accessing information outside
+                      the assigned role.
+                    </td>
+                    <td>Assigned support role</td>
+                    <td>Work notes and status updates</td>
+                  </tr>
+                  <tr>
+                    <td>6. Escalate when needed</td>
+                    <td>
+                      If the issue is outside the assigned role's authority or
+                      expertise, transfer it to
+                      <strong>[team / role]</strong> with the relevant record
+                      and notify the requester. Keep ownership and follow-up
+                      clear during the handoff.
+                    </td>
+                    <td>Current owner</td>
+                    <td>Handoff and new owner recorded</td>
+                  </tr>
+                  <tr>
+                    <td>7. Confirm and close</td>
+                    <td>
+                      Tell the requester what was done and any next steps.
+                      Confirm the issue is resolved when practical. If
+                      confirmation is unavailable, apply
+                      <strong>[approved follow-up and closure rule]</strong>.
+                      Record the resolution and close the request according to
+                      <strong>[approved closure rule]</strong>.
+                    </td>
+                    <td>Assigned support role</td>
+                    <td>Resolution and closure recorded</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="suggested-request-details">Suggested request details</h2>
+
+            <ul>
+              <li>Requester name and approved contact method</li>
+              <li>Affected device, application, account, or service</li>
+              <li>What happened and what the requester expected</li>
+              <li>When the issue started and whether it is still occurring</li>
+              <li>Who or what work is affected</li>
+              <li>Steps already tried and the result</li>
+              <li>
+                Relevant screenshots or error text, with sensitive data removed
+              </li>
+            </ul>
+
+            <h2 id="details-to-confirm-before-approval">
+              Details to confirm before approval
+            </h2>
+
+            <ul>
+              <li>Supported users, services, request types, and exclusions</li>
+              <li>
+                Official support and urgent-reporting channels and service hours
+              </li>
+              <li>
+                Process owner, triage role, authorized support roles, and
+                approver
+              </li>
+              <li>
+                Priority definitions, response targets, and update frequency
+              </li>
+              <li>
+                Security and privacy incident escalation contacts and process
+              </li>
+              <li>Access, approval, handoff, follow-up, and closure rules</li>
+              <li>
+                Record system, retention period, and handling of sensitive
+                evidence
+              </li>
+            </ul>
+          </article>
         </div>
       </main>
 
@@ -197,6 +395,7 @@
         &copy; <span id="footer-year"></span> PAP SOP Manual
       </p>
     </footer>
+
     <a
       href="#top"
       aria-label="Back to top"

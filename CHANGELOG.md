@@ -25,15 +25,26 @@ Record meaningful changes here. Date released versions when they are approved.
 - Fixed the landing page "View teams" link opening the team list document instead of the Teams page.
 - Removed the duplicate Teams entry from the site navigation.
 
-### Documentation
+## [1.1.5]
 
-- Documented the `data-reveal` marker and the reveal animation in the design system.
+### Maintenance
 
-## [1.1.4]
+- Improved consistency across the Documentation, SOP Template, Structure, and Help Desk pages.
+- Refined shared JavaScript behavior for static page navigation.
+- Applied code formatting and validation checks.
+
+## [1.1.4] - 2026-12-10
+
+### Changed
+
+- Converted the Help Desk and Structure documentation from Markdown-based content to directly embedded HTML.
+- Embedded the Documentation and SOP Template content directly into their respective HTML pages.
+- Improved static page navigation and table-of-contents initialization by removing inline scripts and reusing shared JavaScript.
 
 ### Fixed
 
 - Changed AC Local to Assessment Center
+- Restored Mermaid process flow diagram rendering on the SOP Template page.
 
 ## [1.1.3]
 
