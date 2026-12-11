@@ -2,6 +2,16 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.1.8] - 2026-12-11
+
+### Added
+
+- Added Ian Cedric Ramirez as a Jr. Full Stack Developer to the Assessment Center Dev Tree.
+
+### Fixed
+
+- Fixed the Dev Tree developer row leaving a fourth member alone on a new row; four members now display in a two-column grid with matching connectors.
+
 ## [1.1.7]
 
 ### Added
