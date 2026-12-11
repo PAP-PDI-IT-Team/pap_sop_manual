@@ -2,6 +2,29 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.1.6]
+
+### Added
+
+- Added the missing favicon to the Teams page.
+- Added a `data-reveal` marker so a block can animate as a single unit, and applied it to the Teams cards, the Glossary search panel, and the landing page contributor cards.
+
+### Changed
+
+- Changed the scroll reveal from a CSS transition to a keyframe animation.
+- Changed the first reveal on each page to start after the page has loaded and painted.
+- Pinned Tailwind on the Teams page to 4.3.5 to match the other pages.
+
+### Fixed
+
+- Changed AC Local to Assessment Center
+- Fixed scroll reveal intermittently not animating on the Teams and Structure pages.
+- Fixed the Teams page not loading the scroll reveal script.
+- Fixed the Glossary search panel not animating with the rest of the page.
+- Fixed the landing page contributor roles animating separately from their cards.
+- Fixed the landing page "View teams" link opening the team list document instead of the Teams page.
+- Removed the duplicate Teams entry from the site navigation.
+
 ## [1.1.5]
 
 ### Maintenance
