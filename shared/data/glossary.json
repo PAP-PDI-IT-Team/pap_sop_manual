@@ -1,0 +1,219 @@
+{
+  "entries": [
+    {
+      "id": "1-jo",
+      "number": 1,
+      "term": "JO",
+      "expansion": "Job Order",
+      "category": "requests",
+      "definition": "The reported ITD term for a request for IT action. Whether it is officially synonymous with Job Delivery Order remains open."
+    },
+    {
+      "id": "2-jdo",
+      "number": 2,
+      "term": "JDO",
+      "expansion": "Job Order Delivery",
+      "category": "requests",
+      "definition": "The form title recorded in the sample. Equivalence with JO remains open."
+    },
+    {
+      "id": "3-itd",
+      "number": 3,
+      "term": "ITD",
+      "expansion": "Information Technology Department",
+      "category": "requests",
+      "definition": "Developers and maintainer of systems, website infrastructure, hardware devices, internet and technological devices."
+    },
+    {
+      "id": "4-it",
+      "number": 4,
+      "term": "IT",
+      "expansion": "Information Technology",
+      "category": "requests",
+      "definition": "Abbreviation for Information Technology, as used in the team and process references."
+    },
+    {
+      "id": "5-pm",
+      "number": 5,
+      "term": "PM",
+      "expansion": "Project Manager",
+      "category": "requests",
+      "definition": "PA reported work-assignment role. Decision authority remains unverified."
+    },
+    {
+      "id": "6-asd",
+      "number": 6,
+      "term": "ASD",
+      "category": "requests",
+      "definition": "The team reported to evaluate changes and participate in production validation. Its full name and formal acceptance authority are not established in these records."
+    },
+    {
+      "id": "8-sop",
+      "number": 8,
+      "term": "SOP",
+      "expansion": "Standard Operating Procedure",
+      "category": "requests",
+      "definition": "Current discovery records are not approved SOPs."
+    },
+    {
+      "id": "9-renorming",
+      "number": 9,
+      "term": "Renorming",
+      "category": "requests",
+      "definition": "Changes to assessment standards or baselines used for evaluation and narrative outcomes."
+    },
+    {
+      "id": "10-decommissioning",
+      "number": 10,
+      "term": "Decommissioning",
+      "category": "requests",
+      "definition": "Retiring a feature or function."
+    },
+    {
+      "id": "11-purging",
+      "number": 11,
+      "term": "Purging",
+      "category": "requests",
+      "definition": "Deleting specified data; authorization and execution requirements remain open."
+    },
+    {
+      "id": "12-qa",
+      "number": 12,
+      "term": "QA",
+      "expansion": "Quality Assurance",
+      "category": "development",
+      "definition": "The reported workflow includes manual staging checks by a QA member."
+    },
+    {
+      "id": "13-uat",
+      "number": 13,
+      "term": "UAT",
+      "expansion": "User Acceptance Testing",
+      "category": "development",
+      "definition": "Named in the sample timetable, with its relationship to the reported huddle still unverified."
+    },
+    {
+      "id": "14-pr",
+      "number": 14,
+      "term": "PR",
+      "expansion": "Pull Request",
+      "category": "development",
+      "definition": "A proposed branch change submitted for review and merge."
+    },
+    {
+      "id": "15-ci-cd",
+      "number": 15,
+      "term": "CI/CD",
+      "expansion": "Continuous Integration and Continuous Delivery or Deployment",
+      "category": "development",
+      "definition": "The actual pipeline checks and conditions have not been verified."
+    },
+    {
+      "id": "16-adr",
+      "number": 16,
+      "term": "ADR",
+      "expansion": "Architecture Decision Record",
+      "category": "development",
+      "definition": "Records an architectural decision and its rationale."
+    },
+    {
+      "id": "17-dev",
+      "number": 17,
+      "term": "Dev",
+      "expansion": "Development",
+      "category": "development",
+      "definition": "Used in the records for the development branch."
+    },
+    {
+      "id": "18-stg",
+      "number": 18,
+      "term": "Stg",
+      "expansion": "Staging",
+      "category": "development",
+      "definition": "The environment reported for manual QA; it must not be treated as synonymous with preproduction."
+    },
+    {
+      "id": "19-preprod",
+      "number": 19,
+      "term": "Preprod",
+      "expansion": "Preproduction",
+      "category": "development",
+      "definition": "The environment reported for the generic ASD huddle sequence. System-specific applicability remains open."
+    },
+    {
+      "id": "20-pre-release",
+      "number": 20,
+      "term": "Pre-release",
+      "category": "development",
+      "definition": "The branch reported to collect selected changes before a PR to preprod."
+    },
+    {
+      "id": "21-huddle",
+      "number": 21,
+      "term": "Huddle",
+      "category": "development",
+      "definition": "A reported demonstration and evaluation of changes with ASD; formal attendance and acceptance evidence remain open."
+    },
+    {
+      "id": "22-cherry-pick",
+      "number": 22,
+      "term": "Cherry-pick",
+      "category": "development",
+      "definition": "A Git operation that replays selected commits. The local practice described as \"cherry-pick by lines\" means manually copying/editing selected code lines."
+    },
+    {
+      "id": "23-regression-testing",
+      "number": 23,
+      "term": "Regression testing",
+      "category": "development",
+      "definition": "Checking whether changes disrupted existing behavior. A separate regression stage is not verified by the sample timetable alone."
+    },
+    {
+      "id": "24-rollback",
+      "number": 24,
+      "term": "Rollback",
+      "category": "development",
+      "definition": "Returning to an earlier release or state after a problem; responsibility and procedure remain unverified."
+    },
+    {
+      "id": "25-pii",
+      "number": 25,
+      "term": "PII",
+      "expansion": "Personally Identifiable Information",
+      "category": "information",
+      "definition": "Information that identifies or can identify an individual."
+    },
+    {
+      "id": "26-sla",
+      "number": 26,
+      "term": "SLA",
+      "expansion": "Service Level Agreement",
+      "category": "information",
+      "definition": "An agreement about service expectations. No SLA is established by these discovery records."
+    },
+    {
+      "id": "27-toc",
+      "number": 27,
+      "term": "TOC",
+      "expansion": "Table of Contents",
+      "category": "information",
+      "definition": "The centralized listing of document titles and subtitles."
+    },
+    {
+      "id": "28-dry",
+      "number": 28,
+      "term": "DRY",
+      "expansion": "Don't Repeat Yourself",
+      "category": "information",
+      "definition": "Maintain shared information in one owning location and link to it."
+    },
+    {
+      "id": "29-soc",
+      "number": 29,
+      "term": "SoC",
+      "expansion": "Separation of Concerns",
+      "category": "information",
+      "definition": "Give each document a distinct purpose and keep information in its owning location."
+    }
+  ]
+}

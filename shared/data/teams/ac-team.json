@@ -1,0 +1,219 @@
+{
+  "team": {
+    "name": "AC Local",
+    "description": "AC Local scope and overview.",
+    "about": "The AC Local coordinates job-order requests and delivery work for AC and JFP - AC. This section brings together references for request creation, implementation, version control, projects, and team roles.",
+    "scope": ["AC", "JFP - AC"],
+    "note": "Other team responsibilities have not yet been confirmed."
+  },
+  "pages": [
+    {
+      "id": "job-order-creation",
+      "title": "Job Order Creation",
+      "icon": "bx-file",
+      "category": "Workflow",
+      "description": "Review the reported steps for preparing a job order, checking its supporting information, and assigning work."
+    },
+    {
+      "id": "job-order-workflow",
+      "title": "Job Order Workflow",
+      "icon": "bx-git-branch",
+      "category": "Workflow",
+      "description": "Review implementation guidance for reported job-order delivery steps."
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "icon": "bx-folder",
+      "category": "Team directory",
+      "description": "Browse project summaries and details maintained for the team."
+    },
+    {
+      "id": "dev-tree",
+      "title": "Dev Tree",
+      "icon": "bx-network-chart",
+      "category": "Team directory",
+      "description": "View AC Local members and their roles."
+    }
+  ],
+  "workflowHub": {
+    "title": "Job Order Workflow",
+    "description": "Review the reported implementation steps for a job order.",
+    "workflowPageId": "implementation-workflow"
+  },
+  "projectsPage": {
+    "title": "Projects",
+    "description": "Project details and project-specific version control sections.",
+    "projects": [
+      {
+        "name": "AC Local JFP",
+        "description": "JFP for the People Dynamics Site.",
+        "icon": "bx-network-chart",
+        "url": "https://peopledynamics.live/app/site/login",
+        "versionControl": {
+          "status": "Project-specific version control details have not been confirmed yet.",
+          "diagram": "%%{init: {'flowchart': {'nodeSpacing': 24, 'rankSpacing': 36, 'curve': 'basis'}}}%%\nflowchart LR\n    DEVELOP[\"develop\"] -->|\"1. Create feature branch\"| FEATURE[\"feature/*\"]\n    FEATURE -->|\"2. Merge completed feature\"| DEVELOP\n    MAIN[\"main\"] -->|\"3. Create release branch\"| RELEASE[\"release/*\"]\n    DEVELOP -->|\"4. Cherry-pick selected commits\"| RELEASE\n    RELEASE -->|\"5. Promote release\"| PREPROD[\"pre-prod\"]\n    PREPROD -->|\"6. Merge approved release\"| MAIN\n    RELEASE -->|\"7. Merge release back\"| DEVELOP\n    classDef branch fill:#ede9fe,stroke:#8b5cf6,color:#334155,stroke-width:1px\n    class DEVELOP,FEATURE,MAIN,RELEASE,PREPROD branch\n    linkStyle default stroke:#64748b,stroke-width:1px"
+        }
+      },
+      {
+        "name": "GoPick JFP",
+        "description": "JFP for the GoPick Site.",
+        "icon": "bx-map",
+        "url": "https://gopick.global/",
+        "versionControl": {
+          "status": "Project-specific version control details have not been confirmed yet.",
+          "diagram": "flowchart TD\n    MAIN[\"main · trunk\"] --> DEV[\"Dev · newest main\"]\n    DEV --> STAGING[\"Staging · QA copy\"]\n    STAGING --> PRODUCTION[\"Production\"]\n    MAIN --> FEATURE1[\"feature/JIRA-101\"]\n    FEATURE1 --> PREVIEW1[\"Preview\"]\n    FEATURE1 -->|\"Squash and merge\"| MAIN\n    MAIN --> FEATURE2[\"feature/JIRA-102\"]\n    FEATURE2 --> PREVIEW2[\"Preview\"]"
+        }
+      },
+      {
+        "name": "GoPick Manual",
+        "description": "Standalone GoPick subsystem records.",
+        "icon": "bx-book-open",
+        "url": "https://manual.gopick.global/",
+        "versionControl": {
+          "status": "Project-specific version control details have not been confirmed yet.",
+          "diagram": "%%{init: {'flowchart': {'nodeSpacing': 24, 'rankSpacing': 36, 'curve': 'basis'}}}%%\nflowchart LR\n    DEVELOP[\"develop\"] -->|\"1. Create feature branch\"| FEATURE[\"feature/*\"]\n    FEATURE -->|\"2. Merge completed feature\"| DEVELOP\n    MAIN[\"main\"] -->|\"3. Create release branch\"| RELEASE[\"release/*\"]\n    DEVELOP -->|\"4. Cherry-pick selected commits\"| RELEASE\n    RELEASE -->|\"5. Promote release\"| PREPROD[\"pre-prod\"]\n    PREPROD -->|\"6. Merge approved release\"| MAIN\n    RELEASE -->|\"7. Merge release back\"| DEVELOP\n    classDef branch fill:#ede9fe,stroke:#8b5cf6,color:#334155,stroke-width:1px\n    class DEVELOP,FEATURE,MAIN,RELEASE,PREPROD branch\n    linkStyle default stroke:#64748b,stroke-width:1px"
+        }
+      }
+    ]
+  },
+  "devTreePage": {
+    "title": "Dev Tree",
+    "description": "Team members and development roles.",
+    "notice": "Team hierarchy: the IT Managers are at the top, followed by the Senior IT Programmer, then the QA Developer and the developers.",
+    "levels": [
+      [
+        {
+          "name": "Rochelle Fernandez",
+          "role": "IT Manager"
+        },
+        {
+          "name": "Franz Aldrin Nicart",
+          "role": "IT Manager"
+        }
+      ],
+      [
+        {
+          "name": "Gabrielle Ruales",
+          "role": "Senior IT Programmer"
+        }
+      ],
+      [
+        {
+          "name": "Ana Katrine Sison",
+          "role": "QA Developer"
+        }
+      ],
+      [
+        {
+          "name": "Spencer Sto. Domingo",
+          "role": "Jr. Full Stack Developer"
+        },
+        {
+          "name": "Alfredo Sanger, III",
+          "role": "Jr. Full Stack Developer"
+        },
+        {
+          "name": "Jomer Dorego",
+          "role": "Jr. Full Stack Developer"
+        }
+      ]
+    ]
+  },
+  "workflows": {
+    "job-order-creation": {
+      "title": "Job Order Creation",
+      "description": "Reported preparation and handoff for a job request.",
+      "status": "Draft: signing order, authority, and handoff conditions need confirmation.",
+      "diagram": "flowchart TD\n    A[\"Department prepares JO and supporting information\"] --> B[\"Department and IT review\"]\n    B -. Signing order and handoff to confirm .-> C[\"Manager or PM assigns work\"]\n    C --> D[\"Planner tracks work\"]",
+      "sections": [
+        {
+          "title": "Preparation and handoff",
+          "paragraphs": [
+            "The requesting department prepares a [[JO]] and supporting information.",
+            "The sample form includes department signatories and an IT reviewer; their authority and signing order are not established."
+          ]
+        },
+        {
+          "title": "Work assignment",
+          "paragraphs": [
+            "A manager or [[PM]] reportedly distributes work in meetings or direct messages. Microsoft Planner is used for tracking."
+          ]
+        },
+        {
+          "title": "Confirm before use",
+          "items": [
+            "Who checks a request for completeness and decides when work may start.",
+            "Who sets scope, priority, effort, deadlines, and capacity.",
+            "Planner workflow states, ownership, and deadline source."
+          ]
+        }
+      ]
+    },
+    "version-control-practice": {
+      "title": "Version Control Practice",
+      "description": "Reported branch and release flow; confirm its application to AC Local.",
+      "status": "Draft: branch, approval, and merge responsibilities need confirmation.",
+      "diagram": "flowchart TD\n    DEV[\"Dev\"] --> FIX[\"Fix branch\"]\n    FIX -->|PR and merge| DEV\n    DEV --> STG[\"Staging deployment\"]\n    STG -->|Issue| FIX\n    STG -->|Pass: select tested changes| PRE[\"Pre-release from main\"]\n    PRE -->|PR| PP[\"Preprod\"]\n    PP -->|ASD acceptance| MAIN[\"Authorized PR to main\"]\n    PP -->|Issue| FIX\n    MAIN --> LIVE[\"Senior merge and automatic deployment\"]",
+      "sections": [
+        {
+          "title": "Reported practice",
+          "paragraphs": [
+            "Development starts from [[Dev]] in a fix branch. A [[PR]] returns the change to Dev, which deploys to [[Stg]] for manual QA.",
+            "After staging passes, a [[Pre-release]] branch is created from main and selected tested lines are copied from Dev. A PR proposes those changes for [[Preprod]]."
+          ]
+        },
+        {
+          "title": "Release and confirmation",
+          "paragraphs": [
+            "[[ASD]] acceptance reportedly precedes a PR to main, authorized approval, senior merge, and automatic deployment."
+          ],
+          "items": [
+            "Confirm which roles may approve and merge production changes.",
+            "Confirm evidence required for staging QA, preproduction acceptance, and live checks."
+          ]
+        }
+      ]
+    },
+    "implementation-workflow": {
+      "title": "Implementation Workflow",
+      "description": "Reported feature and change delivery sequence.",
+      "status": "Draft: confirm this reported workflow applies to AC Local and verify closure criteria.",
+      "diagram": "flowchart TD\n    A[\"JO received\"] --> B[\"IT and ASD alignment huddle\"]\n    B --> C[\"Branch from Dev and implement\"]\n    C --> D[\"PR merge to Dev; deploy to Staging\"]\n    D --> E[\"Manual QA\"]\n    E -->|\"Issue\"| C\n    E -->|\"Pass\"| F[\"Select tested changes for Pre-release\"]\n    F --> G[\"PR to Preprod\"]\n    G --> H{\"UAT\"}\n    H -->|\"Issue found\"| C\n    H -->|\"Passed\"| I[\"ASD Demo\"]\n    I --> J[\"Authorized PR to main\"]\n    J --> K[\"Senior merge; auto-deploy\"]\n    K --> L[\"Live checks by QA and ASD\"]\n    L -->|\"Issue\"| C\n    L -->|\"Pass\"| M[\"Close JO: criteria unverified\"]",
+      "sections": [
+        {
+          "title": "Reported delivery sequence",
+          "paragraphs": [
+            "A [[JO]] enters the reported ITD path, followed by an IT and ASD alignment huddle. A developer implements the change from a fix branch off [[Dev]].",
+            "After a PR merge and [[Stg]] QA, selected tested lines move to a [[Pre-release]] branch and a PR proposes those changes for [[Preprod]]."
+          ]
+        },
+        {
+          "title": "User Acceptance Testing (UAT)",
+          "paragraphs": [
+            "UAT is conducted after the changes reach Preprod. If an issue is found, the work returns to Branch Dev and Implement for correction, followed by the testing process again.",
+            "If UAT passes, the workflow proceeds to the separate ASD Demo stage."
+          ]
+        },
+        {
+          "title": "ASD Demo and authorization",
+          "paragraphs": [
+            "The ASD Demo takes place after successful UAT. Once the demo passes, the next step is an Authorized PR to Main."
+          ]
+        },
+        {
+          "title": "Deployment and confirmation",
+          "paragraphs": [
+            "After the authorized PR, a senior merge reportedly triggers automatic deployment. QA and ASD then perform live checks."
+          ],
+          "items": [
+            "Confirm the roles authorized to approve and merge production changes.",
+            "Confirm the evidence required for UAT and ASD Demo acceptance.",
+            "Confirm the handling of issues discovered during ASD Demo or live checks.",
+            "Confirm the job-order closure criteria and the path for other request types."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
-## [1.1.6]
+## [1.1.7]
 
 ### Added
 
@@ -41,27 +41,77 @@ Record meaningful changes here. Date released versions when they are approved.
 - Embedded the Documentation and SOP Template content directly into their respective HTML pages.
 - Improved static page navigation and table-of-contents initialization by removing inline scripts and reusing shared JavaScript.
 
-### Fixed
+### Maintenance
+
+- Improved consistency across the Documentation, SOP Template, Structure, and Help Desk pages.
+- Refined shared JavaScript behavior for static page navigation.
+- Applied code formatting and validation checks.
+
+### [1.1.4]
+
+## Fixed
 
 - Changed AC Local to Assessment Center
 - Restored Mermaid process flow diagram rendering on the SOP Template page.
 
-## [1.1.3]
+### [1.1.3]
 
-### Fixed
+## Fixed
 
 - Fixed the link pathing of the script links in Teams Page
+- Fixed merged conflicts
 
-## [1.1.2]
+### [1.1.2]
 
-### Added
+## Added
 
 - Added team section chips to the Teams hub cards.
 
-### Fixed
+## Fixed
 
 - Added the required asset directories for the Teams, AC Local, and DiscFlow pages.
 - Aligned the folder structure with the GitHub Actions file structure validation to prevent missing directory errors.
+- Fixed the footer not reaching the bottom or right edge on narrow screens.
+- Removed the "PAP SOP MANUAL" eyebrow from the Teams page.
+
+## Fixed
+
+- Added the required asset directories for the Teams, AC Local, and DiscFlow pages.
+- Aligned the folder structure with the GitHub Actions file structure validation to prevent missing directory errors.
+- Fixed the footer not reaching the bottom or right edge on narrow screens.
+- Removed the "PAP SOP MANUAL" eyebrow from the Teams page.
+
+#### Added
+
+- Added the Level 3 AC Local Team overview page.
+- Added AC Local Team documentation pages for:
+  - Dev Tree
+  - Job Order Creation
+  - Job Order Workflow
+  - Projects
+    - Version Control Practice
+- Added shared team-page rendering functionality using structured team data.
+- Added project directory navigation and project-specific version control views.
+- Added workflow diagrams and structured workflow documentation.
+- Added the AC Local Team Dev Tree with its documented levels.
+- Added the required asset directories for the Teams and AC Local Team pages.
+
+### Updated
+
+- Improved Teams page card layouts, proportions, alignment, and mobile responsiveness.
+- Refined AC Local Team page layouts and navigation.
+- Converted team-page styling to Tailwind utilities.
+- Updated team-page script references and repaired internal page links.
+- Unified icon styling across AC Local Team pages.
+- Updated team records and site documentation to reflect the Teams structure.
+
+### Fixed
+
+- Corrected broken links and navigation paths across AC Local Team pages.
+- Fixed team-page script loading references.
+- Aligned the page folder structure with the GitHub Actions file-structure validation requirements.
+- Added the required asset directories for the Teams, AC Local, and DiscFlow pages.
+- Aligned folder structure with the GitHub Actions file structure validation to prevent missing directory errors.
 - Fixed the footer not reaching the bottom or right edge on narrow screens.
 - Removed the "PAP SOP MANUAL" eyebrow from the Teams page.
 

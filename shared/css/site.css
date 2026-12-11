@@ -80,6 +80,9 @@
 
   .site-reveal-enabled .site-reveal-target.interactive-card:hover {
     transform: translateY(-2px);
+    box-shadow:
+      0 8px 18px rgb(8 145 178 / 14%),
+      0 3px 8px rgb(37 99 235 / 8%);
   }
 
   .interactive-card:hover::before {
