@@ -2,6 +2,15 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.2.0] - 2026-12-11
+
+### Fixed
+
+- Site navigation now shows the correct Help Desk link in place of
+  the outdated Implementation Workflow, Job Order Creation and
+  Version Control Practice links
+- Landing page header nav now sits beside the search bar
+
 ## [1.1.9] - 2026-12-11
 
 ### Added
