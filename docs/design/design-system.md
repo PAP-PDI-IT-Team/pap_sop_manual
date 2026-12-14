@@ -70,6 +70,18 @@ depends on CDN resources and requires an internet connection.
   bordered `rounded-xl` white list split by `divide-slate-200`. Each row is a
   link with a 20px icon, title, one-line description and a trailing arrow,
   and turns `bg-slate-50` on hover.
+- Combine About and Contributors into one white landing section, two columns
+  from `lg`: the About heading and paragraph on the left, and the Contributors
+  heading, intro and list on the right (`id="contributors"`). Each contributor
+  row shows a `size-10` `bg-slate-100` initials avatar, the name, and the role in
+  `text-sm text-slate-500`, inside one bordered `rounded-xl` list with
+  `divide-slate-200`. No banners or gradients.
+- Give the landing page a white footer with a `border-slate-200` top border:
+  the name and tagline on the left, the section links styled like the header
+  links on the right, and the copyright line below. Inner-page footers keep
+  their own style.
+- Style the landing back-to-top button white with a `border-slate-200` border,
+  `text-slate-700`, and `hover:bg-slate-50`.
 - Mark draft pages with a small `rounded-md bg-slate-100 text-slate-600`
   `Draft` badge beside the title. Do not add Reference or audience badges.
 - On inner pages, hover-capable devices give interactive cards `translateY(-2px)` without

@@ -9,6 +9,9 @@ Record meaningful changes here. Date released versions when they are approved.
 - Redesigned the landing page Quick Access section as left-aligned cards without shadows that each work as one link, with a gray hover state.
 - Redesigned the landing page Manual Guides section as a compact bordered list with an icon, title, description, and arrow on each row.
 - Changed both sections to flat white and slate backgrounds and removed the Reference and For contributors badges; Draft badges remain.
+- Merged the landing page About and Contributors sections into one two-column section, with contributors shown as an avatar list instead of gradient cards.
+- Changed the landing page footer to a white footer with section links.
+- Changed the landing page back-to-top button to white.
 - Updated the design system with the new landing section patterns.
 
 ### Fixed
