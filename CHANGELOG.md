@@ -2,6 +2,19 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.2.1] - 2026-12-14
+
+### Changed
+
+- Redesigned the landing page Quick Access section as left-aligned cards without shadows that each work as one link, with a gray hover state.
+- Redesigned the landing page Manual Guides section as a compact bordered list with an icon, title, description, and arrow on each row.
+- Changed both sections to flat white and slate backgrounds and removed the Reference and For contributors badges; Draft badges remain.
+- Updated the design system with the new landing section patterns.
+
+### Fixed
+
+- Fixed the SOP Template link on the landing page opening the team list document instead of the SOP Template page.
+
 ## [1.2.0] - 2026-12-11
 
 ### Fixed

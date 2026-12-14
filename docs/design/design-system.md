@@ -60,7 +60,19 @@ depends on CDN resources and requires an internet connection.
 - Keep the decorative hero grid at 48px spacing with white 8%-opacity lines
   and 40% layer opacity. Keep the grid hidden from assistive technology and
   behind the content; do not add a circular glow layer.
-- On hover-capable devices, interactive cards use `translateY(-2px)` without
+- Lay out the landing-page Quick Access section as a left-aligned heading
+  over a `sm:grid-cols-2 lg:grid-cols-3` grid of whole-card links: white,
+  `rounded-xl`, `border-slate-200`, no shadow, a plain `text-2xl` icon, a
+  `text-sm` description and an action line with an arrow. On hover the card
+  turns `bg-slate-50` with a `border-slate-300` border and the arrow moves
+  right; there is no lift or shadow.
+- Lay out the landing-page Manual Guides section on `bg-slate-50` as one
+  bordered `rounded-xl` white list split by `divide-slate-200`. Each row is a
+  link with a 20px icon, title, one-line description and a trailing arrow,
+  and turns `bg-slate-50` on hover.
+- Mark draft pages with a small `rounded-md bg-slate-100 text-slate-600`
+  `Draft` badge beside the title. Do not add Reference or audience badges.
+- On inner pages, hover-capable devices give interactive cards `translateY(-2px)` without
   scaling, border color `#67e8f9`, and shadows
   `0 10px 20px rgb(8 145 178 / 14%)` and `0 3px 8px rgb(37 99 235 / 8%)`.
   Keep the `::before` tint fade and move feature icons with `translateY(-1px)`.
