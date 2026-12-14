@@ -38,7 +38,7 @@ depends on CDN resources and requires an internet connection.
   `shared/images/logo-small.png` as the PNG favicon. Keep the site logo out of
   the landing-page hero.
 - Give the landing-page header a plain white `h-14` bar with no border, blur or
-  shadow. Put the `size-7` logo and title on the left, followed directly by
+  shadow. Put the `size-7` logo and `Profiles Asia Pacific` title on the left, followed directly by
   `text-sm` `text-slate-700` links with `px-3 py-2` and a `hover:bg-slate-100`
   tone step. Put the search trigger on the right as a borderless `h-9`
   `rounded-lg` `bg-slate-100` field (`sm:w-64 lg:w-72`) with a white shortcut
@@ -67,17 +67,20 @@ depends on CDN resources and requires an internet connection.
   turns `bg-slate-50` with a `border-slate-300` border and the arrow moves
   right; there is no lift or shadow.
 - Lay out the landing-page Manual Guides section on `bg-slate-50` as one
-  bordered `rounded-xl` white list split by `divide-slate-200`. Each row is a
-  link with a 20px icon, title, one-line description and a trailing arrow,
-  and turns `bg-slate-50` on hover.
-- Combine About and Contributors into one white landing section, two columns
-  from `lg`: the About heading and paragraph on the left, and the Contributors
-  heading, intro and list on the right (`id="contributors"`). Each contributor
-  row shows a `size-10` `bg-slate-100` initials avatar, the name, and the role in
-  `text-sm text-slate-500`, inside one bordered `rounded-xl` list with
-  `divide-slate-200`. No banners or gradients.
+  bordered `rounded-xl` white list, at most `max-w-3xl` wide, split by
+  `divide-slate-200`. Each row is a link: a 20px icon, the title followed
+  directly by an arrow (the title underlines on hover), a one-line
+  description, and an `Open guide` label on the right from `sm`. Do not place
+  a lone arrow at the far right of a row; it reads as an accordion toggle.
+- Give the landing Contributors section (`id="contributors"`) a white
+  background with its heading and intro above a `sm:grid-cols-3` row of cards. Each card is a
+  white `rounded-xl` `border-slate-200` box with a centered 80px DiceBear
+  `notionists` avatar (`https://api.dicebear.com/9.x/notionists/svg`, seeded
+  with the person's initials, never the full name, on `f1f5f9`), the name as
+  an `h3`, and the role in `text-sm text-slate-500`.
 - Give the landing page a white footer with a `border-slate-200` top border:
-  the name and tagline on the left, the section links styled like the header
+  the `logo-big.png` mark beside `Profiles Asia Pacific` and the one-line
+  site description (the `about` anchor) on the left, the section links styled like the header
   links on the right, and the copyright line below. Inner-page footers keep
   their own style.
 - Style the landing back-to-top button white with a `border-slate-200` border,
