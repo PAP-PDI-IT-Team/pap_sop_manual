@@ -2,6 +2,24 @@
 
 Record meaningful changes here. Date released versions when they are approved.
 
+## [1.2.1] - 2026-12-14
+
+### Changed
+
+- Redesigned the landing page Quick Access section as left-aligned cards without shadows that each work as one link, with a gray hover state.
+- Redesigned the landing page Manual Guides section as a narrower bordered list of links; each row shows an icon, the title with an arrow beside it, a description, and an `Open guide` label so rows do not read as an accordion.
+- Changed both sections to flat white and slate backgrounds and removed the Reference and For contributors badges; Draft badges remain.
+- Moved the landing page About text into the footer, which now carries the `about` anchor used by the header and footer links.
+- Changed the landing page Contributors to three side-by-side cards with DiceBear avatars (seeded by initials) instead of gradient banners.
+- Changed the landing page footer to a white footer with the PAP logo, `Profiles Asia Pacific`, a one-line site description, and section links, replacing the tagline.
+- Changed the landing page back-to-top button to white.
+- Changed the landing page header title from `PAP SOP Manual` to `Profiles Asia Pacific` to match the footer.
+- Updated the design system with the new landing section patterns.
+
+### Fixed
+
+- Fixed the SOP Template link on the landing page opening the team list document instead of the SOP Template page.
+
 ## [1.2.0] - 2026-12-11
 
 ### Fixed
